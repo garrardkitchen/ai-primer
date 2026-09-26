@@ -16,6 +16,7 @@ Status: IMPLEMENTED (see README.md for the course). This file is kept as the des
 - The custom agents chapter includes Anthropic's agent patterns (augmented LLM, prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, autonomous agent), each mapped to Copilot and Kiro features.
 - A dedicated MCP servers chapter.
 - The Skills chapter covers GitHub Copilot, Claude Code and Kiro equally (locations, frontmatter differences, portability).
+- Added later: an agentic design patterns chapter (15) that catalogues every pattern, including RAG, with links back to the relevant sections. The capstone moved to 16.
 
 ### Final chapter list (supersedes the numbering in section 4)
 
@@ -36,7 +37,8 @@ Status: IMPLEMENTED (see README.md for the course). This file is kept as the des
 | 12 | `12-loops.md` | Loops |
 | 13 | `13-agent-graphs.md` | Agent graphs |
 | 14 | `14-goals.md` | Goals |
-| 15 | `15-capstone.md` | Capstone: putting it all together |
+| 15 | `15-agentic-design-patterns.md` | Agentic design patterns (RAG, evaluator-optimizer, fan-out and more) |
+| 16 | `16-capstone.md` | Capstone: putting it all together |
 
 Chapter section order: 🎯 What you will learn → 💡 Why it's important → 📖 Content → 🛠️ Try it yourself → 🧠 Quiz → ✅ What you've learned → 🔗 References → 🌟 The takeaway.
 

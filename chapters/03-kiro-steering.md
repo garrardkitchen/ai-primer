@@ -267,7 +267,7 @@ inside a `kiro-cli chat` session. It lists what is actually loaded.
 - The steering page says custom agents do **not** include steering automatically, and you should add it as a resource.
 - The configuration reference says custom agents **inherit** the default resources (steering, skills, AGENTS.md) unless `chat.disableInheritingDefaultResources` is `true` (default `false`). Built-in agents always inherit.
 
-There is an open issue about this ([kirodotdev/Kiro#11515](https://github.com/kirodotdev/Kiro/issues/11515)). The safe choice is to list steering explicitly, as all five of the starter repo's Kiro agents do. Here's the block from [planner.json](../examples/starter-repo/.kiro/agents/planner.json):
+There is an open issue about this ([kirodotdev/Kiro#11515](https://github.com/kirodotdev/Kiro/issues/11515)). The safe choice is to list steering explicitly, as the starter repo's planner, implementer, reviewer, security-reviewer and feature-builder agents do. Here's the block from [planner.json](../examples/starter-repo/.kiro/agents/planner.json):
 
 ```json
 "resources": [

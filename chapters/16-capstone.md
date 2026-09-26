@@ -1,4 +1,4 @@
-# Chapter 15: Capstone: putting it all together
+# Chapter 16: Capstone: putting it all together
 
 > **Level:** 🔴 Advanced · **Time:** ~90 min · **Applies to:** GitHub Copilot · Kiro · Claude Code (skills)
 >
@@ -399,4 +399,4 @@ Any three of: the agent never commits or pushes (the job does, after `dotnet tes
 
 ---
 
-[⬅️ Previous](14-goals.md) · [🏠 Contents](../README.md) · [Next ➡️](../appendices/a-cheat-sheet.md)
+[⬅️ Previous](15-agentic-design-patterns.md) · [🏠 Contents](../README.md) · [Next ➡️](../appendices/a-cheat-sheet.md)

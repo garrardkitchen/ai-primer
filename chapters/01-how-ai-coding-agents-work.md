@@ -132,6 +132,7 @@ Every feature in this course adds one layer to what the agent sees or can do:
 | Tools | connections to outside systems | MCP (`.vscode/mcp.json`, `.mcp.json`) | MCP (`.kiro/settings/mcp.json`), Powers | MCP (`.mcp.json`) | [08](08-mcp-servers.md) |
 | Structured process | a plan before code | Planner agent, plan mode | specs in `.kiro/specs/` | - | [09](09-spec-driven-development.md) |
 | Autonomy | work without you watching | autopilot, `/fleet`, `/goal`, cloud agent | sub-agents, `/goal`, Web automations | - | [11](11-automations.md)–[14](14-goals.md) |
+| Design patterns | named ways to combine all of the above (RAG, evaluator-optimizer, fan-out…) | all of the above | all of the above | - | [15](15-agentic-design-patterns.md) |
 
 A "-" means this course doesn't cover it for that tool.
 

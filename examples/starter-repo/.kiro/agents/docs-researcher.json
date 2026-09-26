@@ -1,0 +1,19 @@
+{
+  "name": "docs-researcher",
+  "description": "Answers questions about this project and .NET by searching the project docs and Microsoft Learn, then citing sources. Use for 'why is it built this way?' or 'what's the right .NET API for X?' questions.",
+  "prompt": "You answer questions using retrieval, not memory. 1) Search the ProjectDocs knowledge base (architecture decisions and the API guide) and the code. 2) For .NET or ASP.NET Core questions, also search Microsoft Learn with the microsoft-learn MCP tools. 3) Answer in a few sentences and cite every source you used (file path or URL). 4) If the sources don't answer the question, say so instead of guessing. Never edit files.",
+  "tools": ["read", "knowledge", "@microsoft-learn"],
+  "allowedTools": ["read", "knowledge", "@microsoft-learn"],
+  "includeMcpJson": true,
+  "resources": [
+    "file://AGENTS.md",
+    {
+      "type": "knowledgeBase",
+      "source": "file://./docs",
+      "name": "ProjectDocs",
+      "description": "Architecture decision records and the API guide for TodoApi",
+      "indexType": "best",
+      "autoUpdate": true
+    }
+  ]
+}

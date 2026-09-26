@@ -108,6 +108,15 @@ These are the sources the course was built from, grouped by tool and topic. Offi
 - [systemd.timer](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html), [schtasks /create](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create) and [Register-ScheduledTask](https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/register-scheduledtask): schedulers on Linux and Windows
 - [npm audit](https://docs.npmjs.com/cli/v11/commands/npm-audit), [pip-audit](https://github.com/pypa/pip-audit) and [OSV-Scanner](https://google.github.io/osv-scanner/usage/): vulnerability scanners
 
+## Agentic design patterns
+
+- [Building effective agents (Anthropic)](https://www.anthropic.com/engineering/building-effective-agents): workflows vs agents and the six core patterns
+- [AI agent orchestration patterns (Microsoft)](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns): sequential, concurrent, group chat, maker-checker, handoff and magentic, plus human participation
+- [Agentic Design Patterns (DeepLearning.AI)](https://www.deeplearning.ai/the-batch/agentic-design-patterns-part-2-reflection/): Andrew Ng's reflection, tool use, planning and multi-agent collaboration
+- [RAG and generative AI (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) and [agentic RAG (Azure Architecture Center)](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-agentic): retrieval-augmented generation, classic and agentic
+- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401): the original RAG paper
+- [Kiro knowledge management](https://kiro.dev/docs/cli/experimental/knowledge-management/) and [How Copilot understands your workspace](https://code.visualstudio.com/docs/copilot/reference/workspace-context): the retrieval features built into each tool
+
 ## Community collections
 
 - [awesome-copilot](https://github.com/github/awesome-copilot): community skills, agents, instructions and prompts (also a default VS Code plugin marketplace)

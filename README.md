@@ -12,7 +12,7 @@ flowchart LR
     P2 --> P3["Part 3<br/>Shape behaviour<br/>06–08"]
     P3 --> P4["Part 4<br/>Structured delivery<br/>09"]
     P4 --> P5["Part 5<br/>Organise & share<br/>10"]
-    P5 --> P6["Part 6<br/>Advanced<br/>11–15"]
+    P5 --> P6["Part 6<br/>Advanced<br/>11–16"]
 ```
 
 ## 📚 Contents
@@ -40,7 +40,8 @@ flowchart LR
 | 12 | [Loops](chapters/12-loops.md) | 🔴 | Build review loops that know when to stop |
 | 13 | [Agent graphs](chapters/13-agent-graphs.md) | 🔴 | Orchestrate many agents as pipelines, DAGs and graphs |
 | 14 | [Goals](chapters/14-goals.md) | 🔴 | Hand the agent an outcome and verifiable acceptance criteria |
-| 15 | [Capstone: putting it all together](chapters/15-capstone.md) | 🔴 | Use everything on one project, plus the maturity ladder |
+| 15 | [Agentic design patterns](chapters/15-agentic-design-patterns.md) | 🔴 | Name and choose patterns such as RAG, evaluator-optimizer and fan-out, with links to where you built each one |
+| 16 | [Capstone: putting it all together](chapters/16-capstone.md) | 🔴 | Use everything on one project, plus the maturity ladder |
 
 ### Appendices
 

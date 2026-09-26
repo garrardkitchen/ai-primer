@@ -18,8 +18,26 @@ A one-pager to keep next to your monitor. It covers which feature to reach for, 
 | Generate → check → fix | Reviewer handoffs, `agentStop` hook | Reviewer sub-agent, `Stop` hook | — | [12](../chapters/12-loops.md) |
 | Several agents in a pipeline | Orchestrator with `agents:`, `/fleet` | Orchestrator with `subagent` tool | — | [13](../chapters/13-agent-graphs.md) |
 | Work that runs on a schedule | `copilot -p` + scheduler, `/every` | `kiro-cli chat --no-interactive` + scheduler, Web Automations | — | [11](../chapters/11-automations.md) |
+| Answers grounded in your docs (RAG) | Search tools + semantic `#codebase`, MCP (e.g. Microsoft Learn) | `knowledgeBase` resource, `/knowledge`, MCP | — | [15](../chapters/15-agentic-design-patterns.md) |
 
 A dash means the course doesn't cover that tool for this feature.
+
+## Agentic patterns at a glance
+
+| Pattern | Also known as | Use when | Chapter section |
+|---|---|---|---|
+| RAG | Retrieval-augmented generation, grounding | The agent needs private or changing knowledge | [RAG](../chapters/15-agentic-design-patterns.md#2-rag-retrieval-augmented-generation) |
+| Prompt chaining | Sequential, pipeline | Fixed steps in order | [Prompt chaining](../chapters/15-agentic-design-patterns.md#3-prompt-chaining-sequential) |
+| Routing | Handoff, triage | Distinct kinds of request | [Routing](../chapters/15-agentic-design-patterns.md#4-routing-handoff) |
+| Planning | Plan-then-execute | Big or risky changes | [Planning](../chapters/15-agentic-design-patterns.md#5-planning-plan-then-execute) |
+| Reflection | Self-critique | A cheap quality boost | [Reflection](../chapters/15-agentic-design-patterns.md#6-reflection-self-critique) |
+| Fan-out / fan-in | Parallelization, concurrent | Independent chunks; voting for confidence | [Parallelization](../chapters/15-agentic-design-patterns.md#7-parallelization-fan-out--fan-in-and-voting) |
+| Orchestrator-workers | Supervisor, magentic | Subtasks unknown up front | [Orchestrator-workers](../chapters/15-agentic-design-patterns.md#8-orchestrator-workers-supervisor-magentic) |
+| Evaluator-optimizer | Maker-checker, critic loop | Clear criteria; iterate until they pass (with a cap) | [Evaluator-optimizer](../chapters/15-agentic-design-patterns.md#9-evaluator-optimizer-maker-checker) |
+| Group chat | Debate, roundtable | Several read-only perspectives | [Group chat](../chapters/15-agentic-design-patterns.md#10-group-chat-debate) |
+| Autonomous agent | Goal loop, autopilot | Open-ended but verifiable outcome | [Autonomous agent](../chapters/15-agentic-design-patterns.md#11-autonomous-agent-goal-loop) |
+| Human-in-the-loop | HITL, approval gates | Anything irreversible or ambiguous | [Human-in-the-loop](../chapters/15-agentic-design-patterns.md#12-human-in-the-loop) |
+| Guardrails | Hooks, policies | Rules that must never be broken | [Guardrails](../chapters/15-agentic-design-patterns.md#13-guardrails) |
 
 ## Where files live
 
@@ -321,4 +339,4 @@ Local (stdio) servers use `command`, `args` and `env` in every tool. Kiro adds `
 
 ---
 
-[⬅️ Previous](../chapters/15-capstone.md) · [🏠 Contents](../README.md) · [Next ➡️](b-glossary.md)
+[⬅️ Previous](../chapters/16-capstone.md) · [🏠 Contents](../README.md) · [Next ➡️](b-glossary.md)

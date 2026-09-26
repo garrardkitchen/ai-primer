@@ -61,7 +61,7 @@ flowchart LR
 | Router | [Routing](../appendices/b-glossary.md#routing) | Sub-agent auto-selection by `description` | Coordinator with `agents:` allow-list | `AddSwitch` |
 | Cycle with exit | [Evaluator-optimizer](../appendices/b-glossary.md#evaluator-optimizer) | Review loop (`trigger`, `max_iterations`) | Reviewer ↔ Implementer handoffs | Conditional `AddEdge<T>` |
 
-The tool mappings are this course's suggestions, not vendor documentation. Anthropic's own advice still applies: start with the simplest shape that works, and add nodes only when they measurably help.
+The tool mappings are this course's suggestions, not vendor documentation. For the full catalogue of patterns, including the ones that aren't graphs (RAG, planning, reflection, human-in-the-loop), see [Chapter 15](15-agentic-design-patterns.md). Anthropic's own advice still applies: start with the simplest shape that works, and add nodes only when they measurably help.
 
 ### Where it lives
 

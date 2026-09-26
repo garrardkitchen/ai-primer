@@ -367,7 +367,7 @@ Copilot: autopilot, `/goal`, the cloud agent. Kiro: `/goal --max N`, Web autonom
 | Quality against a checklist | Evaluator-optimizer |
 | An open-ended outcome | Autonomous agent, with a budget |
 
-[Chapter 12](12-loops.md) turns evaluator-optimizer into deliberate loops, and [Chapter 13](13-agent-graphs.md) combines patterns into graphs.
+[Chapter 12](12-loops.md) turns evaluator-optimizer into deliberate loops, and [Chapter 13](13-agent-graphs.md) combines patterns into graphs. [Chapter 15](15-agentic-design-patterns.md) gathers every pattern in the course (including RAG, planning, reflection, group chat, human-in-the-loop and guardrails) into one catalogue, with aliases and links back to each section.
 
 ### When to use it (and when not to)
 

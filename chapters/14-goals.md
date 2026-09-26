@@ -261,4 +261,4 @@ A spec ([Chapter 09](09-spec-driven-development.md)): its `requirements.md` hold
 
 ---
 
-[⬅️ Previous](13-agent-graphs.md) · [🏠 Contents](../README.md) · [Next ➡️](15-capstone.md)
+[⬅️ Previous](13-agent-graphs.md) · [🏠 Contents](../README.md) · [Next ➡️](15-agentic-design-patterns.md)

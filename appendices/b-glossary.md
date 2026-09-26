@@ -84,6 +84,14 @@ The YAML block between two `---` lines at the top of a Markdown file, holding se
 
 An outcome plus verifiable acceptance criteria that an agent keeps iterating towards until they're met or a budget runs out. Kiro CLI: `/goal --max N …` (default 5 iterations). Copilot CLI: `/goal` (alias of `/autopilot`). See [Chapter 14](../chapters/14-goals.md).
 
+### Group chat
+
+A multi-agent pattern where several agents take turns in one shared conversation, steered by a manager, for example to debate a design. Microsoft notes the agents are usually read-only. [Maker-checker](#maker-checker) is a strict, turn-based special case. See [Chapter 15](../chapters/15-agentic-design-patterns.md#10-group-chat-debate).
+
+### Guardrail
+
+A deterministic check that runs on every action and blocks or fixes anything that breaks a rule, whatever the model "thinks". In this course that means [hooks](#hook) and permission rules. See [Chapter 07](../chapters/07-hooks.md) and [Chapter 15](../chapters/15-agentic-design-patterns.md#13-guardrails).
+
 ### Handoff
 
 A button defined in a VS Code `.agent.md` file (`handoffs:` with `label`, `agent`, `prompt`, `send`) that passes the conversation to another agent, e.g. Planner → Implementer. GitHub.com ignores handoffs. See [Chapter 06](../chapters/06-custom-agents.md).
@@ -96,6 +104,10 @@ Running an agent from a script with no interactive session, e.g. `kiro-cli chat 
 
 A command (or, in Kiro, an agent prompt) that runs automatically on an event, such as before a tool call or when the agent stops. The model doesn't decide whether a hook runs, which makes hooks the place for rules that must always hold. See [Chapter 07](../chapters/07-hooks.md).
 
+### Human-in-the-loop
+
+Explicit checkpoints where a person approves, edits or answers before the agent continues: spec approval gates, handoffs with `send: false`, `ask` permissions, draft pull requests. Often shortened to HITL. See [Chapter 15](../chapters/15-agentic-design-patterns.md#12-human-in-the-loop).
+
 ### Inclusion mode
 
 How a Kiro steering file gets into context: `always` (the default), `fileMatch`, `auto` (matched on `description`) or `manual` (`#name` or `/name`). Set with `inclusion:` in the front matter. See [Chapter 03](../chapters/03-kiro-steering.md).
@@ -104,6 +116,10 @@ How a Kiro steering file gets into context: `always` (the default), `fileMatch`,
 
 A Markdown file of rules Copilot adds to the context: `.github/copilot-instructions.md` (always on) or `.github/instructions/*.instructions.md` (targeted with `applyTo` or loaded on demand with `description`). Kiro's equivalent is [steering](#steering). See [Chapter 02](../chapters/02-instruction-files.md).
 
+### Knowledge base
+
+An index of documents or code that an agent can search. Kiro agents declare one with a `knowledgeBase` resource (`best` = semantic, `fast` = keyword/BM25), and the experimental `/knowledge` command manages them in the CLI. It's one way to do [RAG](#rag). See [Chapter 15](../chapters/15-agentic-design-patterns.md#2-rag-retrieval-augmented-generation).
+
 ### LLM
 
 Large language model: the AI model that reads text (as [tokens](#token)) and predicts what comes next. On its own it only answers; wrapped in an agent loop with tools, it becomes an [agent](#agent). See [Chapter 01](../chapters/01-how-ai-coding-agents-work.md).
@@ -111,6 +127,10 @@ Large language model: the AI model that reads text (as [tokens](#token)) and pre
 ### Loop
 
 Repeating a step until a stop condition is met, with a cap as a backstop. Safe loops have a body, a check, feedback, a stop condition and a cap. See [Chapter 12](../chapters/12-loops.md).
+
+### Maker-checker
+
+Microsoft's name for the [evaluator-optimizer](#evaluator-optimizer) loop: a maker produces, a checker evaluates against clear criteria, and it repeats until it passes or hits an iteration cap with a fallback. Also called generator-verifier or critic loop. See [Chapter 15](../chapters/15-agentic-design-patterns.md#9-evaluator-optimizer-maker-checker).
 
 ### Matcher
 
@@ -136,6 +156,10 @@ An Anthropic pattern where a central LLM breaks a task into subtasks on the fly,
 
 An Anthropic pattern that runs LLM calls side by side, either **sectioning** (independent subtasks) or **voting** (the same task several times for confidence). In this course: Copilot CLI `/fleet` and parallel Kiro sub-agents. See [Chapter 06](../chapters/06-custom-agents.md).
 
+### Planning
+
+An agentic pattern: produce an explicit plan (steps, files, tests), get it approved, then execute it. Kiro's Plan agent and specs, and Copilot's plan mode and Planner agent, all implement it. See [Chapter 15](../chapters/15-agentic-design-patterns.md#5-planning-plan-then-execute).
+
 ### Power
 
 A Kiro package that bundles MCP servers, skills and steering, and activates on keywords so its tools don't sit in context all the time. Stored in `~/.kiro/powers/`; the new format follows the Agent Plugins spec. See [Chapter 08](../chapters/08-mcp-servers.md).
@@ -156,9 +180,21 @@ A reusable Copilot prompt (`.github/prompts/*.prompt.md`) that you run as `/name
 
 Testing a rule ("for every valid input, X holds") against many generated inputs instead of a few hand-picked ones. When a test fails, shrinking reduces the input to a minimal counterexample. Kiro's IDE derives these properties from EARS requirements. See [Chapter 09](../chapters/09-spec-driven-development.md).
 
+### RAG
+
+Retrieval-augmented generation: retrieve relevant content from a trusted source, add it to the prompt, then generate an answer grounded in it (ideally with citations). In *agentic* RAG the agent decides when, where and how often to search. See [Chapter 15](../chapters/15-agentic-design-patterns.md#2-rag-retrieval-augmented-generation).
+
+### Reflection
+
+An agentic pattern where the same agent reviews its own output against criteria and revises it. When a separate agent does the checking it becomes [evaluator-optimizer](#evaluator-optimizer). See [Chapter 15](../chapters/15-agentic-design-patterns.md#6-reflection-self-critique).
+
 ### Routing
 
 An Anthropic pattern that classifies the input and sends it to a specialised prompt, agent or model. In this course: Kiro picks sub-agents by their `description`, and a Copilot coordinator can route between the agents in its `agents:` list. See [Chapter 06](../chapters/06-custom-agents.md).
+
+### Semantic search
+
+Search by meaning rather than exact words, using an index of embeddings. Copilot's `#codebase` tool and Kiro's `best` knowledge bases are semantic; grep and Kiro's `fast` index are keyword-based. See [Chapter 15](../chapters/15-agentic-design-patterns.md#2-rag-retrieval-augmented-generation).
 
 ### Skill
 

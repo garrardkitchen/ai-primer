@@ -44,7 +44,7 @@ flowchart LR
         C10["10 Where files live"]
     end
     subgraph P6["Part 6: Advanced"]
-        C11["11 Automations"] --> C12["12 Loops"] --> C13["13 Agent graphs"] --> C14["14 Goals"] --> C15["15 Capstone"]
+        C11["11 Automations"] --> C12["12 Loops"] --> C13["13 Agent graphs"] --> C14["14 Goals"] --> C15["15 Design patterns"] --> C16["16 Capstone"]
     end
     P1 --> P2 --> P3 --> P4 --> P5 --> P6
 ```
@@ -56,7 +56,7 @@ flowchart LR
 | 3. Shape agent behaviour | [06](06-custom-agents.md), [07](07-hooks.md), [08](08-mcp-servers.md) | build personas, guardrails and tool connections |
 | 4. Structured delivery | [09](09-spec-driven-development.md) | plan features as specs before coding |
 | 5. Organise and share | [10](10-where-files-live-and-sharing.md) | put files in the right place and share them across repos |
-| 6. Advanced | [11](11-automations.md), [12](12-loops.md), [13](13-agent-graphs.md), [14](14-goals.md), [15](15-capstone.md) | run agents on a schedule, in loops, graphs and towards goals |
+| 6. Advanced | [11](11-automations.md), [12](12-loops.md), [13](13-agent-graphs.md), [14](14-goals.md), [15](15-agentic-design-patterns.md), [16](16-capstone.md) | run agents on a schedule, in loops, graphs and towards goals; learn the design patterns behind them |
 
 #### How every chapter is laid out
 
@@ -93,7 +93,7 @@ The first time a new term appears, it links to the [glossary](../appendices/b-gl
 
 #### A preview of the maturity ladder
 
-You don't need to adopt everything at once. Chapter 15 ends with a realistic adoption path, and here's the short version:
+You don't need to adopt everything at once. Chapter 16 ends with a realistic adoption path, and here's the short version:
 
 | When | Adopt | Chapters |
 |---|---|---|
