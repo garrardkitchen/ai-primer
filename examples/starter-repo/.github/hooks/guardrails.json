@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "bash|powershell",
+        "bash": "dotnet run --file scripts/hooks/guard.cs",
+        "powershell": "dotnet run --file scripts/hooks/guard.cs",
+        "cwd": ".",
+        "timeoutSec": 30
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "matcher": "edit|create",
+        "bash": "dotnet format whitespace . --folder --verbosity quiet",
+        "powershell": "dotnet format whitespace . --folder --verbosity quiet",
+        "cwd": ".",
+        "timeoutSec": 60
+      }
+    ]
+  }
+}

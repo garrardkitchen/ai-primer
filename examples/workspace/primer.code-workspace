@@ -1,0 +1,19 @@
+{
+  // A multi-root VS Code workspace: open it with File > Open Workspace from File...
+  // Each folder keeps its own .github/ and .kiro/ customizations; agents discover them per folder.
+  "folders": [
+    { "name": "📦 TodoApi (starter repo)", "path": "../starter-repo" },
+    { "name": "🧠 Shared skills", "path": "../skills" },
+    { "name": "🔄 Sharing scripts", "path": "../sharing" }
+  ],
+  "settings": {
+    // Monorepos: also load customizations from the parent git repo root (off by default).
+    "chat.useCustomizationsInParentRepositories": true,
+    // Load nested AGENTS.md files in sub-folders (off by default).
+    "chat.useNestedAgentsMdFiles": true,
+    "files.eol": "\n"
+  },
+  "extensions": {
+    "recommendations": ["github.copilot-chat", "ms-dotnettools.csdevkit", "ms-python.python"]
+  }
+}

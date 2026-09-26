@@ -1,0 +1,11 @@
+# Fires ai-evergreen.service every Monday at 03:00 (plus up to 15 minutes of random delay).
+[Unit]
+Description=Weekly AI evergreening job
+
+[Timer]
+OnCalendar=Mon *-*-* 03:00:00
+Persistent=true
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

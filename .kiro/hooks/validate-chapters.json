@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate chapter template",
+      "description": "When the agent saves a chapter, check it still follows chapters/_TEMPLATE.md.",
+      "trigger": "PostFileSave",
+      "matcher": "chapters/[^/]+\\.md$",
+      "action": { "type": "command", "command": "dotnet run --file tools/validate-chapters.cs -- {{filePath}}" },
+      "timeout": 60
+    }
+  ]
+}

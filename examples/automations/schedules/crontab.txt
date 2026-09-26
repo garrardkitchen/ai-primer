@@ -1,0 +1,18 @@
+# Install with:  crontab -e   (then paste these lines)   ·   List with: crontab -l
+# First:  mkdir -p ~/.ai-automations/logs && chmod +x ~/ai-automations/run-agent.sh
+# cron has a minimal PATH, so set it explicitly. Variables are NOT expanded on assignment lines,
+# but $HOME is expanded inside commands because each command runs through /bin/sh.
+# Unattended Kiro runs need KIRO_API_KEY. Don't paste the key here: keep it in a file only you can
+# read (chmod 600 ~/.ai-automations/env) containing `export KIRO_API_KEY=...`, and source it per job.
+PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/local/share/dotnet
+
+# ┌ minute  ┌ hour  ┌ day-of-month  ┌ month  ┌ day-of-week (0 = Sunday)
+# │         │       │               │        │
+# Nightly security scan at 02:00
+  0         2       *               *        *    . $HOME/.ai-automations/env && $HOME/ai-automations/run-agent.sh kiro $HOME/ai-automations/prompts/security-scan.md $HOME/src/todo-api >> $HOME/.ai-automations/logs/cron.log 2>&1
+
+# Evergreening every Monday at 03:00
+  0         3       *               *        1    . $HOME/.ai-automations/env && $HOME/ai-automations/run-agent.sh kiro $HOME/ai-automations/prompts/evergreening.md $HOME/src/todo-api >> $HOME/.ai-automations/logs/cron.log 2>&1
+
+# Implement one 'ai-ready' GitLab story every 30 minutes during working hours, Monday to Friday
+  */30      9-17    *               *        1-5  . $HOME/.ai-automations/env && cd $HOME/src/todo-api && dotnet run --file $HOME/ai-automations/implement-story.cs -- --prompt $HOME/ai-automations/prompts/implement-story.md --label ai-ready >> $HOME/.ai-automations/logs/stories.log 2>&1

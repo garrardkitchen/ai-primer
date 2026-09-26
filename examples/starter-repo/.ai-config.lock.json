@@ -1,0 +1,28 @@
+{
+  "files": {
+    ".claude/skills/dependency-age-check/SKILL.md": "c519f3b096dbddd4ed4e9438b83600f4bdcd4f151776582b13af82a57116807b",
+    ".claude/skills/dependency-age-check/references/upgrade-assessment.md": "3d291abccc7556306e962e96923b0c00b4ff12a6baa4020e84cb875d79c2eb72",
+    ".claude/skills/dependency-age-check/scripts/dep-age.cs": "b84e07635a4e3175254789fee1c07ccf0e120f8045e2c14e029e96247d001d08",
+    ".claude/skills/dependency-age-check/scripts/dep_age.py": "b9c0adcbee09a84554bf5611be14e3455636d50915eba0585fe8d64decf5cd6d",
+    ".claude/skills/release-notes/SKILL.md": "f47de60487e49ef165d4913958e7256b8bc3ae997217a351015aff35d6cf0244",
+    ".claude/skills/release-notes/assets/release-notes-template.md": "06e00e9efe7e05309d2e4278072ec0a95cb796c7a0906ab4c02764707e668b43",
+    ".claude/skills/release-notes/scripts/release-notes.cs": "9b125ede7494d3069dd969410071b5b5b0f71245c5812565b967be28e02ca6cb",
+    ".claude/skills/release-notes/scripts/release_notes.py": "2e3ec86f149fa3690635ba7b79480a00f3494185c00250c98c7fbd4c94ec2489",
+    ".github/skills/dependency-age-check/SKILL.md": "c519f3b096dbddd4ed4e9438b83600f4bdcd4f151776582b13af82a57116807b",
+    ".github/skills/dependency-age-check/references/upgrade-assessment.md": "3d291abccc7556306e962e96923b0c00b4ff12a6baa4020e84cb875d79c2eb72",
+    ".github/skills/dependency-age-check/scripts/dep-age.cs": "b84e07635a4e3175254789fee1c07ccf0e120f8045e2c14e029e96247d001d08",
+    ".github/skills/dependency-age-check/scripts/dep_age.py": "b9c0adcbee09a84554bf5611be14e3455636d50915eba0585fe8d64decf5cd6d",
+    ".github/skills/release-notes/SKILL.md": "f47de60487e49ef165d4913958e7256b8bc3ae997217a351015aff35d6cf0244",
+    ".github/skills/release-notes/assets/release-notes-template.md": "06e00e9efe7e05309d2e4278072ec0a95cb796c7a0906ab4c02764707e668b43",
+    ".github/skills/release-notes/scripts/release-notes.cs": "9b125ede7494d3069dd969410071b5b5b0f71245c5812565b967be28e02ca6cb",
+    ".github/skills/release-notes/scripts/release_notes.py": "2e3ec86f149fa3690635ba7b79480a00f3494185c00250c98c7fbd4c94ec2489",
+    ".kiro/skills/dependency-age-check/SKILL.md": "c519f3b096dbddd4ed4e9438b83600f4bdcd4f151776582b13af82a57116807b",
+    ".kiro/skills/dependency-age-check/references/upgrade-assessment.md": "3d291abccc7556306e962e96923b0c00b4ff12a6baa4020e84cb875d79c2eb72",
+    ".kiro/skills/dependency-age-check/scripts/dep-age.cs": "b84e07635a4e3175254789fee1c07ccf0e120f8045e2c14e029e96247d001d08",
+    ".kiro/skills/dependency-age-check/scripts/dep_age.py": "b9c0adcbee09a84554bf5611be14e3455636d50915eba0585fe8d64decf5cd6d",
+    ".kiro/skills/release-notes/SKILL.md": "f47de60487e49ef165d4913958e7256b8bc3ae997217a351015aff35d6cf0244",
+    ".kiro/skills/release-notes/assets/release-notes-template.md": "06e00e9efe7e05309d2e4278072ec0a95cb796c7a0906ab4c02764707e668b43",
+    ".kiro/skills/release-notes/scripts/release-notes.cs": "9b125ede7494d3069dd969410071b5b5b0f71245c5812565b967be28e02ca6cb",
+    ".kiro/skills/release-notes/scripts/release_notes.py": "2e3ec86f149fa3690635ba7b79480a00f3494185c00250c98c7fbd4c94ec2489"
+  }
+}

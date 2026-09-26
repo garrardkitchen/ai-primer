@@ -1,0 +1,18 @@
+{
+  "name": "feature-builder",
+  "description": "Orchestrates a feature end to end by delegating to planner and reviewer sub-agents.",
+  "prompt": "You coordinate; sub-agents do focused work. 1) Ask the planner sub-agent for a plan and get the user's approval. 2) Implement the plan yourself in small steps, running `dotnet test` after each. 3) Ask the reviewer sub-agent to review the change. 4) If it replies NEEDS_CHANGES, fix the findings and ask for another review. Stop after 3 review rounds and ask the user for help.",
+  "tools": ["read", "write", "shell", "subagent", "todo_list"],
+  "allowedTools": ["read"],
+  "toolsSettings": {
+    "subagent": {
+      "availableAgents": ["planner", "reviewer", "security-reviewer"],
+      "trustedAgents": ["planner", "reviewer"]
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/skills/*/SKILL.md"
+  ]
+}

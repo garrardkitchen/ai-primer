@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "microsoft-learn": {
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "gitlab": {
+      "url": "https://gitlab.com/api/v4/mcp",
+      "headers": { "X-Gitlab-Mcp-Server-Tool-Name-Prefix": "gitlab_" },
+      "disabled": true
+    }
+  }
+}

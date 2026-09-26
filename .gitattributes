@@ -1,0 +1,9 @@
+# Shebang scripts (#!/usr/bin/env -S dotnet --) break with Windows CRLF line endings,
+# so keep scripts LF everywhere.
+*.cs    text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+*.ps1   text eol=crlf
+*.json  text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf

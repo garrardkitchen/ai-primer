@@ -1,0 +1,67 @@
+# GitLab CI: three scheduled AI jobs in one pipeline file.
+#
+# Create one pipeline schedule per job (Build > Pipeline schedules, or glab), each setting AI_JOB:
+#   glab schedule create --cron "0 2 * * *"    --ref main --description "AI security scan" --variable AI_JOB:security
+#   glab schedule create --cron "0 3 * * 1"    --ref main --description "AI evergreening"  --variable AI_JOB:evergreen
+#   glab schedule create --cron "*/30 9-17 * * 1-5" --ref main --description "AI stories" --variable AI_JOB:story
+#
+# CI/CD variables (Settings > CI/CD > Variables, masked + protected):
+#   KIRO_API_KEY   Kiro API key for headless runs
+#   GITLAB_TOKEN   Project access token (role Developer, scopes api + write_repository), used by glab and git push
+#
+# The schedule runs with its owner's permissions, so create schedules from a dedicated bot account if you can.
+
+default:
+  image: mcr.microsoft.com/dotnet/sdk:10.0
+
+.ai-agent:
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq curl git > /dev/null
+    - curl -fsSL https://cli.kiro.dev/install | bash
+    - export PATH="$HOME/.local/bin:$PATH"
+    # glab: install from the official release. Pin the version you tested and check the asset name on
+    # https://gitlab.com/gitlab-org/cli/-/releases
+    - curl -fsSL "https://gitlab.com/gitlab-org/cli/-/releases/v1.119.0/downloads/glab_1.119.0_linux_amd64.deb" -o /tmp/glab.deb && apt-get install -y -qq /tmp/glab.deb > /dev/null
+    - git config user.name "AI Automation" && git config user.email "ai-bot@example.com"
+    - git remote set-url origin "https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+
+# 1) Nightly security scan: read-only; the report is kept as a job artifact.
+security-scan:
+  extends: .ai-agent
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $AI_JOB == "security"
+  script:
+    - dotnet package list --vulnerable --include-transitive --format json > vulnerable-packages.json
+    - dotnet run --file .kiro/skills/dependency-age-check/scripts/dep-age.cs -- --format json > dependency-age.json
+    - kiro-cli chat --no-interactive --trust-tools=fs_read,fs_write,execute_bash,grep,glob "$(cat automations/prompts/security-scan.md)" </dev/null
+  artifacts:
+    when: always
+    paths: [security-report.md, vulnerable-packages.json, dependency-age.json]
+    expire_in: 30 days
+
+# 2) Weekly evergreening: patch/minor upgrades plus an upgrade plan, delivered as a draft MR.
+evergreening:
+  extends: .ai-agent
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $AI_JOB == "evergreen"
+  script:
+    - git switch -c "ai/evergreen-$CI_PIPELINE_ID"
+    # pipefail: without it, `| tee` would hide a failing agent. </dev/null: never wait for input.
+    - set -o pipefail; kiro-cli chat --no-interactive --trust-tools=fs_read,fs_write,execute_bash,grep,glob "$(cat automations/prompts/evergreening.md)" </dev/null | tee /tmp/agent.log
+    - dotnet test
+    - |
+      if [ -n "$(git status --porcelain)" ]; then
+        git add --all && git commit -m "chore(deps): AI evergreening ($CI_PIPELINE_ID)"
+        git push -u origin "ai/evergreen-$CI_PIPELINE_ID"
+        glab mr create --source-branch "ai/evergreen-$CI_PIPELINE_ID" --target-branch main \
+          --title "Draft: dependency updates ($CI_PIPELINE_ID)" --description "$(tail -c 3000 /tmp/agent.log)" \
+          --label ai-generated --draft --remove-source-branch --yes
+      fi
+
+# 3) Implement the oldest 'ai-ready' user story and open a draft MR.
+implement-story:
+  extends: .ai-agent
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $AI_JOB == "story"
+  script:
+    - dotnet run --file automations/implement-story.cs -- --prompt automations/prompts/implement-story.md --label ai-ready --agent kiro

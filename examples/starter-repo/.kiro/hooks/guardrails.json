@@ -1,0 +1,28 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block destructive shell commands",
+      "description": "Runs guard.cs before every shell command; exit code 2 blocks it.",
+      "trigger": "PreToolUse",
+      "matcher": "shell|execute_bash",
+      "action": { "type": "command", "command": "dotnet run --file scripts/hooks/guard.cs" },
+      "timeout": 60
+    },
+    {
+      "name": "Format C# files the agent saves",
+      "trigger": "PostFileSave",
+      "matcher": "\\.cs$",
+      "action": { "type": "command", "command": "dotnet format whitespace . --folder --include {{filePath}}" }
+    },
+    {
+      "name": "Run tests before finishing",
+      "description": "Agent action: costs credits, so keep the prompt short.",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "If you changed any C# code in this turn, run `dotnet test` and fix any failures before you finish. If you changed no code, do nothing."
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# GitHub Actions: weekly AI evergreening that opens a draft pull request.
+# Save as .github/workflows/ai-evergreen.yml. Add the KIRO_API_KEY repository secret.
+name: AI evergreening
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'          # Mondays 03:17 (avoid minute 0: busy time, runs may be delayed)
+      timezone: 'Europe/London'   # optional; default is UTC
+  workflow_dispatch: {}           # "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+  pull-requests: write
+
+defaults:
+  run:
+    shell: bash   # explicit bash adds -o pipefail, so `| tee` can't hide a failing agent
+
+jobs:
+  evergreen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install Kiro CLI
+        run: |
+          curl -fsSL https://cli.kiro.dev/install | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Run the evergreening agent
+        env:
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+        run: |
+          git switch -c "ai/evergreen-${{ github.run_id }}"
+          kiro-cli chat --no-interactive --trust-tools=fs_read,fs_write,execute_bash,grep,glob \
+            "$(cat automations/prompts/evergreening.md)" </dev/null | tee "$RUNNER_TEMP/agent.log"
+      - name: Verify
+        run: dotnet test
+      - name: Open a draft pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing to update"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all && git commit -m "chore(deps): AI evergreening (${{ github.run_id }})"
+          git push -u origin HEAD
+          # --label fails if the label doesn't exist yet, so create it first (--force = no error if it does).
+          gh label create ai-generated --force --description "Opened by an AI automation"
+          gh pr create --draft --title "Draft: dependency updates" --body "$(tail -c 3000 "$RUNNER_TEMP/agent.log")" --label ai-generated

@@ -1,0 +1,14 @@
+# Linux systemd user service (runs once when its timer fires).
+# Install:  cp ai-evergreen.service ai-evergreen.timer ~/.config/systemd/user/
+#           systemctl --user daemon-reload && systemctl --user enable --now ai-evergreen.timer
+# Check:    systemctl --user list-timers   ·   journalctl --user -u ai-evergreen.service
+# Tip:      loginctl enable-linger "$USER"   (keeps user timers running while you're logged out)
+# Secrets:  run-agent.sh sources ~/.ai-automations/env (chmod 600) for KIRO_API_KEY; keep keys out of unit files.
+[Unit]
+Description=AI evergreening job (dependency updates) for todo-api
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/src/todo-api
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:%h/.dotnet:%h/.local/bin
+ExecStart=/bin/bash %h/ai-automations/run-agent.sh kiro %h/ai-automations/prompts/evergreening.md %h/src/todo-api

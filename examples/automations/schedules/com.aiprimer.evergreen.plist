@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  macOS launchd job: weekly evergreening every Monday at 03:00.
+  Unlike cron, launchd runs a missed job when the Mac wakes up.
+
+  Install:  cp com.aiprimer.evergreen.plist ~/Library/LaunchAgents/
+            launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.aiprimer.evergreen.plist
+  Run now:  launchctl kickstart gui/$(id -u)/com.aiprimer.evergreen
+  Remove:   launchctl bootout gui/$(id -u)/com.aiprimer.evergreen
+
+  Replace /Users/YOU with your home folder (launchd does not expand ~ or $HOME).
+  KIRO_API_KEY: run-agent.sh sources ~/.ai-automations/env (chmod 600), so never put the key in this plist.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.aiprimer.evergreen</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/YOU/ai-automations/run-agent.sh</string>
+    <string>kiro</string>
+    <string>/Users/YOU/ai-automations/prompts/evergreening.md</string>
+    <string>/Users/YOU/src/todo-api</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/local/share/dotnet:/Users/YOU/.local/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key><integer>1</integer>
+    <key>Hour</key><integer>3</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/tmp/aiprimer-evergreen.out</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/aiprimer-evergreen.err</string>
+</dict>
+</plist>
