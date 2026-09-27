@@ -13,12 +13,14 @@ A one-pager to keep next to your monitor. It covers which feature to reach for, 
 | Something that must happen **every** time | Hook | Hook | — | [07](../chapters/07-hooks.md) |
 | Different tools, permissions or persona | Custom agent (`.agent.md`) | Custom agent (JSON or Markdown) | — | [06](../chapters/06-custom-agents.md) |
 | External data or APIs | MCP server | MCP server (or a Power) | — | [08](../chapters/08-mcp-servers.md) |
-| A structured feature process | Planner agent + plan mode | Spec (`.kiro/specs/`) | — | [09](../chapters/09-spec-driven-development.md) |
-| "Keep going until it's done" | `/goal` (= `/autopilot`) | `/goal --max N` | — | [14](../chapters/14-goals.md) |
-| Generate → check → fix | Reviewer handoffs, `agentStop` hook | Reviewer sub-agent, `Stop` hook | — | [12](../chapters/12-loops.md) |
-| Several agents in a pipeline | Orchestrator with `agents:`, `/fleet` | Orchestrator with `subagent` tool | — | [13](../chapters/13-agent-graphs.md) |
-| Work that runs on a schedule | `copilot -p` + scheduler, `/every` | `kiro-cli chat --no-interactive` + scheduler, Web Automations | — | [11](../chapters/11-automations.md) |
-| Answers grounded in your docs (RAG) | Search tools + semantic `#codebase`, MCP (e.g. Microsoft Learn) | `knowledgeBase` resource, `/knowledge`, MCP | — | [15](../chapters/15-agentic-design-patterns.md) |
+| Another team's agent to do work (agent ↔ agent) | A2A client in a skill script (no built-in A2A found) | A2A client in a skill script (no built-in A2A found) | — | [09](../chapters/09-agent-protocols.md) |
+| Your agent inside another editor (Zed, JetBrains) | `copilot --acp` (public preview) | `kiro-cli acp` | — | [09](../chapters/09-agent-protocols.md) |
+| A structured feature process | Planner agent + plan mode | Spec (`.kiro/specs/`) | — | [10](../chapters/10-spec-driven-development.md) |
+| "Keep going until it's done" | `/goal` (= `/autopilot`) | `/goal --max N` | — | [15](../chapters/15-goals.md) |
+| Generate → check → fix | Reviewer handoffs, `agentStop` hook | Reviewer sub-agent, `Stop` hook | — | [13](../chapters/13-loops.md) |
+| Several agents in a pipeline | Orchestrator with `agents:`, `/fleet` | Orchestrator with `subagent` tool | — | [14](../chapters/14-agent-graphs.md) |
+| Work that runs on a schedule | `copilot -p` + scheduler, `/every` | `kiro-cli chat --no-interactive` + scheduler, Web Automations | — | [12](../chapters/12-automations.md) |
+| Answers grounded in your docs (RAG) | Search tools + semantic `#codebase`, MCP (e.g. Microsoft Learn) | `knowledgeBase` resource, `/knowledge`, MCP | — | [16](../chapters/16-agentic-design-patterns.md) |
 
 A dash means the course doesn't cover that tool for this feature.
 
@@ -26,18 +28,18 @@ A dash means the course doesn't cover that tool for this feature.
 
 | Pattern | Also known as | Use when | Chapter section |
 |---|---|---|---|
-| RAG | Retrieval-augmented generation, grounding | The agent needs private or changing knowledge | [RAG](../chapters/15-agentic-design-patterns.md#2-rag-retrieval-augmented-generation) |
-| Prompt chaining | Sequential, pipeline | Fixed steps in order | [Prompt chaining](../chapters/15-agentic-design-patterns.md#3-prompt-chaining-sequential) |
-| Routing | Handoff, triage | Distinct kinds of request | [Routing](../chapters/15-agentic-design-patterns.md#4-routing-handoff) |
-| Planning | Plan-then-execute | Big or risky changes | [Planning](../chapters/15-agentic-design-patterns.md#5-planning-plan-then-execute) |
-| Reflection | Self-critique | A cheap quality boost | [Reflection](../chapters/15-agentic-design-patterns.md#6-reflection-self-critique) |
-| Fan-out / fan-in | Parallelization, concurrent | Independent chunks; voting for confidence | [Parallelization](../chapters/15-agentic-design-patterns.md#7-parallelization-fan-out--fan-in-and-voting) |
-| Orchestrator-workers | Supervisor, magentic | Subtasks unknown up front | [Orchestrator-workers](../chapters/15-agentic-design-patterns.md#8-orchestrator-workers-supervisor-magentic) |
-| Evaluator-optimizer | Maker-checker, critic loop | Clear criteria; iterate until they pass (with a cap) | [Evaluator-optimizer](../chapters/15-agentic-design-patterns.md#9-evaluator-optimizer-maker-checker) |
-| Group chat | Debate, roundtable | Several read-only perspectives | [Group chat](../chapters/15-agentic-design-patterns.md#10-group-chat-debate) |
-| Autonomous agent | Goal loop, autopilot | Open-ended but verifiable outcome | [Autonomous agent](../chapters/15-agentic-design-patterns.md#11-autonomous-agent-goal-loop) |
-| Human-in-the-loop | HITL, approval gates | Anything irreversible or ambiguous | [Human-in-the-loop](../chapters/15-agentic-design-patterns.md#12-human-in-the-loop) |
-| Guardrails | Hooks, policies | Rules that must never be broken | [Guardrails](../chapters/15-agentic-design-patterns.md#13-guardrails) |
+| RAG | Retrieval-augmented generation, grounding | The agent needs private or changing knowledge | [RAG](../chapters/16-agentic-design-patterns.md#2-rag-retrieval-augmented-generation) |
+| Prompt chaining | Sequential, pipeline | Fixed steps in order | [Prompt chaining](../chapters/16-agentic-design-patterns.md#3-prompt-chaining-sequential) |
+| Routing | Handoff, triage | Distinct kinds of request | [Routing](../chapters/16-agentic-design-patterns.md#4-routing-handoff) |
+| Planning | Plan-then-execute | Big or risky changes | [Planning](../chapters/16-agentic-design-patterns.md#5-planning-plan-then-execute) |
+| Reflection | Self-critique | A cheap quality boost | [Reflection](../chapters/16-agentic-design-patterns.md#6-reflection-self-critique) |
+| Fan-out / fan-in | Parallelization, concurrent | Independent chunks; voting for confidence | [Parallelization](../chapters/16-agentic-design-patterns.md#7-parallelization-fan-out--fan-in-and-voting) |
+| Orchestrator-workers | Supervisor, magentic | Subtasks unknown up front | [Orchestrator-workers](../chapters/16-agentic-design-patterns.md#8-orchestrator-workers-supervisor-magentic) |
+| Evaluator-optimizer | Maker-checker, critic loop | Clear criteria; iterate until they pass (with a cap) | [Evaluator-optimizer](../chapters/16-agentic-design-patterns.md#9-evaluator-optimizer-maker-checker) |
+| Group chat | Debate, roundtable | Several read-only perspectives | [Group chat](../chapters/16-agentic-design-patterns.md#10-group-chat-debate) |
+| Autonomous agent | Goal loop, autopilot | Open-ended but verifiable outcome | [Autonomous agent](../chapters/16-agentic-design-patterns.md#11-autonomous-agent-goal-loop) |
+| Human-in-the-loop | HITL, approval gates | Anything irreversible or ambiguous | [Human-in-the-loop](../chapters/16-agentic-design-patterns.md#12-human-in-the-loop) |
+| Guardrails | Hooks, policies | Rules that must never be broken | [Guardrails](../chapters/16-agentic-design-patterns.md#13-guardrails) |
 
 ## Where files live
 
@@ -52,7 +54,7 @@ A dash means the course doesn't cover that tool for this feature.
 | Prompt files / commands | `.github/prompts/*.prompt.md` (Local harness only; deprecated for Agent Host) | VS Code profile | `inclusion: manual` steering → `/name` | `~/.kiro/steering/` | `.claude/commands/*.md` (legacy) |
 | Specs | — | — | `.kiro/specs/<name>/` | — | — |
 
-The Copilot "user" paths are for the CLI and VS Code's Agent Host. VS Code's Local harness keeps user-level instructions and prompt files in profile storage instead; create them through the Agent Customizations editor, because the exact folder isn't documented. VS Code user settings live in `%APPDATA%\Code\User\` (Windows), `$HOME/Library/Application Support/Code/User/` (macOS) and `$HOME/.config/Code/User/` (Linux). Details: [Chapter 10](../chapters/10-where-files-live-and-sharing.md).
+The Copilot "user" paths are for the CLI and VS Code's Agent Host. VS Code's Local harness keeps user-level instructions and prompt files in profile storage instead; create them through the Agent Customizations editor, because the exact folder isn't documented. VS Code user settings live in `%APPDATA%\Code\User\` (Windows), `$HOME/Library/Application Support/Code/User/` (macOS) and `$HOME/.config/Code/User/` (Linux). Details: [Chapter 11](../chapters/11-where-files-live-and-sharing.md).
 
 ## Key commands
 
@@ -339,4 +341,4 @@ Local (stdio) servers use `command`, `args` and `env` in every tool. Kiro adds `
 
 ---
 
-[⬅️ Previous](../chapters/16-capstone.md) · [🏠 Contents](../README.md) · [Next ➡️](b-glossary.md)
+[⬅️ Previous](../chapters/17-capstone.md) · [🏠 Contents](../README.md) · [Next ➡️](b-glossary.md)

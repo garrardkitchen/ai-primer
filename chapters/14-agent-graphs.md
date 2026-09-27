@@ -1,8 +1,8 @@
-# Chapter 13: Agent graphs
+# Chapter 14: Agent graphs
 
 > **Level:** 🔴 Advanced · **Time:** ~50 min · **Applies to:** Kiro · GitHub Copilot · Microsoft Agent Framework (C#)
 >
-> **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 12](12-loops.md)
+> **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 13](13-loops.md)
 
 A loop is one arrow pointing backwards. A graph is many agents and many arrows: three researchers working in parallel, an implementer waiting for all of them, and a reviewer that can send work back. In this chapter you'll draw those graphs, then run them in Kiro, in Copilot, and in plain C#.
 
@@ -61,7 +61,7 @@ flowchart LR
 | Router | [Routing](../appendices/b-glossary.md#routing) | Sub-agent auto-selection by `description` | Coordinator with `agents:` allow-list | `AddSwitch` |
 | Cycle with exit | [Evaluator-optimizer](../appendices/b-glossary.md#evaluator-optimizer) | Review loop (`trigger`, `max_iterations`) | Reviewer ↔ Implementer handoffs | Conditional `AddEdge<T>` |
 
-The tool mappings are this course's suggestions, not vendor documentation. For the full catalogue of patterns, including the ones that aren't graphs (RAG, planning, reflection, human-in-the-loop), see [Chapter 15](15-agentic-design-patterns.md). Anthropic's own advice still applies: start with the simplest shape that works, and add nodes only when they measurably help.
+The tool mappings are this course's suggestions, not vendor documentation. For the full catalogue of patterns, including the ones that aren't graphs (RAG, planning, reflection, human-in-the-loop), see [Chapter 16](16-agentic-design-patterns.md). Anthropic's own advice still applies: start with the simplest shape that works, and add nodes only when they measurably help.
 
 ### Where it lives
 
@@ -80,7 +80,7 @@ The starter repo ships a ready-made graph in both tools:
 - Kiro: [feature-builder.json](../examples/starter-repo/.kiro/agents/feature-builder.json) orchestrates [planner.json](../examples/starter-repo/.kiro/agents/planner.json) and [reviewer.json](../examples/starter-repo/.kiro/agents/reviewer.json) (and may call `security-reviewer`), and implements the plan itself. [implementer.json](../examples/starter-repo/.kiro/agents/implementer.json) is there when you want to step through planner → implementer → reviewer by hand with `/agent swap`.
 - Copilot: [feature-builder.agent.md](../examples/starter-repo/.github/agents/feature-builder.agent.md) orchestrates the Planner, Implementer and Reviewer agents, which are also linked by handoffs.
 
-Commit them with the code, so the whole team (and the scheduled jobs from [Chapter 11](11-automations.md)) runs the same graph.
+Commit them with the code, so the whole team (and the scheduled jobs from [Chapter 12](12-automations.md)) runs the same graph.
 
 ### Using it in a VS Code workspace
 
@@ -91,7 +91,7 @@ Commit them with the code, so the whole team (and the scheduled jobs from [Chapt
 
 ### Sharing it across repos
 
-Graphs are just agent files, so they share like agents: user-level folders, the ai-config sync script, or org/enterprise agents on GitHub (see [Chapter 10](10-where-files-live-and-sharing.md)). Code-level graphs share like any other code: a NuGet package or a shared repo.
+Graphs are just agent files, so they share like agents: user-level folders, the ai-config sync script, or org/enterprise agents on GitHub (see [Chapter 11](11-where-files-live-and-sharing.md)). Code-level graphs share like any other code: a NuGet package or a shared repo.
 
 ### Worked examples
 
@@ -103,7 +103,7 @@ Each Kiro sub-agent has its own context window and conversation. It shares steer
 |---|---|
 | Run modes | Parallel, or a **DAG** with dependencies |
 | Planning | The DAG is planned up front and can't be changed while it runs |
-| Loops | Review loops with `target`, `trigger` (≥ 4 characters) and `max_iterations` (1–10); see [Chapter 12](12-loops.md) |
+| Loops | Review loops with `target`, `trigger` (≥ 4 characters) and `max_iterations` (1–10); see [Chapter 13](13-loops.md) |
 | Selection | Automatic (by `description`) or explicit: "Use the code-reviewer agent to analyze src/auth/" |
 | Built-in sub-agents | **Context gathering** and **General purpose** |
 | Orchestrator | Needs `subagent` (or `@builtin`) in `tools`; `toolsSettings.subagent.availableAgents` accepts globs |
@@ -115,7 +115,7 @@ Each Kiro sub-agent has its own context window and conversation. It shares steer
 
 Two other Kiro features are graphs in disguise:
 
-- **Spec task waves.** "Run all" in a spec builds a dependency graph from `tasks.md` and runs it in **waves**: tasks in a wave run concurrently, and waves run in sequence. That's a DAG you get for free ([Chapter 09](09-spec-driven-development.md)).
+- **Spec task waves.** "Run all" in a spec builds a dependency graph from `tasks.md` and runs it in **waves**: tasks in a wave run concurrently, and waves run in sequence. That's a DAG you get for free ([Chapter 10](10-spec-driven-development.md)).
 - **Kiro Crew workflows.** A workflow is a Python script, usually written by the agent itself, that orchestrates many agents with the patterns **Fan-out**, **Pipeline** and **Judge-and-verify**. The built-in **conductor** decomposes a goal, starts a session per item, checks acceptance criteria and runs the next round. `session_send` passes messages between sessions, and `/workflow <name>` runs a saved one (enable the app with `kirocrew app enable workflows`).
 
 > 💡 **Tip:** Kiro's agent tooling may also expose a staged pipeline shape (`stages` with `name`, `role`, `prompt_template`, `depends_on`, and an optional `repeat` with a `stopCondition`). That shape isn't in the public docs at the time of writing, so ask for the graph in plain language rather than depending on it.
@@ -293,7 +293,7 @@ In Copilot CLI, `/fleet` does the fan-out for you: `/fleet Research Todos.cs, Pr
 |---|---|
 | Subtasks are independent and can run in parallel | Every step depends on the one before it |
 | One agent's context would overflow with research | The task fits comfortably in one chat |
-| You want a separate, stricter evaluator | A test or linter can be the evaluator (use a hook, [Chapter 12](12-loops.md)) |
+| You want a separate, stricter evaluator | A test or linter can be the evaluator (use a hook, [Chapter 13](13-loops.md)) |
 | The flow is repeatable and worth encoding | It's a one-off |
 | You need a deterministic flow inside an app (use Agent Framework) | You're exploring interactively |
 
@@ -391,4 +391,4 @@ In `run.NewEvents`: failures arrive as `ExecutorFailedEvent` or `WorkflowErrorEv
 
 ---
 
-[⬅️ Previous](12-loops.md) · [🏠 Contents](../README.md) · [Next ➡️](14-goals.md)
+[⬅️ Previous](13-loops.md) · [🏠 Contents](../README.md) · [Next ➡️](15-goals.md)

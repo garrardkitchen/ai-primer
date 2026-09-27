@@ -162,14 +162,14 @@ Kiro IDE supports multi-root workspaces (File → Add Folder to Workspace). The 
 - `fileMatch` files load only when the agent is working on a matching file **in the same root**.
 - When you create a new steering file, the IDE asks which root to save it in.
 
-The Kiro CLI has no multi-root concept. It resolves `.kiro/` from the current directory, so `cd` into the repo you mean before starting `kiro-cli`. Chapter 10 compares this with Copilot's multi-root behaviour.
+The Kiro CLI has no multi-root concept. It resolves `.kiro/` from the current directory, so `cd` into the repo you mean before starting `kiro-cli`. Chapter 11 compares this with Copilot's multi-root behaviour.
 
 ### Sharing it across repos
 
 From lightest to most governed:
 
 1. **Global steering** in `~/.kiro/steering/`: follows you into every repo on your machine.
-2. **A shared ai-config repo plus a sync script**: copies `.kiro/**` into many repos. See [sync-ai-config.cs](../examples/sharing/sync-ai-config.cs); chapter 10 walks through it.
+2. **A shared ai-config repo plus a sync script**: copies `.kiro/**` into many repos. See [sync-ai-config.cs](../examples/sharing/sync-ai-config.cs); chapter 11 walks through it.
 3. **Configuration Sync** (Kiro Web → **Settings > Sync**): uploads one top-level folder of `~/.kiro` at a time, such as `steering/`. It is one-way (local → cloud) and an update replaces files instead of merging them. Turn on **Apply your cloud configuration to local sessions** and new IDE and CLI sessions load your cloud steering without writing files locally.
 4. **Team steering via MDM or Group Policy** into `~/.kiro/steering`.
 

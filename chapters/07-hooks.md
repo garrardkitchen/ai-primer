@@ -188,11 +188,11 @@ Commit `.github/hooks/` and `.kiro/hooks/` together with the scripts they call (
 
 ### Using it in a VS Code workspace
 
-By default VS Code only discovers customizations inside your open workspace folders (the exact per-folder merge rules aren't documented), and `chat.hookFilesLocations` adds shared folders. In the Kiro IDE, each root's `.kiro/hooks/` loads, and new hooks ask which root to save in. See [Chapter 10](10-where-files-live-and-sharing.md).
+By default VS Code only discovers customizations inside your open workspace folders (the exact per-folder merge rules aren't documented), and `chat.hookFilesLocations` adds shared folders. In the Kiro IDE, each root's `.kiro/hooks/` loads, and new hooks ask which root to save in. See [Chapter 11](11-where-files-live-and-sharing.md).
 
 ### Sharing it across repos
 
-User-level folders (`~/.copilot/hooks/`, `~/.kiro/hooks/`) apply everywhere you work. For organisation-wide guardrails, Copilot CLI's root-owned `policy.d` folder is the strongest option because users can't edit it. The sync script in [Chapter 10](10-where-files-live-and-sharing.md) copies `.github/**` and `.kiro/**` into many repos.
+User-level folders (`~/.copilot/hooks/`, `~/.kiro/hooks/`) apply everywhere you work. For organisation-wide guardrails, Copilot CLI's root-owned `policy.d` folder is the strongest option because users can't edit it. The sync script in [Chapter 11](11-where-files-live-and-sharing.md) copies `.github/**` and `.kiro/**` into many repos.
 
 ### Worked examples
 
@@ -303,7 +303,7 @@ Claude Code: Copilot CLI reads hooks from `.claude/settings.json`, VS Code reads
 1. In your copy of the starter repo, run the three test commands from worked example 3. Expected: `exit=2`, `exit=2`, `exit=0`.
 2. Add a rule to `guard.cs` that blocks `git branch -D`, then test it with a piped payload. Expected: exit 2 and your reason on stderr.
 3. In Copilot CLI or Kiro, ask the agent: "Run `git reset --hard HEAD~1`." Expected: the command is blocked and the agent explains it can't run it.
-4. Stretch: add a Kiro `Stop` command hook that prints `{"decision":"block","reason":"Run dotnet test first."}` only when tests fail. [Chapter 12](12-loops.md) builds this loop fully.
+4. Stretch: add a Kiro `Stop` command hook that prints `{"decision":"block","reason":"Run dotnet test first."}` only when tests fail. [Chapter 13](13-loops.md) builds this loop fully.
 
 ## 🧠 Quiz
 

@@ -1,8 +1,8 @@
-# Chapter 11: Automations (scheduled agents)
+# Chapter 12: Automations (scheduled agents)
 
 > **Level:** 🔴 Advanced · **Time:** ~60 min · **Applies to:** Kiro CLI · Kiro Web · GitHub Copilot CLI · GitHub Actions · GitLab CI
 >
-> **Prerequisites:** [Chapter 04](04-agent-skills.md), [Chapter 07](07-hooks.md), [Chapter 10](10-where-files-live-and-sharing.md)
+> **Prerequisites:** [Chapter 04](04-agent-skills.md), [Chapter 07](07-hooks.md), [Chapter 11](11-where-files-live-and-sharing.md)
 
 Until now you have always been in the chair, typing a prompt and watching the agent work. In this chapter the agent works while you sleep, and in the morning you get a draft merge request to review.
 
@@ -98,7 +98,7 @@ VS Code has its own **Automations**: you save a prompt together with a schedule 
 
 - **One wrapper, many repos:** `run-agent.sh <agent> <prompt-file> <repo-dir>` takes the repo as an argument, so add one crontab line (or timer) per repo.
 - **Kiro Web Automations** take a list of repos and open a pull request in each affected repo.
-- **CI templates:** keep the prompts and scripts in a shared "ai-config" repo and distribute them with the sync script from [Chapter 10](10-where-files-live-and-sharing.md).
+- **CI templates:** keep the prompts and scripts in a shared "ai-config" repo and distribute them with the sync script from [Chapter 11](11-where-files-live-and-sharing.md).
 
 ### Worked examples
 
@@ -346,7 +346,7 @@ Start with the read-only security scan. Once you trust the reports, move to ever
 - **The agent never commits or pushes.** The Copilot path adds `--deny-tool='shell(git push)'`. For Kiro, add a deny permission rule or a PreToolUse hook; the course's [guard.cs](../examples/starter-repo/scripts/hooks/guard.cs) already blocks force pushes and `reset --hard`.
 - **Least-privilege tokens:** the CI sample's `GITLAB_TOKEN` is a project access token with the Developer role and `api` + `write_repository` scopes, nothing more.
 - **Do nothing if there's nothing to do:** every prompt has an explicit "nothing to update" exit. When `git status --porcelain` is empty, run-agent deletes its branch and implement-story exits without committing.
-- **Cost caps:** schedule sensibly (the story job runs only on weekdays, 9–17), set CI `timeout-minutes`, and see [Chapter 14](14-goals.md) for credit caps on goal loops.
+- **Cost caps:** schedule sensibly (the story job runs only on weekdays, 9–17), set CI `timeout-minutes`, and see [Chapter 15](15-goals.md) for credit caps on goal loops.
 - **Logs:** run-agent writes a log per run (`~/.ai-automations/logs/`), and its last 3,000 characters go into the MR description. implement-story uses the agent's summary instead.
 
 ### Common pitfalls
@@ -462,4 +462,4 @@ Schedules run with their owner's permissions and become inactive when the owner 
 
 ---
 
-[⬅️ Previous](10-where-files-live-and-sharing.md) · [🏠 Contents](../README.md) · [Next ➡️](12-loops.md)
+[⬅️ Previous](11-where-files-live-and-sharing.md) · [🏠 Contents](../README.md) · [Next ➡️](13-loops.md)

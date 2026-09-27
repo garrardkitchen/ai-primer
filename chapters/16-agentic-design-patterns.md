@@ -1,8 +1,8 @@
-# Chapter 15: Agentic design patterns
+# Chapter 16: Agentic design patterns
 
 > **Level:** 🔴 Advanced · **Time:** ~60 min · **Applies to:** GitHub Copilot · Kiro · Microsoft Agent Framework (C#)
 >
-> **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 08](08-mcp-servers.md), [Chapter 12](12-loops.md), [Chapter 13](13-agent-graphs.md), [Chapter 14](14-goals.md)
+> **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 08](08-mcp-servers.md), [Chapter 13](13-loops.md), [Chapter 14](14-agent-graphs.md), [Chapter 15](15-goals.md)
 
 You've met most of these patterns already, scattered across the course: a reviewer loop in one chapter, a fan-out in another, retrieval hidden inside MCP. This chapter lays them all out on one table. Each pattern gets a name, a picture, when to use it, how to build it in Copilot and Kiro, and links back to the sections where you built it.
 
@@ -145,7 +145,7 @@ flowchart LR
 - **[Knowledge-base](../appendices/b-glossary.md#knowledge-base) resources in an agent:** a `resources` entry with `"type": "knowledgeBase"` points at a folder to index. Fields: `type`, `source` (a `file://` path), `name` (required); `description`, `indexType` (`best`, the default, or `fast`) and `autoUpdate` (re-index when the agent spawns, default `false`). This is part of the IDE 1.0 / CLI 3.0 config format, and the starter repo's agent also passes `kiro-cli agent validate` on CLI 2.24.1.
 - **The `/knowledge` command (CLI, experimental):** switch it on with `kiro-cli settings chat.enableKnowledge true`, then `/knowledge add --name project-docs --path ./docs --index-type Best`. **Fast** is lexical (BM25): quick and keyword-based, good for logs, configs and big codebases. **Best** is semantic (the `all-minilm-l6-v2` model): slower to index, but it understands meaning, which makes it good for documentation. Each agent keeps its own isolated knowledge base.
 - **External docs:** the same MCP servers, in `.kiro/settings/mcp.json`.
-- **In the IDE:** `#codebase` indexes all workspace roots ([Chapter 10](10-where-files-live-and-sharing.md#using-it-in-a-vs-code-workspace)).
+- **In the IDE:** `#codebase` indexes all workspace roots ([Chapter 11](11-where-files-live-and-sharing.md#using-it-in-a-vs-code-workspace)).
 
 - **Use it when:** answers depend on facts that change, are private, or are too big to load up front (docs, ADRs, runbooks, large codebases).
 - **Avoid it when:** the knowledge is small and always relevant. Put it in steering or instructions. Also avoid dumping whole folders into the index: retrieved noise crowds out the good chunks.
@@ -162,7 +162,7 @@ flowchart LR
 - **Avoid it when:** the steps depend on what you discover. Use orchestrator-workers instead.
 - **Copilot:** a `handoffs` chain Planner → Implementer → Reviewer.
 - **Kiro:** spec phases, a sub-agent DAG, or `/agent swap` between planner, implementer and reviewer.
-- **In this course:** [prompt chaining](06-custom-agents.md#1-prompt-chaining), [spec-driven development](09-spec-driven-development.md#what-it-is), [topologies](13-agent-graphs.md#topologies).
+- **In this course:** [prompt chaining](06-custom-agents.md#1-prompt-chaining), [spec-driven development](10-spec-driven-development.md#what-it-is), [topologies](14-agent-graphs.md#topologies).
 
 #### 4. Routing (handoff)
 
@@ -184,7 +184,7 @@ flowchart LR
 - **Avoid it when:** it's a one-line fix. A plan costs more than the change.
 - **Copilot:** plan mode (`copilot --plan`, or `--plan --mode autopilot` to plan and then run); the [Planner](../examples/starter-repo/.github/agents/planner.agent.md) custom agent.
 - **Kiro:** the built-in read-only Plan agent (`Shift+Tab` or `/plan`); specs, where `tasks.md` *is* the plan; the [planner](../examples/starter-repo/.kiro/agents/planner.json) custom agent.
-- **In this course:** [the spec walkthrough](09-spec-driven-development.md#example-1-walking-through-todo-due-dates), [spec-style development with Copilot](09-spec-driven-development.md#sidebar-spec-style-development-with-github-copilot).
+- **In this course:** [the spec walkthrough](10-spec-driven-development.md#example-1-walking-through-todo-due-dates), [spec-style development with Copilot](10-spec-driven-development.md#sidebar-spec-style-development-with-github-copilot).
 
 #### 6. Reflection (self-critique)
 
@@ -211,7 +211,7 @@ flowchart LR
 - **Copilot:** CLI `/fleet` (an orchestrator splits the work across parallel subagents); "use two subagents to review…" in VS Code.
 - **Kiro:** parallel sub-agents and DAG pipelines; spec "Run all" executes tasks in waves (tasks in a wave run at the same time); Kiro Crew's Fan-out workflow.
 - **Code level:** Agent Framework's `AddFanOutEdge` and `AddFanInBarrierEdge`, or the concurrent orchestration.
-- **In this course:** [parallelization](06-custom-agents.md#3-parallelization), [Kiro sub-agent graphs](13-agent-graphs.md#kiro-sub-agent-graphs), [Copilot fleets](13-agent-graphs.md#copilot-handoffs-subagents-and-fleets), [research ×3 → implement → review](13-agent-graphs.md#putting-it-together-research-3--implement--review-loop).
+- **In this course:** [parallelization](06-custom-agents.md#3-parallelization), [Kiro sub-agent graphs](14-agent-graphs.md#kiro-sub-agent-graphs), [Copilot fleets](14-agent-graphs.md#copilot-handoffs-subagents-and-fleets), [research ×3 → implement → review](14-agent-graphs.md#putting-it-together-research-3--implement--review-loop).
 
 #### 8. Orchestrator-workers (supervisor, magentic)
 
@@ -222,7 +222,7 @@ flowchart LR
 - **Avoid it when:** a fixed chain would do. Orchestrators add cost and are harder to debug.
 - **Copilot:** [Feature Builder](../examples/starter-repo/.github/agents/feature-builder.agent.md) (`agents:` allow-list plus the `agent` tool), `/fleet`.
 - **Kiro:** [feature-builder.json](../examples/starter-repo/.kiro/agents/feature-builder.json) (the `subagent` tool plus `availableAgents` / `trustedAgents`); Kiro Crew's conductor.
-- **In this course:** [orchestrator-workers](06-custom-agents.md#4-orchestrator-workers), [agent graphs](13-agent-graphs.md#topologies).
+- **In this course:** [orchestrator-workers](06-custom-agents.md#4-orchestrator-workers), [agent graphs](14-agent-graphs.md#topologies).
 
 #### 9. Evaluator-optimizer (maker-checker)
 
@@ -254,7 +254,7 @@ var workflow = new WorkflowBuilder(writer)
     .Build();
 ```
 
-- **In this course:** [evaluator-optimizer](06-custom-agents.md#5-evaluator-optimizer), [the reviewer loop in Kiro](12-loops.md#example-1-the-reviewer-loop-in-kiro) and [in Copilot](12-loops.md#example-2-the-reviewer-loop-in-copilot), [a Stop hook that blocks until tests pass](12-loops.md#example-3-a-stop-hook-that-blocks-until-tests-pass), [Agent Framework in C#](13-agent-graphs.md#code-level-microsoft-agent-framework-in-c).
+- **In this course:** [evaluator-optimizer](06-custom-agents.md#5-evaluator-optimizer), [the reviewer loop in Kiro](13-loops.md#example-1-the-reviewer-loop-in-kiro) and [in Copilot](13-loops.md#example-2-the-reviewer-loop-in-copilot), [a Stop hook that blocks until tests pass](13-loops.md#example-3-a-stop-hook-that-blocks-until-tests-pass), [Agent Framework in C#](14-agent-graphs.md#code-level-microsoft-agent-framework-in-c).
 
 #### 10. Group chat (debate)
 
@@ -266,6 +266,8 @@ var workflow = new WorkflowBuilder(writer)
 - **Copilot / Kiro:** neither has a dedicated "group chat" feature. The closest you can get is asking an orchestrator to consult several read-only reviewer subagents and summarise where they disagree.
 - **Code level:** Agent Framework has group-chat and magentic orchestrations built in.
 
+> 💡 **Tip:** when the agents in a multi-agent pattern belong to *different teams or vendors*, the pattern doesn't change, but the wiring does: the workers sit behind [A2A](09-agent-protocols.md) endpoints instead of being local sub-agents.
+
 #### 11. Autonomous agent (goal loop)
 
 **Problem:** an open-ended outcome whose path you can't script.
@@ -275,7 +277,7 @@ var workflow = new WorkflowBuilder(writer)
 - **Avoid it when:** success is a matter of taste, or the actions can't be undone.
 - **Copilot:** autopilot and `/goal` (an alias for `/autopilot`, with `--max-ai-credits`); always set `--max-autopilot-continues`.
 - **Kiro:** `/goal` (default 5 iterations, `--max N` to change it); automations on Kiro Web.
-- **In this course:** [autonomous agent](06-custom-agents.md#6-autonomous-agent), [writing a goal an agent can verify](14-goals.md#writing-a-goal-an-agent-can-verify), [backing a goal with hooks](14-goals.md#example-3-backing-a-goal-with-hooks), [automations](11-automations.md#job-3-implement-a-gitlab-user-story-end-to-end).
+- **In this course:** [autonomous agent](06-custom-agents.md#6-autonomous-agent), [writing a goal an agent can verify](15-goals.md#writing-a-goal-an-agent-can-verify), [backing a goal with hooks](15-goals.md#example-3-backing-a-goal-with-hooks), [automations](12-automations.md#job-3-implement-a-gitlab-user-story-end-to-end).
 
 #### 12. Human-in-the-loop
 
@@ -286,7 +288,7 @@ var workflow = new WorkflowBuilder(writer)
 - **Copilot:** handoffs with `send: false` (the next prompt is pre-filled, and you review it before sending); a `preToolUse` hook returning `permissionDecision: "ask"` (the cloud agent treats `ask` as deny); draft pull requests.
 - **Kiro:** spec approval gates between requirements, design and tasks (Quick Spec skips them); `permissions` rules with `effect: ask`; draft MRs from automations.
 - **Asking instead of guessing:** the [implement-story prompt](../examples/automations/prompts/implement-story.md) tells the agent to write `AI_QUESTIONS.md` and stop, and the script posts the questions to the issue.
-- **In this course:** [the guardrails checklist](11-automations.md#guardrails-checklist), [Job 3](11-automations.md#job-3-implement-a-gitlab-user-story-end-to-end).
+- **In this course:** [the guardrails checklist](12-automations.md#guardrails-checklist), [Job 3](12-automations.md#job-3-implement-a-gitlab-user-story-end-to-end).
 
 #### 13. Guardrails
 
@@ -325,7 +327,7 @@ Start at the top and stop at the first "yes". This follows Anthropic's first pri
 
 ### Composing patterns
 
-Real systems combine patterns. The evergreening job from [Chapter 11](11-automations.md#job-2-weekly-evergreening) is a good example:
+Real systems combine patterns. The evergreening job from [Chapter 12](12-automations.md#job-2-weekly-evergreening) is a good example:
 
 ```mermaid
 flowchart LR
@@ -338,7 +340,7 @@ flowchart LR
     GR --> H([Human: review the draft MR])
 ```
 
-The capstone ([Chapter 16](16-capstone.md)) stacks almost every pattern: RAG (Microsoft Learn MCP), planning (the spec), prompt chaining (tasks), evaluator-optimizer (the reviewer), fan-out (the graph), an autonomous goal, guardrail hooks and human review.
+The capstone ([Chapter 17](17-capstone.md)) stacks almost every pattern: RAG (Microsoft Learn MCP), planning (the spec), prompt chaining (tasks), evaluator-optimizer (the reviewer), fan-out (the graph), an autonomous goal, guardrail hooks and human review.
 
 > ⚠️ **Watch out:** every loop needs an exit, every autonomous step needs a guardrail, and every system needs a human checkpoint before anything irreversible. Patterns without those three are how agents run up bills, or run `rm -rf`.
 
@@ -348,11 +350,11 @@ Commit the pattern "parts" (agents, hooks, skills, specs, MCP config) so everyon
 
 ### Using it in a VS Code workspace
 
-Patterns work the same in a multi-root workspace; retrieval is where roots matter. Kiro's IDE `#codebase` indexes all roots, while Kiro `knowledgeBase` resources index only the `source` path you give them. Point each at the right root. Copilot's semantic index covers the workspace you have open. See [Chapter 10](10-where-files-live-and-sharing.md#using-it-in-a-vs-code-workspace).
+Patterns work the same in a multi-root workspace; retrieval is where roots matter. Kiro's IDE `#codebase` indexes all roots, while Kiro `knowledgeBase` resources index only the `source` path you give them. Point each at the right root. Copilot's semantic index covers the workspace you have open. See [Chapter 11](11-where-files-live-and-sharing.md#using-it-in-a-vs-code-workspace).
 
 ### Sharing it across repos
 
-A pattern you like becomes shareable once it's files: sync the agents, hooks and skills with the [sync script](../examples/sharing/sync-ai-config.cs) ([Chapter 10](10-where-files-live-and-sharing.md#example-1-syncing-a-shared-ai-config-repo)). For RAG, share the *configuration* (the agent file and the MCP config), not the index. Each machine builds its own.
+A pattern you like becomes shareable once it's files: sync the agents, hooks and skills with the [sync script](../examples/sharing/sync-ai-config.cs) ([Chapter 11](11-where-files-live-and-sharing.md#example-1-syncing-a-shared-ai-config-repo)). For RAG, share the *configuration* (the agent file and the MCP config), not the index. Each machine builds its own.
 
 ### Worked examples
 
@@ -405,7 +407,7 @@ Try the same question in both tools: *"Why don't we use EF Core, and what would 
 
 #### Example 2: maker-checker with a human fallback
 
-Take the reviewer loop you built in [Chapter 12](12-loops.md#example-1-the-reviewer-loop-in-kiro) and apply Microsoft's rule of "a cap *and* a fallback". The Feature Builder agents already do it in their prompts: *"Stop after 3 review rounds and ask the user for help."* That one sentence turns an open loop into three patterns working together: evaluator-optimizer (the loop), a cap (the exit) and human-in-the-loop (the fallback).
+Take the reviewer loop you built in [Chapter 13](13-loops.md#example-1-the-reviewer-loop-in-kiro) and apply Microsoft's rule of "a cap *and* a fallback". The Feature Builder agents already do it in their prompts: *"Stop after 3 review rounds and ask the user for help."* That one sentence turns an open loop into three patterns working together: evaluator-optimizer (the loop), a cap (the exit) and human-in-the-loop (the fallback).
 
 #### Example 3: spotting patterns in the wild
 
@@ -510,4 +512,4 @@ Fan-out / fan-in (parallelization by sectioning): one worker per package or grou
 
 ---
 
-[⬅️ Previous](14-goals.md) · [🏠 Contents](../README.md) · [Next ➡️](16-capstone.md)
+[⬅️ Previous](15-goals.md) · [🏠 Contents](../README.md) · [Next ➡️](17-capstone.md)

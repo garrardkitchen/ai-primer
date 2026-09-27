@@ -43,7 +43,7 @@ A handy mental model: instructions are the **poster on the team wall**; skills a
 
 ### Where it lives
 
-This chapter is about choosing, not locations. For paths see [chapter 02](02-instruction-files.md) (Copilot instructions), [chapter 03](03-kiro-steering.md) (Kiro steering) and [chapter 04](04-agent-skills.md) (skills in all three tools). [Chapter 10](10-where-files-live-and-sharing.md) has the master matrix.
+This chapter is about choosing, not locations. For paths see [chapter 02](02-instruction-files.md) (Copilot instructions), [chapter 03](03-kiro-steering.md) (Kiro steering) and [chapter 04](04-agent-skills.md) (skills in all three tools). [Chapter 11](11-where-files-live-and-sharing.md) has the master matrix.
 
 | Kind | Copilot | Kiro | Claude Code |
 |---|---|---|---|
@@ -98,7 +98,7 @@ The whole always-on Copilot file is about 20 lines. That's the goal.
 
 ### Using it in a VS Code workspace
 
-The choice doesn't change in a multi-root workspace; only discovery does. Each folder brings its own instructions, steering and skills, and Kiro's `fileMatch` steering only fires for files in the same root. See [chapter 10](10-where-files-live-and-sharing.md).
+The choice doesn't change in a multi-root workspace; only discovery does. Each folder brings its own instructions, steering and skills, and Kiro's `fileMatch` steering only fires for files in the same root. See [chapter 11](11-where-files-live-and-sharing.md).
 
 ### Sharing it across repos
 
@@ -108,7 +108,7 @@ Portability is a real point in favour of skills. A skill folder is byte-for-byte
 - Shared *procedures* go in skills.
 - Tool-specific tweaks stay in `copilot-instructions.md` or steering.
 
-The sync script from chapter 04 ([sync-ai-config.cs](../examples/sharing/sync-ai-config.cs)) handles both. Chapter 10 covers the rest.
+The sync script from chapter 04 ([sync-ai-config.cs](../examples/sharing/sync-ai-config.cs)) handles both. Chapter 11 covers the rest.
 
 ### Worked examples
 

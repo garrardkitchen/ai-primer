@@ -108,6 +108,14 @@ These are the sources the course was built from, grouped by tool and topic. Offi
 - [systemd.timer](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html), [schtasks /create](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create) and [Register-ScheduledTask](https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/register-scheduledtask): schedulers on Linux and Windows
 - [npm audit](https://docs.npmjs.com/cli/v11/commands/npm-audit), [pip-audit](https://github.com/pypa/pip-audit) and [OSV-Scanner](https://google.github.io/osv-scanner/usage/): vulnerability scanners
 
+## Agent protocols
+
+- [A2A Protocol](https://a2a-protocol.org/latest/specification/) and [A2A and MCP](https://a2a-protocol.org/latest/topics/a2a-and-mcp/): the agent-to-agent standard and how it complements MCP
+- [a2aproject on GitHub](https://github.com/a2aproject): official SDKs (`a2a-dotnet`, `a2a-python`, …) and samples
+- [Agent Client Protocol](https://agentclientprotocol.com/get-started/introduction): the editor-to-agent protocol behind `kiro-cli acp` and `copilot --acp`
+- [Kiro CLI and ACP](https://kiro.dev/docs/cli/acp/) and [Copilot CLI ACP server](https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server): using each agent over ACP
+- [ACP joins forces with A2A](https://lfaidata.foundation/communityblog/2025/08/29/acp-joins-forces-with-a2a-under-the-linux-foundations-lf-ai-data/): what happened to IBM's Agent Communication Protocol
+
 ## Agentic design patterns
 
 - [Building effective agents (Anthropic)](https://www.anthropic.com/engineering/building-effective-agents): workflows vs agents and the six core patterns

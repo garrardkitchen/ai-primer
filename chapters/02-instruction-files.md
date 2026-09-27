@@ -189,7 +189,7 @@ By default, VS Code only discovers customization files inside the folders you ha
 | User-level file | just you | `~/.copilot/copilot-instructions.md` (Copilot harness and CLI), or a Local profile file plus Settings Sync |
 | Extra CLI folders | just you, or a team convention | `COPILOT_CUSTOM_INSTRUCTIONS_DIRS`: a comma-separated list of folders containing `AGENTS.md` and `*.instructions.md` |
 | Organization instructions | everyone in a GitHub org | org **Settings → Copilot → Custom instructions**; in VS Code set `github.copilot.chat.organizationInstructions.enabled` to `true` |
-| Sync script | many repos with the same rules | [sync-ai-config.cs](../examples/sharing/sync-ai-config.cs) copies `AGENTS.md` and `.github/**` from a shared repo (chapter 10) |
+| Sync script | many repos with the same rules | [sync-ai-config.cs](../examples/sharing/sync-ai-config.cs) copies `AGENTS.md` and `.github/**` from a shared repo (chapter 11) |
 
 For example, to share a folder of instructions with the Copilot CLI:
 
@@ -203,7 +203,7 @@ export COPILOT_CUSTOM_INSTRUCTIONS_DIRS="$HOME/src/ai-config/instructions"
 $env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS = "$HOME\src\ai-config\instructions"
 ```
 
-Org instructions are supported for Copilot Chat on GitHub.com, code review and the cloud agent. VS Code's docs also describe discovering them, so support differs slightly between the docs. Chapter 10 compares all the sharing options, including agent plugins.
+Org instructions are supported for Copilot Chat on GitHub.com, code review and the cloud agent. VS Code's docs also describe discovering them, so support differs slightly between the docs. Chapter 11 compares all the sharing options, including agent plugins.
 
 ### Worked examples
 

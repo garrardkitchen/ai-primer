@@ -1,4 +1,4 @@
-# Chapter 12: Loops
+# Chapter 13: Loops
 
 > **Level:** 🔴 Advanced · **Time:** ~40 min · **Applies to:** GitHub Copilot · Kiro · Claude Code (concepts)
 >
@@ -51,10 +51,10 @@ Every safe loop has the same five parts:
 | Reviewer loop ([evaluator-optimizer](../appendices/b-glossary.md#evaluator-optimizer)) | Implementer ↔ reviewer | Kiro: `max_iterations` 1–10 | This chapter |
 | Stop-hook loop | A hook refuses to let the agent finish | Copilot: 8 consecutive blocks; Kiro: none documented | This chapter |
 | Re-run loop | A script re-runs the same prompt | Whatever your script says | This chapter |
-| Timer / monitor loop | A timer or watcher wakes the agent | Your schedule | This chapter, [Chapter 11](11-automations.md) |
+| Timer / monitor loop | A timer or watcher wakes the agent | Your schedule | This chapter, [Chapter 12](12-automations.md) |
 | Autopilot continuation | Copilot CLI keeps going by itself | `--max-autopilot-continues` | This chapter |
-| Goal loop | The agent iterates until criteria are met | Kiro `/goal --max`, Copilot `--max-ai-credits` | [Chapter 14](14-goals.md) |
-| Code-level loop | A workflow graph edge points backwards | Your code | [Chapter 13](13-agent-graphs.md) |
+| Goal loop | The agent iterates until criteria are met | Kiro `/goal --max`, Copilot `--max-ai-credits` | [Chapter 15](15-goals.md) |
+| Code-level loop | A workflow graph edge points backwards | Your code | [Chapter 14](14-agent-graphs.md) |
 
 Anthropic's "Building effective agents" calls the reviewer loop **evaluator-optimizer**: one model generates, another evaluates and gives feedback, round after round. It fits "when clear criteria exist and iteration measurably helps". If you can't write the criteria down, a loop won't save you.
 
@@ -71,7 +71,7 @@ Anthropic's "Building effective agents" calls the reviewer loop **evaluator-opti
 
 ### Using it in a single repo
 
-Commit the loop definitions with the code: the reviewer agents in `.kiro/agents/` and `.github/agents/`, and the Stop hooks in `.kiro/hooks/` and `.github/hooks/`. Then everyone (and every scheduled job from [Chapter 11](11-automations.md)) gets the same definition of "done". The starter repo already has the reviewer pair and a soft Stop hook; you'll add a hard one below.
+Commit the loop definitions with the code: the reviewer agents in `.kiro/agents/` and `.github/agents/`, and the Stop hooks in `.kiro/hooks/` and `.github/hooks/`. Then everyone (and every scheduled job from [Chapter 12](12-automations.md)) gets the same definition of "done". The starter repo already has the reviewer pair and a soft Stop hook; you'll add a hard one below.
 
 ### Using it in a VS Code workspace
 
@@ -81,7 +81,7 @@ Commit the loop definitions with the code: the reviewer agents in `.kiro/agents/
 
 ### Sharing it across repos
 
-Put a loop you want everywhere, like "never finish with red tests", at user level: `~/.kiro/hooks/` or `~/.copilot/hooks/`. Share reviewer agents through the ai-config sync approach or org-level agents in [Chapter 10](10-where-files-live-and-sharing.md).
+Put a loop you want everywhere, like "never finish with red tests", at user level: `~/.kiro/hooks/` or `~/.copilot/hooks/`. Share reviewer agents through the ai-config sync approach or org-level agents in [Chapter 11](11-where-files-live-and-sharing.md).
 
 ### Worked examples
 
@@ -310,7 +310,7 @@ copilot --autopilot --allow-all-tools --deny-tool='shell(git push)' --max-autopi
 | Copilot CLI | `/every 1h PROMPT`, `/after 30m PROMPT` | Repeat or delay a prompt (experimental) |
 | Copilot CLI | `/pr auto` | Drive a PR until it's green |
 
-For timers that must survive a reboot, use a real scheduler ([Chapter 11](11-automations.md)).
+For timers that must survive a reboot, use a real scheduler ([Chapter 12](12-automations.md)).
 
 ### When to use it (and when not to)
 
@@ -413,4 +413,4 @@ The hook times out, and in Copilot a timeout is fail-open, so the stop is allowe
 
 ---
 
-[⬅️ Previous](11-automations.md) · [🏠 Contents](../README.md) · [Next ➡️](13-agent-graphs.md)
+[⬅️ Previous](12-automations.md) · [🏠 Contents](../README.md) · [Next ➡️](14-agent-graphs.md)

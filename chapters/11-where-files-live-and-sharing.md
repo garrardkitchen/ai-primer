@@ -1,4 +1,4 @@
-# Chapter 10: Where files live and how to share them
+# Chapter 11: Where files live and how to share them
 
 > **Level:** 🟡 Intermediate · **Time:** ~45 min · **Applies to:** GitHub Copilot (VS Code · CLI · GitHub.com) · Kiro (IDE · CLI · Web) · Claude Code
 >
@@ -299,7 +299,7 @@ Syncing …/repo-a
   summary: 0 added, 3 updated, 9 unchanged, 0 removed, 1 conflict(s)
 ```
 
-The exit code is `1` when there are conflicts (`0` = success, `2` = bad arguments), so a CI job or scheduled run ([Chapter 11](11-automations.md)) can flag it. Resolve a conflict by moving the local change into `ai-config`, or by reverting the local edit.
+The exit code is `1` when there are conflicts (`0` = success, `2` = bad arguments), so a CI job or scheduled run ([Chapter 12](12-automations.md)) can flag it. Resolve a conflict by moving the local change into `ai-config`, or by reverting the local edit.
 
 > 💡 **Tip:** Run the sync on a branch and open a merge request, like any other change. The diff shows reviewers exactly what the shared config changed.
 
@@ -465,4 +465,4 @@ Someone edited `AGENTS.md` in the target repo since the last sync, so its hash n
 
 ---
 
-[⬅️ Previous](09-spec-driven-development.md) · [🏠 Contents](../README.md) · [Next ➡️](11-automations.md)
+[⬅️ Previous](10-spec-driven-development.md) · [🏠 Contents](../README.md) · [Next ➡️](12-automations.md)

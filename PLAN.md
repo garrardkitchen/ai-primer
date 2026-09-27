@@ -17,6 +17,7 @@ Status: IMPLEMENTED (see README.md for the course). This file is kept as the des
 - A dedicated MCP servers chapter.
 - The Skills chapter covers GitHub Copilot, Claude Code and Kiro equally (locations, frontmatter differences, portability).
 - Added later: an agentic design patterns chapter (15) that catalogues every pattern, including RAG, with links back to the relevant sections. The capstone moved to 16.
+- Added later: an agent protocols chapter (09) covering MCP, A2A and the Agent Client Protocol (and the retired Agent Communication Protocol), with runnable A2A examples in C# and Python. Chapters 09-16 moved to 10-17.
 
 ### Final chapter list (supersedes the numbering in section 4)
 
@@ -31,14 +32,15 @@ Status: IMPLEMENTED (see README.md for the course). This file is kept as the des
 | 06 | `06-custom-agents.md` | Custom agents and agent patterns |
 | 07 | `07-hooks.md` | Hooks |
 | 08 | `08-mcp-servers.md` | MCP servers |
-| 09 | `09-spec-driven-development.md` | Spec-driven development (Kiro) |
-| 10 | `10-where-files-live-and-sharing.md` | Where files live and how to share them |
-| 11 | `11-automations.md` | Automations (scheduled agents) |
-| 12 | `12-loops.md` | Loops |
-| 13 | `13-agent-graphs.md` | Agent graphs |
-| 14 | `14-goals.md` | Goals |
-| 15 | `15-agentic-design-patterns.md` | Agentic design patterns (RAG, evaluator-optimizer, fan-out and more) |
-| 16 | `16-capstone.md` | Capstone: putting it all together |
+| 09 | `09-agent-protocols.md` | Agent protocols: MCP, A2A and ACP |
+| 10 | `10-spec-driven-development.md` | Spec-driven development (Kiro) |
+| 11 | `11-where-files-live-and-sharing.md` | Where files live and how to share them |
+| 12 | `12-automations.md` | Automations (scheduled agents) |
+| 13 | `13-loops.md` | Loops |
+| 14 | `14-agent-graphs.md` | Agent graphs |
+| 15 | `15-goals.md` | Goals |
+| 16 | `16-agentic-design-patterns.md` | Agentic design patterns (RAG, evaluator-optimizer, fan-out and more) |
+| 17 | `17-capstone.md` | Capstone: putting it all together |
 
 Chapter section order: 🎯 What you will learn → 💡 Why it's important → 📖 Content → 🛠️ Try it yourself → 🧠 Quiz → ✅ What you've learned → 🔗 References → 🌟 The takeaway.
 

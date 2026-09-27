@@ -1,8 +1,8 @@
-# Chapter 16: Capstone: putting it all together
+# Chapter 17: Capstone: putting it all together
 
 > **Level:** 🔴 Advanced · **Time:** ~90 min · **Applies to:** GitHub Copilot · Kiro · Claude Code (skills)
 >
-> **Prerequisites:** Chapters [00](00-welcome-and-setup.md) to [14](14-goals.md), or at least [07](07-hooks.md), [09](09-spec-driven-development.md) and [12](12-loops.md)
+> **Prerequisites:** Chapters [00](00-welcome-and-setup.md) to [15](15-goals.md), or at least [07](07-hooks.md), [10](10-spec-driven-development.md) and [13](13-loops.md)
 
 You've met every building block on its own. Now you'll use all of them together on one real feature: due dates for the TodoApi. You'll take it from spec to reviewed code, then hand the repo over to a scheduled job that keeps it healthy while you sleep.
 
@@ -41,12 +41,12 @@ flowchart LR
 | 2 | Guardrails | `.kiro/hooks/guardrails.json` | `.github/hooks/guardrails.json` | [07](07-hooks.md) |
 | 3 | Tools (MCP) | `.kiro/settings/mcp.json` | `.vscode/mcp.json`, `.mcp.json` | [08](08-mcp-servers.md) |
 | 4 | Skill | `.kiro/skills/dependency-age-check/` | `.github/skills/dependency-age-check/` | [04](04-agent-skills.md) |
-| 5 | Spec | `.kiro/specs/todo-due-dates/` | Planner agent + a plan file | [09](09-spec-driven-development.md) |
-| 6 | Goal | `/goal --max` | `/goal` (alias of `/autopilot`) | [14](14-goals.md) |
-| 7 | Loop | `reviewer` agent (`NEEDS_CHANGES`) | Reviewer ↔ Implementer handoffs | [12](12-loops.md) |
-| 8 | Graph | `feature-builder` + `subagent` tool | Feature Builder + `agents:` | [06](06-custom-agents.md), [13](13-agent-graphs.md) |
-| 9 | Automation | headless `kiro-cli`, Kiro Web Automations | headless `copilot -p`, `/every` | [11](11-automations.md) |
-| 10 | Sharing | sync script → `.kiro/**` | sync script → `.github/**` | [10](10-where-files-live-and-sharing.md) |
+| 5 | Spec | `.kiro/specs/todo-due-dates/` | Planner agent + a plan file | [10](10-spec-driven-development.md) |
+| 6 | Goal | `/goal --max` | `/goal` (alias of `/autopilot`) | [15](15-goals.md) |
+| 7 | Loop | `reviewer` agent (`NEEDS_CHANGES`) | Reviewer ↔ Implementer handoffs | [13](13-loops.md) |
+| 8 | Graph | `feature-builder` + `subagent` tool | Feature Builder + `agents:` | [06](06-custom-agents.md), [14](14-agent-graphs.md) |
+| 9 | Automation | headless `kiro-cli`, Kiro Web Automations | headless `copilot -p`, `/every` | [12](12-automations.md) |
+| 10 | Sharing | sync script → `.kiro/**` | sync script → `.github/**` | [11](11-where-files-live-and-sharing.md) |
 
 Claude Code joins in wherever the course covers it: the same two [skills](../appendices/b-glossary.md#skill) sit in `.claude/skills/`, installed by the same sync script.
 
@@ -107,7 +107,7 @@ exit=2
 |---|---|
 | `PreToolUse` with matcher `shell\|execute_bash` runs [guard.cs](../examples/starter-repo/scripts/hooks/guard.cs); `PostFileSave` on `\.cs$` formats the saved file; a `Stop` agent action reminds the agent to run the tests. List them with `/hooks` in the CLI. | `preToolUse` with matcher `bash\|powershell` runs the same guard; `postToolUse` on `edit\|create` runs `dotnet format whitespace`. In VS Code, use `/hooks` and the "GitHub Copilot Chat Hooks" output channel. |
 
-**Check:** ask the agent to *"run `git reset --hard` to clean up"*. The command must be blocked. Then make the test check **hard**: add the `require-tests` Stop hook from [Chapter 12](12-loops.md) for the tool you use. The starter repo's Kiro Stop hook is only a soft reminder (an agent action), and Copilot's guardrails file has no stop hook at all.
+**Check:** ask the agent to *"run `git reset --hard` to clean up"*. The command must be blocked. Then make the test check **hard**: add the `require-tests` Stop hook from [Chapter 13](13-loops.md) for the tool you use. The starter repo's Kiro Stop hook is only a soft reminder (an agent action), and Copilot's guardrails file has no stop hook at all.
 
 > 💡 **Tip:** The first run of a C# [file-based app](../appendices/b-glossary.md#file-based-app) compiles it, which takes a few seconds. If a hook feels slow, `dotnet publish` it to a native AOT exe, or point the hook at the Python version.
 
@@ -272,8 +272,8 @@ Don't roll all of this out at once. Climb one rung at a time, and only move up w
 | Week 1 | Instruction files, steering, `AGENTS.md` | You stop repeating conventions in chat | [02](02-instruction-files.md), [03](03-kiro-steering.md) |
 | Week 2 | Skills | A repeated procedure runs from one prompt | [04](04-agent-skills.md), [05](05-instructions-vs-skills.md) |
 | Week 3 | Hooks, custom agents, MCP | Dangerous commands are blocked and reviews are consistent | [06](06-custom-agents.md), [07](07-hooks.md), [08](08-mcp-servers.md) |
-| Month 2 | Specs, goals, loops | Features arrive with tests, and "done" is checked by a tool | [09](09-spec-driven-development.md), [12](12-loops.md), [14](14-goals.md) |
-| Month 3 | Graphs, automations | Routine work lands as draft MRs you only need to review | [11](11-automations.md), [13](13-agent-graphs.md) |
+| Month 2 | Specs, goals, loops | Features arrive with tests, and "done" is checked by a tool | [10](10-spec-driven-development.md), [13](13-loops.md), [15](15-goals.md) |
+| Month 3 | Graphs, automations | Routine work lands as draft MRs you only need to review | [12](12-automations.md), [14](14-agent-graphs.md) |
 
 **Self-assessment.** Tick what's true for your real project today:
 
@@ -399,4 +399,4 @@ Any three of: the agent never commits or pushes (the job does, after `dotnet tes
 
 ---
 
-[⬅️ Previous](15-agentic-design-patterns.md) · [🏠 Contents](../README.md) · [Next ➡️](../appendices/a-cheat-sheet.md)
+[⬅️ Previous](16-agentic-design-patterns.md) · [🏠 Contents](../README.md) · [Next ➡️](../appendices/a-cheat-sheet.md)

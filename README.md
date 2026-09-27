@@ -9,10 +9,10 @@ A friendly, hands-on course on **customizing AI coding agents** with GitHub Copi
 ```mermaid
 flowchart LR
     P1["Part 1<br/>Foundations<br/>00–01"] --> P2["Part 2<br/>Teach the agent<br/>02–05"]
-    P2 --> P3["Part 3<br/>Shape behaviour<br/>06–08"]
-    P3 --> P4["Part 4<br/>Structured delivery<br/>09"]
-    P4 --> P5["Part 5<br/>Organise & share<br/>10"]
-    P5 --> P6["Part 6<br/>Advanced<br/>11–16"]
+    P2 --> P3["Part 3<br/>Shape behaviour<br/>06–09"]
+    P3 --> P4["Part 4<br/>Structured delivery<br/>10"]
+    P4 --> P5["Part 5<br/>Organise & share<br/>11"]
+    P5 --> P6["Part 6<br/>Advanced<br/>12–17"]
 ```
 
 ## 📚 Contents
@@ -31,17 +31,18 @@ flowchart LR
 | 06 | [Custom agents and agent patterns](chapters/06-custom-agents.md) | 🟡 | Create personas, handoffs, sub-agents and Anthropic's agent patterns |
 | 07 | [Hooks](chapters/07-hooks.md) | 🟡 | Enforce rules that must happen every single time |
 | 08 | [MCP servers](chapters/08-mcp-servers.md) | 🟡 | Connect agents to docs, GitLab and other tools |
+| 09 | [Agent protocols: MCP, A2A and ACP](chapters/09-agent-protocols.md) | 🟡 | Know which protocol connects what, and run an A2A agent in C# and Python |
 | **Part 4** | **Structured delivery** | | |
-| 09 | [Spec-driven development (Kiro)](chapters/09-spec-driven-development.md) | 🟡 | Go from idea → requirements → design → tasks → code |
+| 10 | [Spec-driven development (Kiro)](chapters/10-spec-driven-development.md) | 🟡 | Go from idea → requirements → design → tasks → code |
 | **Part 5** | **Organising and sharing** | | |
-| 10 | [Where files live and how to share them](chapters/10-where-files-live-and-sharing.md) | 🟡 | Find every file on Windows, macOS and Linux, and share them across repos and workspaces |
+| 11 | [Where files live and how to share them](chapters/11-where-files-live-and-sharing.md) | 🟡 | Find every file on Windows, macOS and Linux, and share them across repos and workspaces |
 | **Part 6** | **Advanced** | | |
-| 11 | [Automations (scheduled agents)](chapters/11-automations.md) | 🔴 | Run security scans, evergreening and GitLab stories on a schedule |
-| 12 | [Loops](chapters/12-loops.md) | 🔴 | Build review loops that know when to stop |
-| 13 | [Agent graphs](chapters/13-agent-graphs.md) | 🔴 | Orchestrate many agents as pipelines, DAGs and graphs |
-| 14 | [Goals](chapters/14-goals.md) | 🔴 | Hand the agent an outcome and verifiable acceptance criteria |
-| 15 | [Agentic design patterns](chapters/15-agentic-design-patterns.md) | 🔴 | Name and choose patterns such as RAG, evaluator-optimizer and fan-out, with links to where you built each one |
-| 16 | [Capstone: putting it all together](chapters/16-capstone.md) | 🔴 | Use everything on one project, plus the maturity ladder |
+| 12 | [Automations (scheduled agents)](chapters/12-automations.md) | 🔴 | Run security scans, evergreening and GitLab stories on a schedule |
+| 13 | [Loops](chapters/13-loops.md) | 🔴 | Build review loops that know when to stop |
+| 14 | [Agent graphs](chapters/14-agent-graphs.md) | 🔴 | Orchestrate many agents as pipelines, DAGs and graphs |
+| 15 | [Goals](chapters/15-goals.md) | 🔴 | Hand the agent an outcome and verifiable acceptance criteria |
+| 16 | [Agentic design patterns](chapters/16-agentic-design-patterns.md) | 🔴 | Name and choose patterns such as RAG, evaluator-optimizer and fan-out, with links to where you built each one |
+| 17 | [Capstone: putting it all together](chapters/17-capstone.md) | 🔴 | Use everything on one project, plus the maturity ladder |
 
 ### Appendices
 
@@ -76,6 +77,7 @@ Everything in [`examples/`](examples/) has been run and tested:
 | [`sharing/`](examples/sharing/) | A safe sync tool (C# + Python) that shares one "ai-config" repo across many repos and all three tools |
 | [`automations/`](examples/automations/) | Scheduled jobs (security scan, evergreening, GitLab story → merge request) that run `dotnet test` before anything is pushed and only open draft MRs, plus cron, launchd, systemd, Task Scheduler, GitLab CI and GitHub Actions setups |
 | [`graphs/`](examples/graphs/) | An agent graph with a review loop, built with Microsoft Agent Framework (runs offline) |
+| [`protocols/`](examples/protocols/) | An A2A agent and client in **C# and Python** (all four combinations interoperate), plus an ACP probe that talks to `kiro-cli acp` and `copilot --acp` |
 | [`workspace/`](examples/workspace/) | A multi-root VS Code workspace |
 
 ## 🐶 This repo eats its own dog food

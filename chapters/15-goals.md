@@ -1,8 +1,8 @@
-# Chapter 14: Goals
+# Chapter 15: Goals
 
 > **Level:** 🔴 Advanced · **Time:** ~35 min · **Applies to:** Kiro CLI · GitHub Copilot CLI
 >
-> **Prerequisites:** [Chapter 09](09-spec-driven-development.md), [Chapter 12](12-loops.md)
+> **Prerequisites:** [Chapter 10](10-spec-driven-development.md), [Chapter 13](13-loops.md)
 
 So far you've told the agent *what to do*. With a goal you tell it *what done looks like*, and it keeps planning, building and checking until it gets there or runs out of budget.
 
@@ -22,7 +22,7 @@ Before: you ask for a feature, the agent writes some code, says "done", and you 
 
 ### What it is
 
-A [goal](../appendices/b-glossary.md#goal) is a loop ([Chapter 12](12-loops.md)) where the stop condition is written by you in plain language and checked by the agent. Anthropic's "Building effective agents" describes the underlying pattern as the **autonomous agent**: tools in a loop, grounded in feedback from the environment, with human checkpoints and stop conditions such as a maximum number of iterations.
+A [goal](../appendices/b-glossary.md#goal) is a loop ([Chapter 13](13-loops.md)) where the stop condition is written by you in plain language and checked by the agent. Anthropic's "Building effective agents" describes the underlying pattern as the **autonomous agent**: tools in a loop, grounded in feedback from the environment, with human checkpoints and stop conditions such as a maximum number of iterations.
 
 ```mermaid
 flowchart LR
@@ -82,7 +82,7 @@ The goal commands in this chapter are CLI features. Open the integrated terminal
 
 ### Sharing it across repos
 
-Share the *definition of done*, not the goals themselves: put it in a user-level steering file or instructions (`~/.kiro/steering/`, `~/.copilot/copilot-instructions.md`), or in the shared ai-config repo from [Chapter 10](10-where-files-live-and-sharing.md). Goals are specific to one task, so they rarely make sense to share.
+Share the *definition of done*, not the goals themselves: put it in a user-level steering file or instructions (`~/.kiro/steering/`, `~/.copilot/copilot-instructions.md`), or in the shared ai-config repo from [Chapter 11](11-where-files-live-and-sharing.md). Goals are specific to one task, so they rarely make sense to share.
 
 ### Worked examples
 
@@ -159,9 +159,9 @@ The agent judges its own goal, so give it a referee it can't argue with:
 | Tests must pass before stopping | Stop hook printing `{"decision":"block",...}` | `agentStop` hook, same output | "Done!" with red tests |
 | No destructive commands | [guardrails.json](../examples/starter-repo/.kiro/hooks/guardrails.json) → guard.cs (PreToolUse, exit 2) | [guardrails.json](../examples/starter-repo/.github/hooks/guardrails.json) → guard.cs (preToolUse) | `git reset --hard`, force pushes, `rm -rf` |
 | Never delete tests | The rule in [implementer.json](../examples/starter-repo/.kiro/agents/implementer.json) (add it to `AGENTS.md` too) | The rule in [implementer.agent.md](../examples/starter-repo/.github/agents/implementer.agent.md) | Gaming the criteria |
-| Human review | Draft MR ([Chapter 11](11-automations.md)) | Draft PR | Anything the checks missed |
+| Human review | Draft MR ([Chapter 12](12-automations.md)) | Draft PR | Anything the checks missed |
 
-The Stop hook from [Chapter 12](12-loops.md) (`require-tests.cs`) is exactly the right companion: the goal says what done means, and the hook makes sure "tests pass" can't be skipped.
+The Stop hook from [Chapter 13](13-loops.md) (`require-tests.cs`) is exactly the right companion: the goal says what done means, and the hook makes sure "tests pass" can't be skipped.
 
 ### When to use it (and when not to)
 
@@ -172,7 +172,7 @@ The Stop hook from [Chapter 12](12-loops.md) (`require-tests.cs`) is exactly the
 | The task takes several rounds of build-and-check | It's a one-line change |
 | You've set a budget you're happy to spend | You can't afford to lose the credits if it gets stuck |
 
-A good order is spec first ([Chapter 09](09-spec-driven-development.md)) to get the criteria, goal second to implement them, and review last.
+A good order is spec first ([Chapter 10](10-spec-driven-development.md)) to get the criteria, goal second to implement them, and review last.
 
 ### Common pitfalls
 
@@ -183,7 +183,7 @@ A good order is spec first ([Chapter 09](09-spec-driven-development.md)) to get 
 | Gameable criteria | Tests go green because a test was deleted, skipped or its assertion loosened | Say "no test deleted, skipped or weakened", count tests, review the diff |
 | Criteria that fight each other | "No Medium findings" but also "don't do major upgrades" | Make sure all criteria can be true at once |
 | Hidden human checkpoints | The agent adds a package or changes an API that needed approval | Put "stop and ask" lines in the goal |
-| Context exhaustion | Kiro stops the goal when the context is full | Split the goal, or use sub-agents ([Chapter 13](13-agent-graphs.md)) |
+| Context exhaustion | Kiro stops the goal when the context is full | Split the goal, or use sub-agents ([Chapter 14](14-agent-graphs.md)) |
 | Leftover changes | `/goal clear` keeps the files the agent changed | Work on a branch; `git switch` back if you give up |
 
 ## 🛠️ Try it yourself
@@ -192,7 +192,7 @@ A good order is spec first ([Chapter 09](09-spec-driven-development.md)) to get 
 2. Write `goals/todo-due-dates.md` from the template above, using requirements 1–3 of the spec.
 3. Run it with a small budget: `/goal --max 3 <your goal>` in Kiro CLI, or `copilot --autopilot --allow-all-tools --deny-tool='shell(git push)' --max-autopilot-continues 3 -p "$(cat goals/todo-due-dates.md)"`. **Expected:** the agent works through the tasks, runs `dotnet test` repeatedly, and either marks the goal complete or stops at the cap with a report of what's left.
 4. Check the result yourself: `dotnet test`, then `git diff --stat main`. Did any test file shrink?
-5. **Stretch:** add the `require-tests` Stop hook from [Chapter 12](12-loops.md), then deliberately write a goal with a conflicting criterion ("all tests pass" and "`Get_UnknownId_ReturnsNotFound` expects 200"). **Expected:** the agent can't satisfy both and stops at the cap or reports the conflict.
+5. **Stretch:** add the `require-tests` Stop hook from [Chapter 13](13-loops.md), then deliberately write a goal with a conflicting criterion ("all tests pass" and "`Get_UnknownId_ReturnsNotFound` expects 200"). **Expected:** the agent can't satisfy both and stops at the cap or reports the conflict.
 
 ## 🧠 Quiz
 
@@ -232,7 +232,7 @@ Add a criterion such as "no test deleted, skipped or weakened" (and the test cou
 
 <details><summary>Show answer</summary>
 
-A spec ([Chapter 09](09-spec-driven-development.md)): its `requirements.md` holds EARS acceptance criteria with IDs, which become the goal's "done when" list.
+A spec ([Chapter 10](10-spec-driven-development.md)): its `requirements.md` holds EARS acceptance criteria with IDs, which become the goal's "done when" list.
 
 </details>
 
@@ -261,4 +261,4 @@ A spec ([Chapter 09](09-spec-driven-development.md)): its `requirements.md` hold
 
 ---
 
-[⬅️ Previous](13-agent-graphs.md) · [🏠 Contents](../README.md) · [Next ➡️](15-agentic-design-patterns.md)
+[⬅️ Previous](14-agent-graphs.md) · [🏠 Contents](../README.md) · [Next ➡️](16-agentic-design-patterns.md)

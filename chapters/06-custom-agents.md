@@ -199,11 +199,11 @@ Commit `.github/agents/` and `.kiro/agents/` next to your code, so everyone gets
 
 ### Using it in a VS Code workspace
 
-Discovery runs per workspace folder. Monorepo parents are covered by `chat.useCustomizationsInParentRepositories`; see [Chapter 10](10-where-files-live-and-sharing.md).
+Discovery runs per workspace folder. Monorepo parents are covered by `chat.useCustomizationsInParentRepositories`; see [Chapter 11](11-where-files-live-and-sharing.md).
 
 ### Sharing it across repos
 
-Use GitHub org or enterprise agents for Copilot, and a shared config repo, a sync script or Kiro Configuration Sync for Kiro. [Chapter 10](10-where-files-live-and-sharing.md) covers all the options.
+Use GitHub org or enterprise agents for Copilot, and a shared config repo, a sync script or Kiro Configuration Sync for Kiro. [Chapter 11](11-where-files-live-and-sharing.md) covers all the options.
 
 ### Worked examples
 
@@ -335,7 +335,7 @@ flowchart LR
   E -->|passes criteria| Out([Accept])
 ```
 
-Copilot: the Reviewer → Implementer handoff, a reviewer subagent loop, or an `agentStop`/`Stop` hook returning `decision: "block"`. Kiro: a sub-agent review loop (`trigger: NEEDS_CHANGES`), a `Stop` hook with `decision: block`, `/goal`, or Crew "Judge-and-verify". At code level, [review-loop.cs](../examples/graphs/review-loop.cs) runs the same loop offline with Microsoft Agent Framework ([Chapter 13](13-agent-graphs.md)).
+Copilot: the Reviewer → Implementer handoff, a reviewer subagent loop, or an `agentStop`/`Stop` hook returning `decision: "block"`. Kiro: a sub-agent review loop (`trigger: NEEDS_CHANGES`), a `Stop` hook with `decision: block`, `/goal`, or Crew "Judge-and-verify". At code level, [review-loop.cs](../examples/graphs/review-loop.cs) runs the same loop offline with Microsoft Agent Framework ([Chapter 14](14-agent-graphs.md)).
 
 > ⚠️ **Watch out:** always cap the loop. Feature Builder stops after 3 rounds, Kiro review loops allow at most 10 iterations, and Copilot's stop-hook guard ends after 8 consecutive blocks.
 
@@ -350,7 +350,7 @@ flowchart LR
   Check -->|yes| Stop([Stop])
 ```
 
-Copilot: autopilot, `/goal`, the cloud agent. Kiro: `/goal --max N`, Web autonomous mode, automations ([Chapter 11](11-automations.md), [Chapter 14](14-goals.md)).
+Copilot: autopilot, `/goal`, the cloud agent. Kiro: `/goal --max N`, Web autonomous mode, automations ([Chapter 12](12-automations.md), [Chapter 15](15-goals.md)).
 
 #### Anthropic's three principles
 
@@ -367,7 +367,7 @@ Copilot: autopilot, `/goal`, the cloud agent. Kiro: `/goal --max N`, Web autonom
 | Quality against a checklist | Evaluator-optimizer |
 | An open-ended outcome | Autonomous agent, with a budget |
 
-[Chapter 12](12-loops.md) turns evaluator-optimizer into deliberate loops, and [Chapter 13](13-agent-graphs.md) combines patterns into graphs. [Chapter 15](15-agentic-design-patterns.md) gathers every pattern in the course (including RAG, planning, reflection, group chat, human-in-the-loop and guardrails) into one catalogue, with aliases and links back to each section.
+[Chapter 13](13-loops.md) turns evaluator-optimizer into deliberate loops, and [Chapter 14](14-agent-graphs.md) combines patterns into graphs. [Chapter 16](16-agentic-design-patterns.md) gathers every pattern in the course (including RAG, planning, reflection, group chat, human-in-the-loop and guardrails) into one catalogue, with aliases and links back to each section.
 
 ### When to use it (and when not to)
 

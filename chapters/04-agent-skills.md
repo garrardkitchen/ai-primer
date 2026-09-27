@@ -141,7 +141,7 @@ examples/starter-repo/
 
 ### Using it in a VS Code workspace
 
-In a multi-root workspace, VS Code discovers customizations inside each open folder. The course's [primer.code-workspace](../examples/workspace/primer.code-workspace) opens the starter repo, the shared skills and the sharing scripts together. For monorepos, the setting `chat.useCustomizationsInParentRepositories` (off by default) makes VS Code walk up from each folder to the git root and collect skills on the way. Chapter 10 covers the details, including Kiro's multi-root rules.
+In a multi-root workspace, VS Code discovers customizations inside each open folder. The course's [primer.code-workspace](../examples/workspace/primer.code-workspace) opens the starter repo, the shared skills and the sharing scripts together. For monorepos, the setting `chat.useCustomizationsInParentRepositories` (off by default) makes VS Code walk up from each folder to the git root and collect skills on the way. Chapter 11 covers the details, including Kiro's multi-root rules.
 
 ### Sharing it across repos
 
@@ -168,7 +168,7 @@ Your options, from simplest to most governed:
 dotnet run --file sync-ai-config.cs -- --source ../ai-config --target ../repo-a --tools copilot,kiro,claude --dry-run
 ```
 
-- **Plugins and marketplaces** (Copilot and Claude Code), **Kiro Powers**, **Kiro Web Settings > Skills** and **Configuration Sync**: chapter 10 compares them all.
+- **Plugins and marketplaces** (Copilot and Claude Code), **Kiro Powers**, **Kiro Web Settings > Skills** and **Configuration Sync**: chapter 11 compares them all.
 
 ### Worked examples
 

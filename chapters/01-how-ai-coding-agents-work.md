@@ -37,7 +37,7 @@ An [agent](../appendices/b-glossary.md#agent) wraps an LLM in a program that giv
 | Knows your repo? | only what you paste | whatever it reads, plus the instructions you give it |
 | Examples | a plain chat completion | Copilot agent mode, Copilot CLI, Kiro IDE and CLI, Claude Code |
 
-Anthropic also separates **workflows**, where the steps are fixed in code, from **agents**, where the model decides its own next step. You'll meet both in chapters 06, 12 and 13.
+Anthropic also separates **workflows**, where the steps are fixed in code, from **agents**, where the model decides its own next step. You'll meet both in chapters 06, 13 and 14.
 
 #### The agent loop
 
@@ -130,9 +130,10 @@ Every feature in this course adds one layer to what the agent sees or can do:
 | Personas | a role with its own prompt, tools and model | `.agent.md` custom agents | `.kiro/agents/` custom agents | - | [06](06-custom-agents.md) |
 | Deterministic automation | code that always runs at set moments | `.github/hooks/*.json` | `.kiro/hooks/*.json` | `.claude/settings.json` hooks | [07](07-hooks.md) |
 | Tools | connections to outside systems | MCP (`.vscode/mcp.json`, `.mcp.json`) | MCP (`.kiro/settings/mcp.json`), Powers | MCP (`.mcp.json`) | [08](08-mcp-servers.md) |
-| Structured process | a plan before code | Planner agent, plan mode | specs in `.kiro/specs/` | - | [09](09-spec-driven-development.md) |
-| Autonomy | work without you watching | autopilot, `/fleet`, `/goal`, cloud agent | sub-agents, `/goal`, Web automations | - | [11](11-automations.md)–[14](14-goals.md) |
-| Design patterns | named ways to combine all of the above (RAG, evaluator-optimizer, fan-out…) | all of the above | all of the above | - | [15](15-agentic-design-patterns.md) |
+| Protocols | agents talking to other agents (A2A) and editors driving agents (ACP) | `copilot --acp` | `kiro-cli acp` | - | [09](09-agent-protocols.md) |
+| Structured process | a plan before code | Planner agent, plan mode | specs in `.kiro/specs/` | - | [10](10-spec-driven-development.md) |
+| Autonomy | work without you watching | autopilot, `/fleet`, `/goal`, cloud agent | sub-agents, `/goal`, Web automations | - | [12](12-automations.md)–[15](15-goals.md) |
+| Design patterns | named ways to combine all of the above (RAG, evaluator-optimizer, fan-out…) | all of the above | all of the above | - | [16](16-agentic-design-patterns.md) |
 
 A "-" means this course doesn't cover it for that tool.
 
@@ -174,7 +175,7 @@ This chapter is about concepts, so there's nothing to install. As a first orient
 | Claude Code, user | `%USERPROFILE%\.claude\` | `~/.claude/` |
 | Cross-tool | `AGENTS.md` in the repo | `AGENTS.md` in the repo |
 
-Every feature chapter has its own detailed table, and chapter 10 brings them all together.
+Every feature chapter has its own detailed table, and chapter 11 brings them all together.
 
 ### Using it in a single repo
 
@@ -189,11 +190,11 @@ The most useful habit you can build is checking what's actually loaded instead o
 
 ### Using it in a VS Code workspace
 
-By default VS Code only discovers customization files inside the folders you have open. In a multi-root workspace each folder brings its own `.github/` files, and the Kiro IDE loads each root's `.kiro/` folder. The Kiro CLI has no multi-root concept: it looks for `.kiro/` from the folder you start it in. Chapter 10 covers the details.
+By default VS Code only discovers customization files inside the folders you have open. In a multi-root workspace each folder brings its own `.github/` files, and the Kiro IDE loads each root's `.kiro/` folder. The Kiro CLI has no multi-root concept: it looks for `.kiro/` from the folder you start it in. Chapter 11 covers the details.
 
 ### Sharing it across repos
 
-Not covered here. See chapter 10, [Where files live and how to share them](10-where-files-live-and-sharing.md).
+Not covered here. See chapter 11, [Where files live and how to share them](11-where-files-live-and-sharing.md).
 
 ### Worked examples
 

@@ -35,16 +35,16 @@ flowchart LR
         C02["02 Copilot instructions"] --> C03["03 Kiro steering"] --> C04["04 Agent Skills"] --> C05["05 Instructions vs Skills"]
     end
     subgraph P3["Part 3: Shape agent behaviour"]
-        C06["06 Custom agents"] --> C07["07 Hooks"] --> C08["08 MCP servers"]
+        C06["06 Custom agents"] --> C07["07 Hooks"] --> C08["08 MCP servers"] --> C09["09 Agent protocols"]
     end
     subgraph P4["Part 4: Structured delivery"]
-        C09["09 Spec-driven development"]
+        C10["10 Spec-driven development"]
     end
     subgraph P5["Part 5: Organise and share"]
-        C10["10 Where files live"]
+        C11["11 Where files live"]
     end
     subgraph P6["Part 6: Advanced"]
-        C11["11 Automations"] --> C12["12 Loops"] --> C13["13 Agent graphs"] --> C14["14 Goals"] --> C15["15 Design patterns"] --> C16["16 Capstone"]
+        C12["12 Automations"] --> C13["13 Loops"] --> C14["14 Agent graphs"] --> C15["15 Goals"] --> C16["16 Design patterns"] --> C17["17 Capstone"]
     end
     P1 --> P2 --> P3 --> P4 --> P5 --> P6
 ```
@@ -53,10 +53,10 @@ flowchart LR
 |---|---|---|
 | 1. Foundations | [00](00-welcome-and-setup.md), [01](01-how-ai-coding-agents-work.md) | set up your tools and explain how an agent thinks |
 | 2. Teach the agent your project | [02](02-instruction-files.md), [03](03-kiro-steering.md), [04](04-agent-skills.md), [05](05-instructions-vs-skills.md) | write always-on rules and on-demand skills |
-| 3. Shape agent behaviour | [06](06-custom-agents.md), [07](07-hooks.md), [08](08-mcp-servers.md) | build personas, guardrails and tool connections |
-| 4. Structured delivery | [09](09-spec-driven-development.md) | plan features as specs before coding |
-| 5. Organise and share | [10](10-where-files-live-and-sharing.md) | put files in the right place and share them across repos |
-| 6. Advanced | [11](11-automations.md), [12](12-loops.md), [13](13-agent-graphs.md), [14](14-goals.md), [15](15-agentic-design-patterns.md), [16](16-capstone.md) | run agents on a schedule, in loops, graphs and towards goals; learn the design patterns behind them |
+| 3. Shape agent behaviour | [06](06-custom-agents.md), [07](07-hooks.md), [08](08-mcp-servers.md), [09](09-agent-protocols.md) | build personas, guardrails and tool connections, and connect agents to editors and to each other |
+| 4. Structured delivery | [10](10-spec-driven-development.md) | plan features as specs before coding |
+| 5. Organise and share | [11](11-where-files-live-and-sharing.md) | put files in the right place and share them across repos |
+| 6. Advanced | [12](12-automations.md), [13](13-loops.md), [14](14-agent-graphs.md), [15](15-goals.md), [16](16-agentic-design-patterns.md), [17](17-capstone.md) | run agents on a schedule, in loops, graphs and towards goals; learn the design patterns behind them |
 
 #### How every chapter is laid out
 
@@ -93,7 +93,7 @@ The first time a new term appears, it links to the [glossary](../appendices/b-gl
 
 #### A preview of the maturity ladder
 
-You don't need to adopt everything at once. Chapter 16 ends with a realistic adoption path, and here's the short version:
+You don't need to adopt everything at once. Chapter 17 ends with a realistic adoption path, and here's the short version:
 
 | When | Adopt | Chapters |
 |---|---|---|
@@ -118,7 +118,7 @@ For this chapter, "where it lives" means where to get each tool. Use the command
 | .NET 10 SDK | `winget install Microsoft.DotNet.SDK.10` | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) | practice repo, C# scripts |
 | Python 3.10+ | [python.org](https://www.python.org/downloads/) | [python.org](https://www.python.org/downloads/) | [python.org](https://www.python.org/downloads/) | Python versions of the scripts |
 | Claude Code (optional) | [setup guide](https://code.claude.com/docs/en/setup) | `brew install --cask claude-code` | [setup guide](https://code.claude.com/docs/en/setup) | Claude Code sidebars |
-| glab (optional) | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | GitLab automations (chapter 11) |
+| glab (optional) | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | GitLab automations (chapter 12) |
 
 The Copilot CLI can also be installed on any OS with `npm install -g @github/copilot` (Node.js 22 or later). On Windows it needs PowerShell v6 or higher. The Kiro CLI isn't offered through Homebrew, so use the install script above; Kiro's installation guide also lists `.deb`, AppImage and zip options for Linux.
 
@@ -129,7 +129,7 @@ You also need accounts:
 | Account | Why |
 |---|---|
 | GitHub with a Copilot plan | Copilot in VS Code and the Copilot CLI. If your Copilot comes from an organization, the org must allow the CLI. |
-| Kiro | Sign in to the Kiro IDE and CLI. Headless use with `KIRO_API_KEY` (chapter 11) needs a Pro, Pro+, Pro Max or Power plan. |
+| Kiro | Sign in to the Kiro IDE and CLI. Headless use with `KIRO_API_KEY` (chapter 12) needs a Pro, Pro+, Pro Max or Power plan. |
 | Claude (optional) | Claude Code needs a Pro, Max, Team, Enterprise or Console account. |
 
 ### Using it in a single repo
@@ -168,11 +168,11 @@ Test run summary: Passed!
   skipped: 0
 ```
 
-> ⚠️ **Watch out:** Copy the repo to a folder that is **not** inside another Git repo. Several tools walk up the folder tree looking for customizations, so a stray parent `.git` can load settings you didn't expect. Chapter 10 covers this in detail.
+> ⚠️ **Watch out:** Copy the repo to a folder that is **not** inside another Git repo. Several tools walk up the folder tree looking for customizations, so a stray parent `.git` can load settings you didn't expect. Chapter 11 covers this in detail.
 
 ### Using it in a VS Code workspace
 
-The course also ships a multi-root VS Code workspace that opens the starter repo, the shared skills and the sharing scripts side by side: [primer.code-workspace](../examples/workspace/primer.code-workspace). Open it with **File > Open Workspace from File...** when you reach chapters 04 and 10. For now, opening your copied `todo-api` folder is enough.
+The course also ships a multi-root VS Code workspace that opens the starter repo, the shared skills and the sharing scripts side by side: [primer.code-workspace](../examples/workspace/primer.code-workspace). Open it with **File > Open Workspace from File...** when you reach chapters 04 and 11. For now, opening your copied `todo-api` folder is enough.
 
 ```jsonc
 "settings": {
@@ -187,7 +187,7 @@ When VS Code or Kiro opens a folder for the first time, it asks whether you trus
 
 ### Sharing it across repos
 
-Not needed yet. Chapter 10, [Where files live and how to share them](10-where-files-live-and-sharing.md), covers user-level folders, symlinks, a sync script and org-wide settings.
+Not needed yet. Chapter 11, [Where files live and how to share them](11-where-files-live-and-sharing.md), covers user-level folders, symlinks, a sync script and org-wide settings.
 
 ### Worked examples
 
@@ -267,14 +267,14 @@ Start by reading [AGENTS.md](../examples/starter-repo/AGENTS.md). It's the one f
 Always run `dotnet test` before saying a task is done.
 ```
 
-Notice that the same skills appear three times, in `.github/skills`, `.kiro/skills` and `.claude/skills`. That's deliberate: each tool looks in its own folder. Chapter 04 explains why, and chapter 10 shows the [sync script](../examples/sharing/sync-ai-config.cs) that keeps the copies identical.
+Notice that the same skills appear three times, in `.github/skills`, `.kiro/skills` and `.claude/skills`. That's deliberate: each tool looks in its own folder. Chapter 04 explains why, and chapter 11 shows the [sync script](../examples/sharing/sync-ai-config.cs) that keeps the copies identical.
 
 ### When to use it (and when not to)
 
 - **Read in order** if you're new to agents. Chapters 01–05 are the foundation that everything else sits on.
 - **Jump around** once you're comfortable. Every chapter lists its prerequisites at the top.
 - **Pick one tool first** if two feels like too much. Each chapter shows Copilot and Kiro side by side, so you can read one column and come back for the other.
-- **Skip the optional installs** (Claude Code, glab) until a chapter needs them. Chapter 11 is the first to use glab.
+- **Skip the optional installs** (Claude Code, glab) until a chapter needs them. Chapter 12 is the first to use glab.
 
 ### Common pitfalls
 
@@ -317,7 +317,7 @@ Notice that the same skills appear three times, in `.github/skills`, `.kiro/skil
 
 <details><summary>Show answer</summary>
 
-Each tool reads its own folder. Kiro's docs, for example, only list `.kiro/skills`. A sync script keeps the copies identical (chapters 04 and 10).
+Each tool reads its own folder. Kiro's docs, for example, only list `.kiro/skills`. A sync script keeps the copies identical (chapters 04 and 11).
 
 </details>
 

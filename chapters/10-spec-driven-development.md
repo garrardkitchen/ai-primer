@@ -1,4 +1,4 @@
-# Chapter 09: Spec-driven development (Kiro)
+# Chapter 10: Spec-driven development (Kiro)
 
 > **Level:** 🟡 Intermediate · **Time:** ~50 min · **Applies to:** Kiro (IDE · CLI V3 · Web) · GitHub Copilot (plan-style workflow)
 >
@@ -122,7 +122,7 @@ A typical loop in the IDE:
 5. Approve, then review `tasks.md`. Check that every task lists the requirement numbers it covers.
 6. Run one task at a time, or **Run all**.
 
-When you **Run all**, Kiro builds a dependency graph of the tasks and runs them in **waves**: tasks inside a wave run concurrently, and the waves run one after another. You'll see each task's status change live (in progress, then completed). This is an implicit [DAG](../appendices/b-glossary.md#dag), which [Chapter 13](13-agent-graphs.md) looks at more closely.
+When you **Run all**, Kiro builds a dependency graph of the tasks and runs them in **waves**: tasks inside a wave run concurrently, and the waves run one after another. You'll see each task's status change live (in progress, then completed). This is an implicit [DAG](../appendices/b-glossary.md#dag), which [Chapter 14](14-agent-graphs.md) looks at more closely.
 
 ```mermaid
 flowchart LR
@@ -141,11 +141,11 @@ The diagram is illustrative: Kiro works out the waves from the dependencies; you
 
 ### Using it in a VS Code workspace
 
-In a Kiro IDE multi-root workspace, each root keeps its own `.kiro/`. New specs go to the root Kiro picks, so check the folder after creating one and move it if needed. The CLI has no multi-root concept. It appears to resolve `.kiro/` from the directory you start it in, but the docs only confirm that for agents, so start it from the repo root to be safe. [Chapter 10](10-where-files-live-and-sharing.md) covers multi-root rules in full.
+In a Kiro IDE multi-root workspace, each root keeps its own `.kiro/`. New specs go to the root Kiro picks, so check the folder after creating one and move it if needed. The CLI has no multi-root concept. It appears to resolve `.kiro/` from the directory you start it in, but the docs only confirm that for agents, so start it from the repo root to be safe. [Chapter 11](11-where-files-live-and-sharing.md) covers multi-root rules in full.
 
 ### Sharing it across repos
 
-Specs describe one feature in one repo, so you don't share them the way you share steering or skills. What you *can* share is the machinery around them: steering that sets your house style for requirements, skills the tasks call, and hooks. See [Chapter 10](10-where-files-live-and-sharing.md).
+Specs describe one feature in one repo, so you don't share them the way you share steering or skills. What you *can* share is the machinery around them: steering that sets your house style for requirements, skills the tasks call, and hooks. See [Chapter 11](11-where-files-live-and-sharing.md).
 
 ### Worked examples
 
@@ -415,4 +415,4 @@ Plan mode: `copilot --plan` (or `--plan --mode autopilot` to build after you acc
 
 ---
 
-[⬅️ Previous](08-mcp-servers.md) · [🏠 Contents](../README.md) · [Next ➡️](10-where-files-live-and-sharing.md)
+[⬅️ Previous](09-agent-protocols.md) · [🏠 Contents](../README.md) · [Next ➡️](11-where-files-live-and-sharing.md)

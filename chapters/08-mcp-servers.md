@@ -168,11 +168,11 @@ No secrets appear in any of them: Microsoft Learn needs no auth, and GitLab uses
 
 ### Using it in a VS Code workspace
 
-In the Kiro IDE, all roots' servers start at launch, the last root wins a name clash, and every server's working directory is the first root. Prefix server names per root (`frontend-github`, `api-github`) to avoid clashes. VS Code discovery rules for multi-root are in [Chapter 10](10-where-files-live-and-sharing.md).
+In the Kiro IDE, all roots' servers start at launch, the last root wins a name clash, and every server's working directory is the first root. Prefix server names per root (`frontend-github`, `api-github`) to avoid clashes. VS Code discovery rules for multi-root are in [Chapter 11](11-where-files-live-and-sharing.md).
 
 ### Sharing it across repos
 
-Put servers you want everywhere in your user config (`~/.copilot/mcp-config.json`, `~/.kiro/settings/mcp.json`, or VS Code's user `mcp.json`, which Settings Sync can roam under "MCP Servers"). Kiro **Powers** bundle MCP servers with skills and steering and activate on keywords, so their tools don't load up front; installed powers live in `~/.kiro/powers/`. For org-wide options, see [Chapter 10](10-where-files-live-and-sharing.md).
+Put servers you want everywhere in your user config (`~/.copilot/mcp-config.json`, `~/.kiro/settings/mcp.json`, or VS Code's user `mcp.json`, which Settings Sync can roam under "MCP Servers"). Kiro **Powers** bundle MCP servers with skills and steering and activate on keywords, so their tools don't load up front; installed powers live in `~/.kiro/powers/`. For org-wide options, see [Chapter 11](11-where-files-live-and-sharing.md).
 
 ### Worked examples
 
@@ -192,7 +192,7 @@ Expected: the agent calls a Microsoft Learn tool (you'll see the tool call and m
 - The `X-Gitlab-Mcp-Server-Tool-Name-Prefix: gitlab_` header prefixes every tool name, which keeps them distinct from GitHub's.
 - In Kiro, set `"disabled": false`. In VS Code it's already on.
 
-Then try: "Using GitLab, summarise issue 42 in group/project and list its acceptance criteria." [Chapter 11](11-automations.md) automates the rest of the story workflow. The cloud agent can't use GitLab's server, because it doesn't support OAuth remote servers.
+Then try: "Using GitLab, summarise issue 42 in group/project and list its acceptance criteria." [Chapter 12](12-automations.md) automates the rest of the story workflow. The cloud agent can't use GitLab's server, because it doesn't support OAuth remote servers.
 
 **3. Useful servers for a C# developer.**
 
@@ -228,6 +228,8 @@ Kiro Tool Search is switched on with `kiro-cli settings toolSearch.enabled true`
 ### When to use it (and when not to)
 
 Use MCP when the agent needs **live external data or actions**: docs, issue trackers, databases, browsers, cloud APIs. Don't use MCP for knowledge that fits in a file (put it in steering, instructions or a skill's `references/`), or for a one-off script (a skill with a `scripts/` file is simpler and costs no tokens until it's used).
+
+MCP connects an agent to *tools*. When the thing on the other end is another *agent* (owned by another team, reasoning for itself), that's A2A instead, and driving an agent from an editor is ACP. [Chapter 09](09-agent-protocols.md) compares all three.
 
 ### Common pitfalls
 
@@ -318,4 +320,4 @@ Kiro CLI 2.24.0 stopped loading project `.env` files automatically. Export the v
 
 ---
 
-[⬅️ Previous](07-hooks.md) · [🏠 Contents](../README.md) · [Next ➡️](09-spec-driven-development.md)
+[⬅️ Previous](07-hooks.md) · [🏠 Contents](../README.md) · [Next ➡️](09-agent-protocols.md)
