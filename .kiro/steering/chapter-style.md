@@ -24,3 +24,7 @@ This repo is a beginner-friendly course on AI coding-agent customization for C# 
 - Every fact about Copilot, Kiro or Claude Code must be backed by an official doc linked in 🔗 References.
 - Give Copilot and Kiro equal weight: when a feature exists in both, show both side by side.
 - Use real file paths from `examples/`, and link to them relatively.
+
+## Single-tool default
+
+- Default path is **one** tool (Copilot **or** Kiro). Second-tool material is an optional callout, not required homework.

@@ -2,7 +2,7 @@
 
 > **Level:** 🟢 Beginner · **Time:** ~25 min · **Applies to:** GitHub Copilot · Kiro · Claude Code
 >
-> **Prerequisites:** [Chapter 00](00-welcome-and-setup.md)
+> **Prerequisites:** [Chapter 00](00-welcome-and-setup.md) (or [QUICKSTART](../QUICKSTART.md)); [Foundations](../stages/foundations/README.md) recommended if you are new to LLMs / Chat
 >
 > **Stage:** 🟢 Beginner ([stage guide](../stages/beginner/README.md))
 
@@ -272,11 +272,21 @@ You don't need to think about tokens for small, one-off questions. It matters on
 
 ## 🛠️ Try it yourself
 
-1. In your `todo-api` copy, start `kiro-cli` and run `/context show`. **Expected:** you see the steering files from `.kiro/steering/` and `AGENTS.md`. Note whether `testing.md` is listed even though you haven't touched a test file (see the CLI caveat in chapter 03).
-2. Start `copilot` in the same folder and run `/instructions`. **Expected:** `.github/copilot-instructions.md`, the files in `.github/instructions/` and `AGENTS.md` are listed.
-3. In VS Code, run `Chat: Open Customizations`. **Expected:** the Agent Customizations editor shows the instructions, agents, skills and hooks it discovered in the repo.
-4. Run the guard hook by hand as in Example 2, once with `rm -rf /` and once with `dotnet test`. **Expected:** exit codes `2` and `0`.
-5. Ask either agent for the DELETE test from Example 1 and watch the tool calls go by. **Expected:** it reads `Program.cs` and the test file, adds a test and runs `dotnet test`, and 7 tests pass.
+Stay on the **same one tool** you used in Day 0 (Copilot **or** Kiro). Do not install the other tool just for this exercise.
+
+**If you chose Kiro:**
+
+1. In your `todo-api` copy, start `kiro-cli` (or use the Kiro IDE panel) and run `/context show` (CLI) or open the Steering list (IDE). **Expected:** you see steering from `.kiro/steering/` and `AGENTS.md`. Note whether `testing.md` is listed even though you haven't touched a test file (see the CLI caveat in chapter 03).
+2. Run the guard hook by hand as in Example 2, once with `rm -rf /` and once with `dotnet test`. **Expected:** exit codes `2` and `0`.
+3. Ask your Kiro agent for the DELETE test from Example 1 and watch the tool calls go by. **Expected:** it reads `Program.cs` and the test file, adds a test and runs `dotnet test`, and 7 tests pass.
+
+**If you chose Copilot:**
+
+1. In your `todo-api` copy, start `copilot` and run `/instructions`, **or** in VS Code run `Chat: Open Customizations`. **Expected:** `.github/copilot-instructions.md`, the files in `.github/instructions/` and `AGENTS.md` are listed (CLI), or the Agent Customizations editor shows what it discovered (VS Code).
+2. Run the guard hook by hand as in Example 2, once with `rm -rf /` and once with `dotnet test`. **Expected:** exit codes `2` and `0`.
+3. Ask Copilot (agent mode) for the DELETE test from Example 1 and watch the tool calls go by. **Expected:** it reads `Program.cs` and the test file, adds a test and runs `dotnet test`, and 7 tests pass.
+
+> 💡 **Optional callout (second tool):** later, repeat the "what's loaded?" step in the other CLI or IDE if you want the contrast. Not required for Beginner.
 
 ## 🧠 Quiz
 
@@ -312,11 +322,11 @@ Deterministic automation: a hook (chapter 07), such as the starter repo's `guard
 
 </details>
 
-**5. Your personal file in `~/.copilot/instructions/` works in the Copilot CLI, but VS Code ignores it. What's the first thing to check?**
+**5. Why does this chapter defer full Session Target / OS path tables to Chapter 11?**
 
 <details><summary>Show answer</summary>
 
-The harness. The Copilot harness (Agent Host) reads `~/.copilot`, but VS Code's Local harness uses VS Code profile storage instead. Check the Session Target.
+Day 1 only needs the harness idea in one sentence (the program around the model that chooses which files load) plus project folders (`.github/`, `.kiro/`, `AGENTS.md`). Dense path encyclopaedia tables belong in [Chapter 11](11-where-files-live-and-sharing.md) once you customise across surfaces.
 
 </details>
 
@@ -349,4 +359,4 @@ The harness. The Copilot harness (Agent Host) reads `~/.copilot`, but VS Code's 
 
 ---
 
-[⬅️ Previous](00-welcome-and-setup.md) · [🏠 Contents](../README.md) · [🟢 Beginner stage](../stages/beginner/README.md) · [Next ➡️](02-instruction-files.md)
+[⬅️ Previous](00-welcome-and-setup.md) · [🏠 Contents](../README.md) · [🟢 Beginner stage](../stages/beginner/README.md) · [⚪ Foundations](../stages/foundations/README.md) · [Next ➡️](02-instruction-files.md)
