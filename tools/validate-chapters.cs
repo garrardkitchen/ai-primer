@@ -37,9 +37,9 @@ foreach (var file in files)
     var lines = text.Split('\n');
     var problems = new List<string>();
 
-    // 1. Title and metadata
-    if (!Regex.IsMatch(lines[0], @"^# Chapter \d{2}: .+"))
-        problems.Add("first line must be '# Chapter NN: Title'");
+    // 1. Title and metadata (NN = 00–99, or F1/F2/… Foundations)
+    if (!Regex.IsMatch(lines[0], @"^# Chapter (?:\d{2}|F\d+): .+"))
+        problems.Add("first line must be '# Chapter NN: Title' or '# Chapter FN: Title'");
     if (!text.Contains("> **Level:**") || !text.Contains("**Time:**") || !text.Contains("**Applies to:**"))
         problems.Add("missing metadata line: > **Level:** ... · **Time:** ... · **Applies to:** ...");
 

@@ -3,6 +3,8 @@
 > **Level:** 🟡 Intermediate · **Time:** ~55 min · **Applies to:** GitHub Copilot · Kiro · Claude Code (partial)
 >
 > **Prerequisites:** [Chapter 04](04-agent-skills.md), [Chapter 05](05-instructions-vs-skills.md)
+>
+> **Stage:** 🟠 Advanced ([stage guide](../stages/advanced/README.md))
 
 So far you have taught one agent how your project works. Now you'll build a small team: a planner that never touches code, an implementer that does, and a reviewer that sends work back until it's right.
 

@@ -3,6 +3,8 @@
 > **Level:** 🟡 Intermediate · **Time:** ~50 min · **Applies to:** GitHub Copilot (VS Code, CLI, cloud agent) · Claude Code · Kiro (IDE, CLI, Web, Mobile)
 >
 > **Prerequisites:** [Chapter 02](02-instruction-files.md), [Chapter 03](03-kiro-steering.md)
+>
+> **Stage:** 🟡 Practitioner ([stage guide](../stages/practitioner/README.md))
 
 Instructions and steering tell an agent how your repo *is*. Skills teach it how to *do* something: a step-by-step procedure, with scripts and templates, that it loads only when the job calls for it. Better still, one skill folder works in GitHub Copilot, Claude Code and Kiro.
 

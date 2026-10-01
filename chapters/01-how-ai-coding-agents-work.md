@@ -2,7 +2,9 @@
 
 > **Level:** 🟢 Beginner · **Time:** ~25 min · **Applies to:** GitHub Copilot · Kiro · Claude Code
 >
-> **Prerequisites:** [Chapter 00](00-welcome-and-setup.md)
+> **Prerequisites:** [Chapter 00](00-welcome-and-setup.md) (or [QUICKSTART](../QUICKSTART.md)); [Foundations](../stages/foundations/README.md) recommended if you are new to LLMs / Chat
+>
+> **Stage:** 🟢 Beginner ([stage guide](../stages/beginner/README.md))
 
 Before you customize an agent, it helps to know what's going on inside one. This chapter gives you the mental model that makes every later chapter click: the loop, the context window, and the layers of customization you can add on top.
 
@@ -13,7 +15,7 @@ Before you customize an agent, it helps to know what's going on inside one. This
 - You will be able to list what gets loaded into an agent's context window, and when.
 - You will be able to explain why adding more instructions can make an agent worse.
 - You will be able to place every customization feature in the course on the "customization stack" and name its chapter.
-- You will be able to say what an agent harness is and why it changes which files get read.
+- You will be able to say what an agent harness is, in one sentence, and know where the full path tables live (chapter 11).
 
 ## 💡 Why it's important
 
@@ -139,43 +141,29 @@ A "-" means this course doesn't cover it for that tool.
 
 #### Harnesses: the program around the model
 
-The [agent harness](../appendices/b-glossary.md#agent-harness) is the program that runs the loop. It builds the prompt, decides which files to load, offers the tools, asks you for permission, and runs your hooks. The same model behaves differently in different harnesses, because each one reads different files.
+The [agent harness](../appendices/b-glossary.md#agent-harness) is the program that runs the loop. It builds the prompt, decides which files to load, offers the tools, asks you for permission, and runs your hooks. The **same model** can behave differently in different harnesses, because each one reads different files.
 
-In VS Code, the **Session Target** control picks the harness:
+For Day 1 you only need this:
 
-| Session Target | Where it runs | Reads user-level files from | Worth knowing |
-|---|---|---|---|
-| Local | VS Code's extension host | VS Code profile storage | prompt files still work here, but Local "will be removed in a future release" |
-| Copilot | the Agent Host process | `~/.copilot` | uses the same hook implementation as the Copilot CLI |
-| Claude / Codex | the Agent Host process | `~/.claude` (for Claude) | Claude-format files |
-| Cloud | the provider's cloud agent | the repository (plus org-level settings on GitHub) | ends in a pull request |
+| Idea | Remember |
+|---|---|
+| Project files | Live in the repo (`.github/`, `.kiro/`, `AGENTS.md`) — these travel with the code |
+| User / global files | Live in your home folder (`~/.copilot`, `~/.kiro`, …) — these do **not** travel |
+| "File isn't loading?" | Ask *which surface am I in?* (IDE chat, CLI, cloud, web) before editing more files |
 
-Kiro has several surfaces too:
-
-| Kiro surface | Reads | Worth knowing |
-|---|---|---|
-| IDE | project `.kiro/` and global `~/.kiro/` | the full feature set, including spec correctness properties |
-| CLI | project `.kiro/` (from the current folder) and `~/.kiro/` | the default engine is V2; `--v3` opts into the V3 engine |
-| Web | project `.kiro/` from the repo only, never `~/.kiro/` | global steering isn't available |
-| Mobile | steering and skills only | built-in agents only |
-
-> ⚠️ **Watch out:** When a file "isn't loading", the first question is always *which harness am I in?* A file in `~/.copilot/instructions/` works for the Copilot harness but not for VS Code's Local harness, and Kiro Web never reads your global `~/.kiro/` folder.
+> 💡 **Deep dive later:** full VS Code Session Target tables, every Kiro surface, and complete Windows / macOS / Linux path encyclopaedia → [Chapter 11](11-where-files-live-and-sharing.md) ([Advanced stage](../stages/advanced/README.md)). Official overview: [Agent harnesses](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses).
 
 ### Where it lives
 
-This chapter is about concepts, so there's nothing to install. As a first orientation, each tool has a project folder and a user folder:
+This chapter is about concepts. For now, know the **project** folders only:
 
-| Scope | Windows | macOS / Linux |
-|---|---|---|
-| Copilot, project | `.github\` in the repo | `.github/` in the repo |
-| Copilot, user (Agent Host and CLI) | `%USERPROFILE%\.copilot\` | `~/.copilot/` |
-| Kiro, project | `.kiro\` in the repo | `.kiro/` in the repo |
-| Kiro, user | `%USERPROFILE%\.kiro\` (inferred from `~`; the docs only say `~/.kiro`) | `~/.kiro/` (move it with `KIRO_HOME`) |
-| Claude Code, project | `.claude\` and `CLAUDE.md` in the repo | `.claude/` and `CLAUDE.md` in the repo |
-| Claude Code, user | `%USERPROFILE%\.claude\` | `~/.claude/` |
-| Cross-tool | `AGENTS.md` in the repo | `AGENTS.md` in the repo |
+| Tool | Project folder in the repo |
+|---|---|
+| Copilot | `.github/` plus `AGENTS.md` |
+| Kiro | `.kiro/` plus `AGENTS.md` |
+| Claude Code | `.claude/` and `CLAUDE.md` |
 
-Every feature chapter has its own detailed table, and chapter 11 brings them all together.
+User-level paths and multi-root workspace rules wait until chapter 11.
 
 ### Using it in a single repo
 
@@ -266,7 +254,7 @@ Use this mental model every time an agent surprises you. Ask three questions:
 
 1. **What was in its context?** Check with `/context show`, `/instructions` or the Agent Customizations editor.
 2. **Was it a rule or a guarantee?** If it must always happen, it's a hook, not an instruction.
-3. **Which harness ran it?** Local, Agent Host, CLI, cloud and Kiro Web each read different files.
+3. **Which surface ran it?** IDE, CLI, cloud and web each read a slightly different set of files (details in chapter 11).
 
 You don't need to think about tokens for small, one-off questions. It matters once your instruction files grow, or when you add many skills or MCP servers.
 
@@ -284,11 +272,21 @@ You don't need to think about tokens for small, one-off questions. It matters on
 
 ## 🛠️ Try it yourself
 
-1. In your `todo-api` copy, start `kiro-cli` and run `/context show`. **Expected:** you see the steering files from `.kiro/steering/` and `AGENTS.md`. Note whether `testing.md` is listed even though you haven't touched a test file (see the CLI caveat in chapter 03).
-2. Start `copilot` in the same folder and run `/instructions`. **Expected:** `.github/copilot-instructions.md`, the files in `.github/instructions/` and `AGENTS.md` are listed.
-3. In VS Code, run `Chat: Open Customizations`. **Expected:** the Agent Customizations editor shows the instructions, agents, skills and hooks it discovered in the repo.
-4. Run the guard hook by hand as in Example 2, once with `rm -rf /` and once with `dotnet test`. **Expected:** exit codes `2` and `0`.
-5. Ask either agent for the DELETE test from Example 1 and watch the tool calls go by. **Expected:** it reads `Program.cs` and the test file, adds a test and runs `dotnet test`, and 7 tests pass.
+Stay on the **same one tool** you used in Day 0 (Copilot **or** Kiro). Do not install the other tool just for this exercise.
+
+**If you chose Kiro:**
+
+1. In your `todo-api` copy, start `kiro-cli` (or use the Kiro IDE panel) and run `/context show` (CLI) or open the Steering list (IDE). **Expected:** you see steering from `.kiro/steering/` and `AGENTS.md`. Note whether `testing.md` is listed even though you haven't touched a test file (see the CLI caveat in chapter 03).
+2. Run the guard hook by hand as in Example 2, once with `rm -rf /` and once with `dotnet test`. **Expected:** exit codes `2` and `0`.
+3. Ask your Kiro agent for the DELETE test from Example 1 and watch the tool calls go by. **Expected:** it reads `Program.cs` and the test file, adds a test and runs `dotnet test`, and 7 tests pass.
+
+**If you chose Copilot:**
+
+1. In your `todo-api` copy, start `copilot` and run `/instructions`, **or** in VS Code run `Chat: Open Customizations`. **Expected:** `.github/copilot-instructions.md`, the files in `.github/instructions/` and `AGENTS.md` are listed (CLI), or the Agent Customizations editor shows what it discovered (VS Code).
+2. Run the guard hook by hand as in Example 2, once with `rm -rf /` and once with `dotnet test`. **Expected:** exit codes `2` and `0`.
+3. Ask Copilot (agent mode) for the DELETE test from Example 1 and watch the tool calls go by. **Expected:** it reads `Program.cs` and the test file, adds a test and runs `dotnet test`, and 7 tests pass.
+
+> 💡 **Optional callout (second tool):** later, repeat the "what's loaded?" step in the other CLI or IDE if you want the contrast. Not required for Beginner.
 
 ## 🧠 Quiz
 
@@ -324,11 +322,11 @@ Deterministic automation: a hook (chapter 07), such as the starter repo's `guard
 
 </details>
 
-**5. Your personal file in `~/.copilot/instructions/` works in the Copilot CLI, but VS Code ignores it. What's the first thing to check?**
+**5. Why does this chapter defer full Session Target / OS path tables to Chapter 11?**
 
 <details><summary>Show answer</summary>
 
-The harness. The Copilot harness (Agent Host) reads `~/.copilot`, but VS Code's Local harness uses VS Code profile storage instead. Check the Session Target.
+Day 1 only needs the harness idea in one sentence (the program around the model that chooses which files load) plus project folders (`.github/`, `.kiro/`, `AGENTS.md`). Dense path encyclopaedia tables belong in [Chapter 11](11-where-files-live-and-sharing.md) once you customise across surfaces.
 
 </details>
 
@@ -361,4 +359,4 @@ The harness. The Copilot harness (Agent Host) reads `~/.copilot`, but VS Code's 
 
 ---
 
-[⬅️ Previous](00-welcome-and-setup.md) · [🏠 Contents](../README.md) · [Next ➡️](02-instruction-files.md)
+[⬅️ Previous](00-welcome-and-setup.md) · [🏠 Contents](../README.md) · [🟢 Beginner stage](../stages/beginner/README.md) · [⚪ Foundations](../stages/foundations/README.md) · [Next ➡️](02-instruction-files.md)

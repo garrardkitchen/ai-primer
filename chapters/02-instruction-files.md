@@ -3,6 +3,8 @@
 > **Level:** 🟢 Beginner · **Time:** ~35 min · **Applies to:** GitHub Copilot · Claude Code · AGENTS.md (open format)
 >
 > **Prerequisites:** [Chapter 01](01-how-ai-coding-agents-work.md)
+>
+> **Stage:** 🟡 Practitioner ([stage guide](../stages/practitioner/README.md))
 
 Instruction files are the simplest and most useful customization there is: Markdown files that tell Copilot how your project works. In this chapter you'll write repo-wide, path-specific and on-demand instructions for TodoApi, and see where `AGENTS.md` and Claude Code's `CLAUDE.md` fit in.
 

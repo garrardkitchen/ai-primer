@@ -3,6 +3,8 @@
 > **Level:** 🟡 Intermediate · **Time:** ~45 min · **Applies to:** GitHub Copilot (CLI, cloud agent, VS Code) · Kiro · Claude Code (partial)
 >
 > **Prerequisites:** [Chapter 01](01-how-ai-coding-agents-work.md), [Chapter 06](06-custom-agents.md)
+>
+> **Stage:** 🟠 Advanced ([stage guide](../stages/advanced/README.md))
 
 Instructions *ask* the agent to behave. Hooks *make sure* it does. In this chapter you'll wire a C# guard script into Copilot and Kiro so that `rm -rf` never runs, whatever the model decides.
 

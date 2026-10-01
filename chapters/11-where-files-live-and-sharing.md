@@ -3,6 +3,8 @@
 > **Level:** 🟡 Intermediate · **Time:** ~45 min · **Applies to:** GitHub Copilot (VS Code · CLI · GitHub.com) · Kiro (IDE · CLI · Web) · Claude Code
 >
 > **Prerequisites:** [Chapter 02](02-instruction-files.md), [Chapter 03](03-kiro-steering.md), [Chapter 04](04-agent-skills.md), [Chapter 06](06-custom-agents.md), [Chapter 07](07-hooks.md), [Chapter 08](08-mcp-servers.md)
+>
+> **Stage:** 🟠 Advanced ([stage guide](../stages/advanced/README.md))
 
 You've now met every kind of customization file. This chapter puts them all on one map, then shows you how to get the same good setup into ten repos without copy-pasting it ten times.
 

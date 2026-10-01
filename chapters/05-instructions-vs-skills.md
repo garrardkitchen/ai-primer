@@ -1,8 +1,10 @@
 # Chapter 05: Instructions vs Skills
 
-> **Level:** 🟡 Intermediate · **Time:** ~30 min · **Applies to:** GitHub Copilot · Kiro · Claude Code
+> **Level:** 🟡 Intermediate · **Time:** ~30–45 min (includes mini-capstone) · **Applies to:** GitHub Copilot · Kiro · Claude Code
 >
 > **Prerequisites:** [Chapter 02](02-instruction-files.md), [Chapter 03](03-kiro-steering.md), [Chapter 04](04-agent-skills.md)
+>
+> **Stage:** 🟡 Practitioner ([stage guide](../stages/practitioner/README.md)) — finishing this chapter (with the mini-capstone) means **core complete**.
 
 You now have two tools that both "put text in front of the agent": instructions (or steering) and skills. They look alike, but they solve different problems. This chapter gives you a clear way to choose, and a refactoring you can repeat in your own repos.
 
@@ -268,6 +270,18 @@ A skill, copied or synced into `.claude/skills` (read by both Claude Code and Co
 
 </details>
 
+
+## 🏁 Mini-capstone (core complete)
+
+Before you open custom agents, full hook suites or MCP farms, prove the foundation on **your** `todo-api` copy with **one** tool:
+
+1. **Always-on:** `AGENTS.md` (and either `.github/copilot-instructions.md` or `.kiro/steering/`) states how to build, test and what to ask you first.
+2. **One path-specific rule:** a Copilot `*.instructions.md` with `applyTo`, **or** a Kiro `fileMatch` steering file, for tests or C# files.
+3. **One skill:** trigger `release-notes` or `dependency-age-check` (or a tiny skill you wrote) and get a useful result.
+4. **Check:** ask the agent *"What rules do you always follow in this repo, and when would you load a skill?"* The answer should match what you put on disk.
+
+You have now finished the [Practitioner](../stages/practitioner/README.md) core. Optional next tastes: one [hook](07-hooks.md) run, one [MCP](08-mcp-servers.md) server. Defer [Chapter 09 protocols](09-agent-protocols.md) and [Master](../stages/master/README.md) chapters (12–17) until you need them.
+
 ## ✅ What you've learned
 
 - Instructions and steering are always-on rules about how things are; skills are on-demand capabilities for doing a job.
@@ -295,4 +309,4 @@ A skill, copied or synced into `.claude/skills` (read by both Claude Code and Co
 
 ---
 
-[⬅️ Previous](04-agent-skills.md) · [🏠 Contents](../README.md) · [Next ➡️](06-custom-agents.md)
+[⬅️ Previous](04-agent-skills.md) · [🏠 Contents](../README.md) · [🟡 Practitioner](../stages/practitioner/README.md) · [Next ➡️](06-custom-agents.md) · [🟠 Advanced](../stages/advanced/README.md)

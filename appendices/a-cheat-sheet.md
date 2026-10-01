@@ -40,6 +40,9 @@ A dash means the course doesn't cover that tool for this feature.
 | Autonomous agent | Goal loop, autopilot | Open-ended but verifiable outcome | [Autonomous agent](../chapters/16-agentic-design-patterns.md#11-autonomous-agent-goal-loop) |
 | Human-in-the-loop | HITL, approval gates | Anything irreversible or ambiguous | [Human-in-the-loop](../chapters/16-agentic-design-patterns.md#12-human-in-the-loop) |
 | Guardrails | Hooks, policies | Rules that must never be broken | [Guardrails](../chapters/16-agentic-design-patterns.md#13-guardrails) |
+| ReAct | Think→act→observe, tool use | Default coding-agent loop | [F2](../chapters/F2-how-an-agent-differs-from-chat.md), [Tool use](../chapters/16-agentic-design-patterns.md#1-augmented-llm-and-tool-use) |
+| Planner–critic | Plan then review | Risky changes needing a second pass | [Planning](../chapters/16-agentic-design-patterns.md#5-planning-plan-then-execute) + [Evaluator-optimizer](../chapters/16-agentic-design-patterns.md#9-evaluator-optimizer-maker-checker) |
+| Evals / HITL / injection | Goldens, approval gates, untrusted content | Trust before autonomy | [F4](../chapters/F4-evals-safety-and-trust.md) |
 
 ## Where files live
 
