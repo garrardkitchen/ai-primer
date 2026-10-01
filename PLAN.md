@@ -6,8 +6,8 @@ Status: IMPLEMENTED (see README.md for the course). This file is kept as the des
 
 Agreed curriculum simplifications (detail moved, not deleted):
 
-- Audience repositioned: AI coding-agent **customization** primer for **C# developers** (not absolute AI-from-zero).
-- Nested stage guides under `stages/` (beginner → practitioner → advanced → master) that **link** into canonical `chapters/`.
+- Audience: AI coding-agent **customization** primer for **C# and Python** developers, **from zero to practitioner** (Foundations → Beginner → Practitioner); Advanced/Master optional after core. Dual language examples are first-class (not "Python alongside").
+- Nested stage guides under `stages/` (foundations → beginner → practitioner → advanced → master) that **link** into canonical `chapters/`.
 - Root `QUICKSTART.md`: Day 0 / Day 1, **one tool** (Copilot or Kiro), minimum install.
 - Single-tool default path; second tool as callouts.
 - Ch 00 maturity ladder aligned with Ch 17 (Month 2 = 10,13,15; Month 3 = 12,14); practice-repo tour cites fixed (specs ch.10, lockfile ch.11).
@@ -23,7 +23,7 @@ Agreed curriculum simplifications (detail moved, not deleted):
 - Copilot and Kiro get equal weight.
 - Every skill script ships in both Python and a .NET C# file-based app.
 - Target .NET 10 (LTS).
-- The reader is most familiar with C#, so C# leads in examples and Python comes second.
+- **C# and Python are first-class:** dual examples (skills, hooks, protocols, conventions) throughout. Day 0 default practice repo is TodoApi (.NET); a dedicated Python starter is a follow-up, not invented in-tree yet.
 - Tone is friendly, with emojis on section headings only; keep them sparing and the markdown engaging.
 - Every chapter gets a quiz section (🧠 Quiz), placed before the recap, with answers hidden in `<details>` blocks.
 - The custom agents chapter includes Anthropic's agent patterns (augmented LLM, prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, autonomous agent), each mapped to Copilot and Kiro features.
@@ -59,7 +59,7 @@ Chapter section order: 🎯 What you will learn → 💡 Why it's important → 
 
 ## 1. Goal
 
-A step-by-step, chapter-based markdown course that takes a C# developer starting to customise AI coding agents to the point where they can confidently use and combine:
+A step-by-step, chapter-based markdown course that takes a **C# or Python** developer — from AI-zero via Foundations through Practitioner core — to the point where they can confidently customise AI coding agents and combine:
 
 - GitHub Copilot instruction files
 - Agent Skills (SKILL.md), including skills with Python and .NET C# file-based app scripts
@@ -187,7 +187,7 @@ I reordered your list slightly so each concept builds on the last: steering sits
 **00. Welcome and setup**
 - How to use the guide, the learning path diagram, the icon/label conventions.
 - Install: VS Code plus GitHub Copilot, Kiro (IDE and CLI), Git, Python 3.12+, .NET 10 SDK (current LTS, which introduced file-based apps).
-- Create the practice repo used throughout the course (a small "Todo API", with both Python and C# variants kept deliberately tiny).
+- Create the practice repo used throughout the course (a small .NET "Todo API"). Dual C#/Python skill and protocol samples are first-class; a dedicated Python practice starter remains a follow-up.
 
 **01. How AI coding agents work (the mental model)** (new idea, recommended)
 - Context window, tokens, and why "more instructions" is not always better.

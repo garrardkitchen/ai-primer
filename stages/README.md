@@ -2,6 +2,8 @@
 
 Chapters stay under [`chapters/`](../chapters/). These stage guides **sequence** them so you always know what to do next.
 
+**Audience:** **C# and Python** developers (coding basics in either language). The path is **from zero to practitioner** — Foundations → Beginner → Practitioner core; Advanced and Master stay optional after that. Dual C#/Python examples are first-class throughout.
+
 ```text
 Foundations  →  Day 0–1 / Beginner  →  Practitioner (core)  →  Advanced  →  Master
   Ch F1–F3         Ch 00–01              Ch 02–05 (+ one        Ch 06–11      Ch 12–17

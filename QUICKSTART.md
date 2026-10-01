@@ -2,7 +2,7 @@
 
 Get one win with **one** AI coding agent before you customise anything else.
 
-> **Who this is for:** C# developers who want to customise GitHub Copilot or Kiro. You already write code; this primer teaches the *customization stack*, not programming from scratch.
+> **Who this is for:** **C# and Python** developers who want to customise GitHub Copilot or Kiro. You bring coding basics in either language; this primer teaches the *customization stack* (and AI-from-zero via Foundations), not programming from scratch. Advanced/Master stay optional after Practitioner core.
 
 > **Routing:** never used Chat-style tools? → [Foundations](stages/foundations/README.md) (Ch F1–F3) first, then come back here. Otherwise start at **Day 0** below.
 
@@ -11,11 +11,11 @@ Get one win with **one** AI coding agent before you customise anything else.
 | What you need | Typical cost | Notes |
 |---|---|---|
 | Git | Free | Required |
-| .NET 10 SDK | Free | Required for the practice repo |
+| .NET 10 SDK | Free | Required for **TodoApi**, the default Day 0 practice repo (.NET). A dedicated Python starter is a follow-up — not invented here. |
 | **GitHub Copilot** (if you pick Copilot) | Paid Copilot plan (Individual / Business / Enterprise) | Needs a GitHub account. Org plans may disable the CLI |
 | **Kiro** (if you pick Kiro) | Free tier available; Pro / Pro+ / Pro Max / Power for headless / API | Sign in via the IDE or CLI |
 | Claude Code | Optional; needs a Claude paid/Console plan | Skip until a later chapter asks for it |
-| Python 3.10+ | Free, optional on Day 0–1 | Handy later for dual-language skill scripts |
+| Python 3.10+ | Free | **First-class** for dual-language skill scripts and protocol samples; not required just to clone and test TodoApi on Day 0 |
 
 Pick **either** Copilot **or** Kiro for Days 0–1. Add the second tool later; every chapter shows both side by side when it matters.
 
@@ -33,7 +33,7 @@ Pick **either** Copilot **or** Kiro for Days 0–1. Add the second tool later; e
 | .NET 10 SDK | build and test TodoApi |
 | **One** agent: VS Code + GitHub Copilot **or** the Kiro IDE | first chat |
 
-Optional later (not Day 0): Copilot CLI, Kiro CLI, Python, Claude Code, `glab`.
+Optional later (not Day 0): Copilot CLI, Kiro CLI, Claude Code, `glab`. Install Python 3.10+ when you hit dual-language skills (first-class, not an afterthought).
 
 ### 2. Copy the starter and prove it builds
 
@@ -64,6 +64,8 @@ dotnet test
 ```
 
 **Expected:** 6 tests passed.
+
+> **Practice repo languages:** Day 0 uses **TodoApi** (.NET) as the default starter. There is no separate Python practice starter in `examples/` yet — Python remains first-class via skill scripts, hooks, and protocol samples. A Python starter is a natural follow-up.
 
 Copy into a folder that is **not** inside another Git repo (parent `.git` folders confuse some tools).
 

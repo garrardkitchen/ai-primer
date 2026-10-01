@@ -1,8 +1,8 @@
-# 🚀 AI Primer: customise AI coding agents (for C# developers)
+# 🚀 AI Primer: customise AI coding agents (for C# and Python developers)
 
-A hands-on **AI coding-agent customization** primer for **C# developers** who already write software and want GitHub Copilot, Kiro (and optionally Claude Code) to follow *their* project rules. You learn what each building block is, *when* to reach for it, and how to combine them. Every chapter ships working examples.
+A hands-on **AI coding-agent customization** primer for **C# and Python** developers — **from zero to practitioner** (Foundations → Beginner → Practitioner). You learn what each building block is, *when* to reach for it, and how to combine them so GitHub Copilot, Kiro (and optionally Claude Code) follow *your* project rules. Every chapter ships working examples. **C# and Python are first-class** throughout (dual skill scripts, protocol samples, and convention files).
 
-> **Who is this for?** Developers comfortable with C# (Python examples sit alongside) who are starting to customise agents — not a programming course. Never used Chat-style tools? Start with [Foundations](stages/foundations/README.md) (Ch F1–F3). Otherwise begin with [QUICKSTART.md](QUICKSTART.md) (one tool only).
+> **Who is this for?** Developers with **coding basics in C# or Python** who want to customise AI coding agents. This is not a programming-from-scratch course; it **is** an AI-from-zero path via [Foundations](stages/foundations/README.md) (Ch F1–F3). Already used Chat-style tools? Start with [QUICKSTART.md](QUICKSTART.md) (one tool only). Advanced/Master stay optional after core.
 
 ## ⚡ Start here
 
@@ -16,7 +16,8 @@ A hands-on **AI coding-agent customization** primer for **C# developers** who al
 |---|---|---|
 | Git + .NET 10 SDK | Free | Yes |
 | GitHub Copilot **or** Kiro | Copilot = paid plan; Kiro = free tier / paid for advanced headless | Yes — pick **one** |
-| Claude Code, Python, CLIs, `glab` | Varies / free | No — later chapters |
+| Python 3.10+ | Free | First-class for skill/protocol scripts; not required to clone TodoApi on Day 0 |
+| Claude Code, CLIs, `glab` | Varies / free | No — later chapters |
 
 Full table: [QUICKSTART — Cost and accounts](QUICKSTART.md#cost-and-accounts).
 
@@ -102,8 +103,8 @@ Everything in [`examples/`](examples/) has been run and tested:
 
 | Folder | What it is |
 |---|---|
-| [`starter-repo/`](examples/starter-repo/) | **TodoApi**: a .NET 10 minimal API with tests, fully kitted out. Your practice playground. |
-| [`skills/`](examples/skills/) | Two portable Agent Skills (`release-notes`, `dependency-age-check`), each with a **C#** and a **Python** script |
+| [`starter-repo/`](examples/starter-repo/) | **TodoApi**: a .NET 10 minimal API with tests, fully kitted out. **Default Day 0 practice repo today** (no separate Python starter yet — Python skills/scripts and protocol samples remain first-class). |
+| [`skills/`](examples/skills/) | Two portable Agent Skills (`release-notes`, `dependency-age-check`), each with **first-class C# and Python** scripts |
 | [`sharing/`](examples/sharing/) | A safe sync tool that shares one "ai-config" repo across many repos and tools |
 | [`automations/`](examples/automations/) | Scheduled jobs that run `dotnet test` and only open draft MRs |
 | [`graphs/`](examples/graphs/) | An agent graph with a review loop (Microsoft Agent Framework; runs offline) |
@@ -120,9 +121,13 @@ dotnet run --file tools/validate-chapters.cs
 
 ## ✅ Prerequisites
 
-**Minimum (Day 0):** Git, .NET 10 SDK, and **one** of: VS Code + GitHub Copilot, or the Kiro IDE. Details in [QUICKSTART.md](QUICKSTART.md) and [Chapter 00](chapters/00-welcome-and-setup.md).
+**You bring:** coding basics in **C# or Python** (not both required). **AI from zero** is covered in [Foundations](stages/foundations/README.md) if you have not used Chat-style tools.
 
-Optional later: Copilot CLI, Kiro CLI, Python 3.10+, Claude Code, `glab`.
+**Minimum (Day 0):** Git, .NET 10 SDK (default practice repo is **TodoApi**, a .NET starter), and **one** of: VS Code + GitHub Copilot, or the Kiro IDE. Details in [QUICKSTART.md](QUICKSTART.md) and [Chapter 00](chapters/00-welcome-and-setup.md).
+
+**Also first-class:** Python 3.10+ for dual-language skill scripts and protocol samples (there is no separate Python practice starter yet — see examples note below).
+
+Optional later: Copilot CLI, Kiro CLI, Claude Code, `glab`.
 
 ## 📄 Licence
 

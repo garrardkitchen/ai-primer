@@ -1,8 +1,8 @@
 # ⚪ Foundations stage
 
-**Goal:** a thin mental model of LLMs and coding agents — before (or alongside) Day 0 setup — without deep maths.
+**Goal:** a thin mental model of LLMs and coding agents — before (or alongside) Day 0 setup — without deep maths. This is the **AI-from-zero** on-ramp for the primer.
 
-**Who it's for:** you have never used Chat-style tools, or you want a shared vocabulary before customizing Copilot / Kiro.
+**Who it's for:** **C# or Python** developers (coding basics in either) who have never used Chat-style tools, or who want a shared vocabulary before customizing Copilot / Kiro. Completing Foundations → Beginner → Practitioner is the core path; Advanced/Master stay optional.
 
 **Default:** read-only for F1; **one** tool when an exercise needs Chat or an agent. Second-tool columns stay optional.
 

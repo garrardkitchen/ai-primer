@@ -2,11 +2,11 @@
 
 > **Level:** 🟢 Beginner · **Time:** ~30 min (or use [QUICKSTART](../QUICKSTART.md) for Day 0–1) · **Applies to:** GitHub Copilot · Kiro · Claude Code (optional)
 >
-> **Prerequisites:** None beyond a computer, some C# experience, and either a GitHub account (for Copilot) or a Kiro account. Pick **one** agent tool to start.
+> **Prerequisites:** A computer, **coding basics in C# or Python**, and either a GitHub account (for Copilot) or a Kiro account. Pick **one** agent tool to start. No prior AI/Chat experience required — use [Foundations](../stages/foundations/README.md) for AI-from-zero.
 >
 > **Stage:** 🟢 Beginner ([stage guide](../stages/beginner/README.md))
 
-Welcome. This primer helps **C# developers** customise AI coding agents — GitHub Copilot, Kiro, and optionally Claude Code — so they follow *your* project rules. It is not an absolute "AI from zero" course; it assumes you already write software.
+Welcome. This primer helps **C# and Python** developers customise AI coding agents — GitHub Copilot, Kiro, and optionally Claude Code — so they follow *your* project rules. It takes you **from zero to practitioner** (Foundations → Beginner → Practitioner); Advanced and Master stay optional after core. Dual C#/Python examples are first-class. You bring coding basics; Foundations covers AI vocabulary if you are new to Chat-style tools.
 
 **Fast path:** [QUICKSTART.md](../QUICKSTART.md) (Day 0–1, one tool only). Never used Chat-style tools? → [Foundations](../stages/foundations/README.md) (Ch F1–F3) first. This chapter is the fuller setup tour and course map. Stage guides live under [`stages/`](../stages/README.md).
 
@@ -148,7 +148,7 @@ Day 0 needs **one** paid-or-free agent account, not all of them. See also [QUICK
 
 ### Using it in a single repo
 
-The practice repo is **TodoApi**: a small ASP.NET Core minimal API on .NET 10 with xUnit tests. It already contains a working example of every feature in the course. You'll copy it out of the course folder so your experiments stay separate from the originals.
+The practice repo is **TodoApi**: a small ASP.NET Core minimal API on .NET 10 with xUnit tests. It is the **default Day 0 starter today** (there is no separate Python practice starter in `examples/` yet). It already contains a working example of every feature in the course. Python remains first-class via dual skill scripts, hooks, and protocol samples. You'll copy TodoApi out of the course folder so your experiments stay separate from the originals.
 
 macOS / Linux:
 
