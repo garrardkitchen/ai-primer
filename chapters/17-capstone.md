@@ -3,6 +3,8 @@
 > **Level:** 🔴 Advanced · **Time:** ~90 min · **Applies to:** GitHub Copilot · Kiro · Claude Code (skills)
 >
 > **Prerequisites:** Chapters [00](00-welcome-and-setup.md) to [15](15-goals.md), or at least [07](07-hooks.md), [10](10-spec-driven-development.md) and [13](13-loops.md)
+>
+> **Stage:** 🔴 Master ([stage guide](../stages/master/README.md)) — optional behind Practitioner **core complete** (Ch 02–05).
 
 You've met every building block on its own. Now you'll use all of them together on one real feature: due dates for the TodoApi. You'll take it from spec to reviewed code, then hand the repo over to a scheduled job that keeps it healthy while you sleep.
 

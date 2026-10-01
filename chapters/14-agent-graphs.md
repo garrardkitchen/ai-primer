@@ -3,6 +3,8 @@
 > **Level:** 🔴 Advanced · **Time:** ~50 min · **Applies to:** Kiro · GitHub Copilot · Microsoft Agent Framework (C#)
 >
 > **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 13](13-loops.md)
+>
+> **Stage:** 🔴 Master ([stage guide](../stages/master/README.md)) — optional behind Practitioner **core complete** (Ch 02–05).
 
 A loop is one arrow pointing backwards. A graph is many agents and many arrows: three researchers working in parallel, an implementer waiting for all of them, and a reviewer that can send work back. In this chapter you'll draw those graphs, then run them in Kiro, in Copilot, and in plain C#.
 

@@ -3,6 +3,8 @@
 > **Level:** 🔴 Advanced · **Time:** ~35 min · **Applies to:** Kiro CLI · GitHub Copilot CLI
 >
 > **Prerequisites:** [Chapter 10](10-spec-driven-development.md), [Chapter 13](13-loops.md)
+>
+> **Stage:** 🔴 Master ([stage guide](../stages/master/README.md)) — optional behind Practitioner **core complete** (Ch 02–05).
 
 So far you've told the agent *what to do*. With a goal you tell it *what done looks like*, and it keeps planning, building and checking until it gets there or runs out of budget.
 

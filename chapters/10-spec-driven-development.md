@@ -3,6 +3,8 @@
 > **Level:** 🟡 Intermediate · **Time:** ~50 min · **Applies to:** Kiro (IDE · CLI V3 · Web) · GitHub Copilot (plan-style workflow)
 >
 > **Prerequisites:** [Chapter 03](03-kiro-steering.md), [Chapter 06](06-custom-agents.md), [Chapter 07](07-hooks.md)
+>
+> **Stage:** 🟠 Advanced ([stage guide](../stages/advanced/README.md))
 
 So far you've taught your agent *how* to work. This chapter is about agreeing *what* to build before a single line of C# changes. Kiro calls that a spec, and Copilot users can get most of the way there with a planner agent and plan mode.
 

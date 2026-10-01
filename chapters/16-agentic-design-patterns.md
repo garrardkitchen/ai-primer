@@ -3,6 +3,8 @@
 > **Level:** 🔴 Advanced · **Time:** ~60 min · **Applies to:** GitHub Copilot · Kiro · Microsoft Agent Framework (C#)
 >
 > **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 08](08-mcp-servers.md), [Chapter 13](13-loops.md), [Chapter 14](14-agent-graphs.md), [Chapter 15](15-goals.md)
+>
+> **Stage:** 🔴 Master ([stage guide](../stages/master/README.md)) — optional behind Practitioner **core complete** (Ch 02–05).
 
 You've met most of these patterns already, scattered across the course: a reviewer loop in one chapter, a fan-out in another, retrieval hidden inside MCP. This chapter lays them all out on one table. Each pattern gets a name, a picture, when to use it, how to build it in Copilot and Kiro, and links back to the sections where you built it.
 

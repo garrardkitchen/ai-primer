@@ -3,6 +3,8 @@
 > **Level:** 🟢 Beginner · **Time:** ~35 min · **Applies to:** Kiro (IDE, CLI, Web, Mobile) · GitHub Copilot and Claude Code for comparison
 >
 > **Prerequisites:** [Chapter 02](02-instruction-files.md)
+>
+> **Stage:** 🟡 Practitioner ([stage guide](../stages/practitioner/README.md))
 
 In the last chapter you taught Copilot about your repo with instruction files. Kiro has the same idea under a different name: **steering**. Same goal, slightly different knobs, and one very handy extra (live file references).
 

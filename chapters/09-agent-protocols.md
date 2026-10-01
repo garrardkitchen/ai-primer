@@ -1,10 +1,14 @@
 # Chapter 09: Agent protocols: MCP, A2A and ACP
 
-> **Level:** 🟡 Intermediate · **Time:** ~50 min · **Applies to:** GitHub Copilot · Kiro · any agent (open standards) · C# and Python
+> **Level:** 🔴 Advanced · **Time:** ~50 min · **Applies to:** GitHub Copilot · Kiro · any agent (open standards) · C# and Python
 >
-> **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 08](08-mcp-servers.md)
+> **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 08](08-mcp-servers.md). **Optional** after Practitioner core (Ch 02–05) — skip until you need agent↔agent or editor↔agent protocols.
+>
+> **Stage:** 🟠 Advanced ([stage guide](../stages/advanced/README.md))
 
 In Chapter 08 you plugged tools into your agent with MCP. That's one of three protocols you'll keep hearing about. **[A2A](../appendices/b-glossary.md#a2a)** lets agents talk to *other agents*, and **[ACP](../appendices/b-glossary.md#acp)** lets your *editor* talk to an agent. This chapter sorts out which is which (including a confusing name clash), then you'll run a real A2A agent in C# and Python and poke a real coding agent over ACP.
+
+> ⚠️ **Watch out:** This chapter is **not** on the critical path to "agent follows my repo rules". Finish Chapters 02–05 (and preferably 08) first; return here when protocols matter.
 
 ## 🎯 What you will learn
 

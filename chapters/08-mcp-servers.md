@@ -3,6 +3,8 @@
 > **Level:** 🟡 Intermediate · **Time:** ~45 min · **Applies to:** GitHub Copilot (VS Code, CLI, cloud agent) · Kiro · Claude Code (partial)
 >
 > **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 07](07-hooks.md)
+>
+> **Stage:** 🟠 Advanced ([stage guide](../stages/advanced/README.md))
 
 Your agent can read your repo, but it can't read the latest .NET docs, your GitLab issues or a running browser. MCP servers plug those in, and in this chapter you'll connect the Microsoft Learn docs server to Copilot and Kiro with a few lines of JSON.
 

@@ -3,6 +3,8 @@
 > **Level:** 🟢 Beginner · **Time:** ~25 min · **Applies to:** GitHub Copilot · Kiro · Claude Code
 >
 > **Prerequisites:** [Chapter 00](00-welcome-and-setup.md)
+>
+> **Stage:** 🟢 Beginner ([stage guide](../stages/beginner/README.md))
 
 Before you customize an agent, it helps to know what's going on inside one. This chapter gives you the mental model that makes every later chapter click: the loop, the context window, and the layers of customization you can add on top.
 
@@ -13,7 +15,7 @@ Before you customize an agent, it helps to know what's going on inside one. This
 - You will be able to list what gets loaded into an agent's context window, and when.
 - You will be able to explain why adding more instructions can make an agent worse.
 - You will be able to place every customization feature in the course on the "customization stack" and name its chapter.
-- You will be able to say what an agent harness is and why it changes which files get read.
+- You will be able to say what an agent harness is, in one sentence, and know where the full path tables live (chapter 11).
 
 ## 💡 Why it's important
 
@@ -139,43 +141,29 @@ A "-" means this course doesn't cover it for that tool.
 
 #### Harnesses: the program around the model
 
-The [agent harness](../appendices/b-glossary.md#agent-harness) is the program that runs the loop. It builds the prompt, decides which files to load, offers the tools, asks you for permission, and runs your hooks. The same model behaves differently in different harnesses, because each one reads different files.
+The [agent harness](../appendices/b-glossary.md#agent-harness) is the program that runs the loop. It builds the prompt, decides which files to load, offers the tools, asks you for permission, and runs your hooks. The **same model** can behave differently in different harnesses, because each one reads different files.
 
-In VS Code, the **Session Target** control picks the harness:
+For Day 1 you only need this:
 
-| Session Target | Where it runs | Reads user-level files from | Worth knowing |
-|---|---|---|---|
-| Local | VS Code's extension host | VS Code profile storage | prompt files still work here, but Local "will be removed in a future release" |
-| Copilot | the Agent Host process | `~/.copilot` | uses the same hook implementation as the Copilot CLI |
-| Claude / Codex | the Agent Host process | `~/.claude` (for Claude) | Claude-format files |
-| Cloud | the provider's cloud agent | the repository (plus org-level settings on GitHub) | ends in a pull request |
+| Idea | Remember |
+|---|---|
+| Project files | Live in the repo (`.github/`, `.kiro/`, `AGENTS.md`) — these travel with the code |
+| User / global files | Live in your home folder (`~/.copilot`, `~/.kiro`, …) — these do **not** travel |
+| "File isn't loading?" | Ask *which surface am I in?* (IDE chat, CLI, cloud, web) before editing more files |
 
-Kiro has several surfaces too:
-
-| Kiro surface | Reads | Worth knowing |
-|---|---|---|
-| IDE | project `.kiro/` and global `~/.kiro/` | the full feature set, including spec correctness properties |
-| CLI | project `.kiro/` (from the current folder) and `~/.kiro/` | the default engine is V2; `--v3` opts into the V3 engine |
-| Web | project `.kiro/` from the repo only, never `~/.kiro/` | global steering isn't available |
-| Mobile | steering and skills only | built-in agents only |
-
-> ⚠️ **Watch out:** When a file "isn't loading", the first question is always *which harness am I in?* A file in `~/.copilot/instructions/` works for the Copilot harness but not for VS Code's Local harness, and Kiro Web never reads your global `~/.kiro/` folder.
+> 💡 **Deep dive later:** full VS Code Session Target tables, every Kiro surface, and complete Windows / macOS / Linux path encyclopaedia → [Chapter 11](11-where-files-live-and-sharing.md) ([Advanced stage](../stages/advanced/README.md)). Official overview: [Agent harnesses](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses).
 
 ### Where it lives
 
-This chapter is about concepts, so there's nothing to install. As a first orientation, each tool has a project folder and a user folder:
+This chapter is about concepts. For now, know the **project** folders only:
 
-| Scope | Windows | macOS / Linux |
-|---|---|---|
-| Copilot, project | `.github\` in the repo | `.github/` in the repo |
-| Copilot, user (Agent Host and CLI) | `%USERPROFILE%\.copilot\` | `~/.copilot/` |
-| Kiro, project | `.kiro\` in the repo | `.kiro/` in the repo |
-| Kiro, user | `%USERPROFILE%\.kiro\` (inferred from `~`; the docs only say `~/.kiro`) | `~/.kiro/` (move it with `KIRO_HOME`) |
-| Claude Code, project | `.claude\` and `CLAUDE.md` in the repo | `.claude/` and `CLAUDE.md` in the repo |
-| Claude Code, user | `%USERPROFILE%\.claude\` | `~/.claude/` |
-| Cross-tool | `AGENTS.md` in the repo | `AGENTS.md` in the repo |
+| Tool | Project folder in the repo |
+|---|---|
+| Copilot | `.github/` plus `AGENTS.md` |
+| Kiro | `.kiro/` plus `AGENTS.md` |
+| Claude Code | `.claude/` and `CLAUDE.md` |
 
-Every feature chapter has its own detailed table, and chapter 11 brings them all together.
+User-level paths and multi-root workspace rules wait until chapter 11.
 
 ### Using it in a single repo
 
@@ -266,7 +254,7 @@ Use this mental model every time an agent surprises you. Ask three questions:
 
 1. **What was in its context?** Check with `/context show`, `/instructions` or the Agent Customizations editor.
 2. **Was it a rule or a guarantee?** If it must always happen, it's a hook, not an instruction.
-3. **Which harness ran it?** Local, Agent Host, CLI, cloud and Kiro Web each read different files.
+3. **Which surface ran it?** IDE, CLI, cloud and web each read a slightly different set of files (details in chapter 11).
 
 You don't need to think about tokens for small, one-off questions. It matters once your instruction files grow, or when you add many skills or MCP servers.
 
@@ -361,4 +349,4 @@ The harness. The Copilot harness (Agent Host) reads `~/.copilot`, but VS Code's 
 
 ---
 
-[⬅️ Previous](00-welcome-and-setup.md) · [🏠 Contents](../README.md) · [Next ➡️](02-instruction-files.md)
+[⬅️ Previous](00-welcome-and-setup.md) · [🏠 Contents](../README.md) · [🟢 Beginner stage](../stages/beginner/README.md) · [Next ➡️](02-instruction-files.md)

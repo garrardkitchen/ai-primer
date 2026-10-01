@@ -3,6 +3,8 @@
 > **Level:** 🔴 Advanced · **Time:** ~60 min · **Applies to:** Kiro CLI · Kiro Web · GitHub Copilot CLI · GitHub Actions · GitLab CI
 >
 > **Prerequisites:** [Chapter 04](04-agent-skills.md), [Chapter 07](07-hooks.md), [Chapter 11](11-where-files-live-and-sharing.md)
+>
+> **Stage:** 🔴 Master ([stage guide](../stages/master/README.md)) — optional behind Practitioner **core complete** (Ch 02–05).
 
 Until now you have always been in the chair, typing a prompt and watching the agent work. In this chapter the agent works while you sleep, and in the morning you get a draft merge request to review.
 

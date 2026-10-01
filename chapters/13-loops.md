@@ -3,6 +3,8 @@
 > **Level:** 🔴 Advanced · **Time:** ~40 min · **Applies to:** GitHub Copilot · Kiro · Claude Code (concepts)
 >
 > **Prerequisites:** [Chapter 06](06-custom-agents.md), [Chapter 07](07-hooks.md)
+>
+> **Stage:** 🔴 Master ([stage guide](../stages/master/README.md)) — optional behind Practitioner **core complete** (Ch 02–05).
 
 Every agent already runs in a loop: think, call a tool, look at the result, repeat. In this chapter you take control of that loop. You decide what "done" means, who checks it, and when the loop must give up.
 

@@ -1,15 +1,19 @@
 # Chapter 00: Welcome and setup
 
-> **Level:** 🟢 Beginner · **Time:** ~20 min · **Applies to:** GitHub Copilot · Kiro · Claude Code
+> **Level:** 🟢 Beginner · **Time:** ~30 min (or use [QUICKSTART](../QUICKSTART.md) for Day 0–1) · **Applies to:** GitHub Copilot · Kiro · Claude Code (optional)
 >
-> **Prerequisites:** None. You only need a computer, a GitHub account and some C# experience.
+> **Prerequisites:** None beyond a computer, some C# experience, and either a GitHub account (for Copilot) or a Kiro account. Pick **one** agent tool to start.
+>
+> **Stage:** 🟢 Beginner ([stage guide](../stages/beginner/README.md))
 
-Welcome! This course takes you from "I've heard of AI coding agents" to confidently shaping how GitHub Copilot, Kiro and Claude Code work in your repos. In this first chapter you'll install the tools, get the practice repo running, and learn how the course is laid out.
+Welcome. This primer helps **C# developers** customise AI coding agents — GitHub Copilot, Kiro, and optionally Claude Code — so they follow *your* project rules. It is not an absolute "AI from zero" course; it assumes you already write software.
+
+**Fast path:** [QUICKSTART.md](../QUICKSTART.md) (Day 0–1, one tool only). This chapter is the fuller setup tour and course map. Stage guides live under [`stages/`](../stages/README.md).
 
 ## 🎯 What you will learn
 
-- You will be able to find your way around the course: its six parts, its labels and its icons.
-- You will be able to install VS Code with GitHub Copilot, the Kiro IDE and Kiro CLI, the Copilot CLI, Git, the .NET 10 SDK and Python on Windows, macOS or Linux.
+- You will be able to find your way around the course: stages, chapter labels and icons.
+- You will be able to install the **minimum** stack (Git, .NET 10, and **one** agent tool) and know which installs are optional.
 - You will be able to copy the practice repo (TodoApi), put it under Git and run its tests.
 - You will be able to check your setup with a short list of version commands.
 - You will be able to name the main folders in the practice repo and say which tool reads each one.
@@ -24,7 +28,7 @@ Every later chapter asks you to edit a real file and watch the agent react. If y
 
 This course is a set of Markdown chapters. Each one teaches a single customization feature, such as instruction files, skills, hooks or MCP servers, and shows it in both GitHub Copilot and Kiro. Claude Code appears wherever it shares the same format (skills, `CLAUDE.md`, the `.claude/` folder).
 
-The chapters are grouped into six parts. Each part builds on the one before it:
+The chapters are grouped into six parts (and four [stages](../stages/README.md)). Each part builds on the one before it. Prefer the stage guides for "what next"; the part map below is the full catalogue:
 
 ```mermaid
 flowchart LR
@@ -100,8 +104,8 @@ You don't need to adopt everything at once. Chapter 17 ends with a realistic ado
 | Week 1 | instruction files, steering and `AGENTS.md` | 02, 03 |
 | Week 2 | skills | 04, 05 |
 | Week 3 | hooks, custom agents and MCP | 06, 07, 08 |
-| Month 2 | specs, goals and loops | 09, 12, 14 |
-| Month 3 | agent graphs and automations | 11, 13 |
+| Month 2 | specs, goals and loops | 10, 13, 15 |
+| Month 3 | agent graphs and automations | 12, 14 |
 
 ### Where it lives
 
@@ -124,13 +128,16 @@ The Copilot CLI can also be installed on any OS with `npm install -g @github/cop
 
 > 💡 **Tip:** The .NET 10 SDK is what makes [file-based apps](../appendices/b-glossary.md#file-based-app) work: single `.cs` files you run with `dotnet run app.cs`, no project file needed. The course's hook and skill scripts use them. One directive used later, `#:include`, needs SDK 10.0.300 or newer, so grab the latest 10.0 SDK while you're at it.
 
-You also need accounts:
+### Cost and accounts
 
-| Account | Why |
-|---|---|
-| GitHub with a Copilot plan | Copilot in VS Code and the Copilot CLI. If your Copilot comes from an organization, the org must allow the CLI. |
-| Kiro | Sign in to the Kiro IDE and CLI. Headless use with `KIRO_API_KEY` (chapter 12) needs a Pro, Pro+, Pro Max or Power plan. |
-| Claude (optional) | Claude Code needs a Pro, Max, Team, Enterprise or Console account. |
+Day 0 needs **one** paid-or-free agent account, not all of them. See also [QUICKSTART — Cost and accounts](../QUICKSTART.md#cost-and-accounts).
+
+| Account / tool | Typical cost | Why | Day 0? |
+|---|---|---|---|
+| Git + .NET 10 SDK | Free | Practice repo and scripts | Yes |
+| GitHub with a Copilot plan | Paid Copilot plan | Copilot in VS Code and the Copilot CLI. Org plans may disable the CLI. | Yes **if** you pick Copilot |
+| Kiro | Free tier; Pro / Pro+ / Pro Max / Power for headless `KIRO_API_KEY` (chapter 12) | Kiro IDE and CLI | Yes **if** you pick Kiro |
+| Claude (optional) | Paid / Console plan | Claude Code sidebars | No |
 
 ### Using it in a single repo
 
@@ -207,9 +214,8 @@ glab --version       # optional
 
 - [ ] `dotnet --version` starts with `10.`
 - [ ] `dotnet test` in `todo-api` shows 6 passing tests
-- [ ] VS Code opens `todo-api`, and the Copilot Chat view lets you sign in
-- [ ] The Kiro IDE opens `todo-api`, and the Kiro panel shows **Steering** entries
-- [ ] `kiro-cli` and `copilot` both start and let you log in
+- [ ] **Your chosen tool** opens `todo-api` and lets you chat (Copilot Chat **or** Kiro panel with **Steering**)
+- [ ] Optional later: the other IDE, `kiro-cli`, `copilot`, `python3`, `claude`, `glab`
 
 The course examples were checked with these versions. Newer versions should work, but menus and flags do move, so the references in each chapter point to the live docs.
 
@@ -239,11 +245,11 @@ todo-api/
 │   ├── agents/*.json                  # custom agents (ch. 06)
 │   ├── hooks/guardrails.json          # hooks (ch. 07)
 │   ├── settings/mcp.json              # MCP servers (ch. 08)
-│   └── specs/todo-due-dates/          # a feature spec (ch. 09)
+│   └── specs/todo-due-dates/          # a feature spec (ch. 10)
 ├── .claude/skills/                    # the same skills, for Claude Code (ch. 04)
 ├── .vscode/mcp.json                   # MCP servers for VS Code (ch. 08)
 ├── .mcp.json                          # portable MCP config (ch. 08)
-├── .ai-config.lock.json               # written by the sync script (ch. 10)
+├── .ai-config.lock.json               # written by the sync script (ch. 11)
 ├── scripts/hooks/guard.cs, guard.py   # the guard hook, C# and Python (ch. 07)
 ├── src/TodoApi/                       # the API: Program.cs, Todos.cs
 ├── tests/TodoApi.Tests/               # xUnit integration tests
@@ -271,10 +277,11 @@ Notice that the same skills appear three times, in `.github/skills`, `.kiro/skil
 
 ### When to use it (and when not to)
 
-- **Read in order** if you're new to agents. Chapters 01–05 are the foundation that everything else sits on.
+- **Default: one tool.** Follow Copilot **or** Kiro through Day 0–1 and the Practitioner stage. Second-tool columns are callouts — come back later.
+- **Read in stage order** if you're new to customizing agents. Chapters 01–05 are the foundation (**core complete** after the Chapter 05 mini-capstone).
 - **Jump around** once you're comfortable. Every chapter lists its prerequisites at the top.
-- **Pick one tool first** if two feels like too much. Each chapter shows Copilot and Kiro side by side, so you can read one column and come back for the other.
-- **Skip the optional installs** (Claude Code, glab) until a chapter needs them. Chapter 12 is the first to use glab.
+- **Skip optional installs** (second tool, CLIs, Claude Code, glab) until a chapter needs them. Chapter 12 is the first to use glab.
+- **Defer Advanced / Master** chapters (09 protocols; 12–16 automations, loops, graphs, goals, patterns) until core is done. See [`stages/`](../stages/README.md).
 
 ### Common pitfalls
 
@@ -289,11 +296,11 @@ Notice that the same skills appear three times, in `.github/skills`, `.kiro/skil
 
 ## 🛠️ Try it yourself
 
-1. Install the tools from the table above and tick off every item in the Example 1 checklist.
+1. Install the **minimum**: Git, .NET 10, and **one** agent (VS Code + Copilot **or** Kiro IDE). Tick the matching items in the Example 1 checklist; leave the other tool and optional CLIs for later.
 2. Copy the starter repo, run `git init`, commit, and run `dotnet test`. **Expected:** 6 tests pass.
-3. Open `todo-api` in VS Code, open Copilot Chat, and ask: *"What does this repo do, and how do I run its tests?"* **Expected:** the answer mentions TodoApi and `dotnet test`, because Copilot read `AGENTS.md`.
-4. Open the same folder in the Kiro IDE and ask the same question. **Expected:** a similar answer, drawing on `AGENTS.md` and the steering files in `.kiro/steering/`.
-5. Bonus: start `kiro-cli` and `copilot` in the folder and ask again. Compare the three answers. Which details did each one pick up?
+3. Open `todo-api` in your chosen tool and ask: *"What does this repo do, and how do I run its tests?"* **Expected:** the answer mentions TodoApi and `dotnet test`, because the agent read `AGENTS.md`.
+4. Read [AGENTS.md](../examples/starter-repo/AGENTS.md) once. That is enough before Chapter 01.
+5. **Callout (second tool, optional):** repeat step 3 in the other IDE, or try `kiro-cli` / `copilot`. Compare answers only if you want the contrast.
 
 ## 🧠 Quiz
 
@@ -339,8 +346,8 @@ The **Applies to** label in the metadata block at the top of the chapter.
 
 ## ✅ What you've learned
 
-- You can find your way around the course: six parts, a fixed section layout, level labels and callouts.
-- You installed VS Code with Copilot, the Kiro IDE and CLI, the Copilot CLI, Git, the .NET 10 SDK and Python.
+- You can find your way around the course: stages, a fixed section layout, level labels and callouts.
+- You installed the minimum stack (Git, .NET 10, one agent tool) and know what is optional.
 - You copied TodoApi, put it under Git and saw 6 tests pass.
 - You checked your setup with version commands.
 - You know the main folders: `AGENTS.md`, `.github/` for Copilot, `.kiro/` for Kiro and `.claude/` for Claude Code.
@@ -364,4 +371,4 @@ The **Applies to** label in the metadata block at the top of the chapter.
 
 ---
 
-[🏠 Contents](../README.md) · [Next ➡️](01-how-ai-coding-agents-work.md)
+[🏠 Contents](../README.md) · [⚡ QUICKSTART](../QUICKSTART.md) · [🟢 Beginner stage](../stages/beginner/README.md) · [Next ➡️](01-how-ai-coding-agents-work.md)
