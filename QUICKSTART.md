@@ -2,7 +2,9 @@
 
 Get one win with **one** AI coding agent before you customise anything else.
 
-> **Who this is for:** C# developers who want to customise GitHub Copilot or Kiro. You already write code; this primer teaches the *customization stack*, not programming or AI theory from scratch.
+> **Who this is for:** C# developers who want to customise GitHub Copilot or Kiro. You already write code; this primer teaches the *customization stack*, not programming from scratch.
+
+> **Routing:** never used Chat-style tools? → [Foundations](stages/foundations/README.md) (Ch F1–F3) first, then come back here. Otherwise start at **Day 0** below.
 
 ## Cost and accounts
 
@@ -40,6 +42,7 @@ From this course repo:
 **macOS / Linux:**
 
 ```bash
+mkdir -p ~/src
 cp -R examples/starter-repo ~/src/todo-api
 cd ~/src/todo-api
 git init
@@ -51,6 +54,7 @@ dotnet test
 **Windows (PowerShell):**
 
 ```powershell
+New-Item -ItemType Directory -Force -Path $HOME\src | Out-Null
 Copy-Item -Recurse examples\starter-repo $HOME\src\todo-api
 Set-Location $HOME\src\todo-api
 git init
@@ -133,12 +137,13 @@ In the **same** tool as Day 0, ask:
 
 | If you want… | Go to |
 |---|---|
+| LLM / agent vocabulary first (or you skipped it) | [Foundations](stages/foundations/README.md) (Ch F1–F3) |
 | The full Day 0 setup table and practice-repo tour | [Chapter 00](chapters/00-welcome-and-setup.md) |
-| Stage-by-stage progression | [stages/beginner](stages/beginner/README.md) → [practitioner](stages/practitioner/README.md) → [advanced](stages/advanced/README.md) → [master](stages/master/README.md) |
+| Stage-by-stage progression | [foundations](stages/foundations/README.md) → [beginner](stages/beginner/README.md) → [practitioner](stages/practitioner/README.md) → [advanced](stages/advanced/README.md) → [master](stages/master/README.md) |
 | Teach the agent your project conventions | [Chapter 02](chapters/02-instruction-files.md) (Copilot) or [Chapter 03](chapters/03-kiro-steering.md) (Kiro) |
 
-**Core complete** after Chapters 00–05 (see the mini-capstone in [Chapter 05](chapters/05-instructions-vs-skills.md)). Protocols (Ch 09) and automations / loops / graphs / goals (Ch 12–16) wait until core is done.
+**Core complete** after Practitioner chapters **02–05** (mini-capstone in [Chapter 05](chapters/05-instructions-vs-skills.md)). Protocols (Ch 09) and Master (Ch **12–17**) wait until core is done.
 
 ---
 
-[🏠 Contents](README.md) · [Beginner stage ➡️](stages/beginner/README.md)
+[🏠 Contents](README.md) · [⚪ Foundations](stages/foundations/README.md) · [Beginner stage ➡️](stages/beginner/README.md)

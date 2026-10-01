@@ -2,12 +2,12 @@
 
 A hands-on **AI coding-agent customization** primer for **C# developers** who already write software and want GitHub Copilot, Kiro (and optionally Claude Code) to follow *their* project rules. You learn what each building block is, *when* to reach for it, and how to combine them. Every chapter ships working examples.
 
-> **Who is this for?** Developers comfortable with C# (Python examples sit alongside) who are starting to customise agents — not an absolute "AI from zero" or programming course. If you have never opened Copilot or Kiro, begin with [QUICKSTART.md](QUICKSTART.md) (one tool only).
+> **Who is this for?** Developers comfortable with C# (Python examples sit alongside) who are starting to customise agents — not a programming course. Never used Chat-style tools? Start with [Foundations](stages/foundations/README.md) (Ch F1–F3). Otherwise begin with [QUICKSTART.md](QUICKSTART.md) (one tool only).
 
 ## ⚡ Start here
 
-1. **[QUICKSTART.md](QUICKSTART.md)** — Day 0 (~45–60 min) and Day 1 (~60–90 min), **one tool** (Copilot **or** Kiro).
-2. **[stages/](stages/README.md)** — progression ladder: Beginner → Practitioner → Advanced → Master.
+1. **Never used Chat-style tools?** → **[Foundations](stages/foundations/README.md)** (Ch F1–F3, ~2–3 h). Else → **[QUICKSTART.md](QUICKSTART.md)** — Day 0 (~45–60 min) and Day 1 (~60–90 min), **one tool** (Copilot **or** Kiro).
+2. **[stages/](stages/README.md)** — progression ladder: Foundations → Beginner → Practitioner → Advanced → Master.
 3. Then dive into chapters as the stage guides link them.
 
 ### Cost and accounts (summary)
@@ -24,7 +24,8 @@ Full table: [QUICKSTART — Cost and accounts](QUICKSTART.md#cost-and-accounts).
 
 ```mermaid
 flowchart LR
-    Q["QUICKSTART<br/>Day 0–1"] --> B["🟢 Beginner<br/>Ch 00–01"]
+    F["⚪ Foundations<br/>Ch F1–F3"] --> Q["QUICKSTART<br/>Day 0–1"]
+    Q --> B["🟢 Beginner<br/>Ch 00–01"]
     B --> P["🟡 Practitioner<br/>Ch 02–05<br/>+ one hook / MCP"]
     P --> A["🟠 Advanced<br/>Ch 06–11<br/>incl. Ch 09 optional"]
     A --> M["🔴 Master<br/>Ch 12–17"]
@@ -34,10 +35,11 @@ Canonical chapter files stay in [`chapters/`](chapters/). Stage READMEs **sequen
 
 | Stage | Focus | Chapters |
 |---|---|---|
-| [🟢 Beginner](stages/beginner/README.md) | First wins, foundations | 00–01 |
+| [⚪ Foundations](stages/foundations/README.md) | LLM + agent vocabulary (no deep maths) | F1–F3 |
+| [🟢 Beginner](stages/beginner/README.md) | First wins with one agent | 00–01 |
 | [🟡 Practitioner](stages/practitioner/README.md) | Instructions, skills, mini-capstone; one hook + one MCP | 02–05 (+ taste of 07–08) |
 | [🟠 Advanced](stages/advanced/README.md) | Personas, fuller tools, protocols, specs, sharing | 06–11 ([09](chapters/09-agent-protocols.md) optional) |
-| [🔴 Master](stages/master/README.md) | Automations, loops, graphs, goals, patterns, capstone | 12–17 (behind core complete) |
+| [🔴 Master](stages/master/README.md) | Automations, loops, graphs, goals, patterns, capstone | 12–17 (behind core complete = Ch 02–05 / Ch 05 mini-capstone) |
 
 **Single-tool default:** follow one column (Copilot **or** Kiro) until Practitioner core is done. Second-tool material is a callout, not a requirement.
 
@@ -45,6 +47,10 @@ Canonical chapter files stay in [`chapters/`](chapters/). Stage READMEs **sequen
 
 | # | Chapter | Stage | Level | You'll learn to... |
 |---|---|---|---|---|
+| **Foundations** | | | | |
+| F1 | [What "AI" means here](chapters/F1-what-ai-means-here.md) | ⚪ | 🟢 | LLMs, tokens, next-token prediction, training vs inference |
+| F2 | [How an agent differs from Chat](chapters/F2-how-an-agent-differs-from-chat.md) | ⚪ | 🟢 | Tools, think→act→observe, context, grounding vs hallucination |
+| F3 | [Good prompting and evaluation](chapters/F3-good-prompting-and-evaluation.md) | ⚪ | 🟢 | Intent / constraints / examples; verify with tests; safety habits |
 | **Beginner** | | | | |
 | 00 | [Welcome and setup](chapters/00-welcome-and-setup.md) | 🟢 | 🟢 | Install the minimum tools and run the practice repo |
 | 01 | [How AI coding agents work](chapters/01-how-ai-coding-agents-work.md) | 🟢 | 🟢 | Understand the agent loop, context windows and the customization stack |
@@ -126,4 +132,4 @@ Optional later: Copilot CLI, Kiro CLI, Python 3.10+, Claude Code, `glab`.
 
 > 🌟 *AI agents don't replace your judgement; they multiply it. Teach them your standards once, and they'll apply them on every line of code they write.*
 
-**Ready? → [QUICKSTART](QUICKSTART.md) · or [Chapter 00](chapters/00-welcome-and-setup.md)**
+**Ready? → [Foundations](stages/foundations/README.md) (if new to Chat) · [QUICKSTART](QUICKSTART.md) · or [Chapter 00](chapters/00-welcome-and-setup.md)**

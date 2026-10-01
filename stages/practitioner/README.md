@@ -15,7 +15,7 @@ Stay on the **same** tool you picked in the Beginner stage. Second-tool sections
 | 3 | [04 — Agent Skills](../../chapters/04-agent-skills.md) | Build one portable skill (C# + Python scripts) |
 | 4 | [05 — Instructions vs Skills](../../chapters/05-instructions-vs-skills.md) | Choose the right layer; complete the **mini-capstone** |
 
-> After Chapter 05 you have **core complete**. Protocols (Ch 09) and Master-stage chapters (12–16) stay optional until you need them.
+> After Chapter 05 you have **core complete** (Practitioner Ch **02–05**). Protocols (Ch 09) and Master-stage chapters (**12–17**) stay optional until you need them.
 
 ### One hook, one MCP (taste — not the whole chapters yet)
 

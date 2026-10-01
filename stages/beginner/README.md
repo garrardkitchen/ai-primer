@@ -4,6 +4,8 @@
 
 **Default:** use **one** tool only (GitHub Copilot **or** Kiro).
 
+New to Chat-style LLMs? Do [Foundations](../foundations/README.md) (F1–F3) first, then return here.
+
 ## Path
 
 | Step | What to do | Link |

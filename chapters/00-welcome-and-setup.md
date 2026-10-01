@@ -8,11 +8,11 @@
 
 Welcome. This primer helps **C# developers** customise AI coding agents — GitHub Copilot, Kiro, and optionally Claude Code — so they follow *your* project rules. It is not an absolute "AI from zero" course; it assumes you already write software.
 
-**Fast path:** [QUICKSTART.md](../QUICKSTART.md) (Day 0–1, one tool only). This chapter is the fuller setup tour and course map. Stage guides live under [`stages/`](../stages/README.md).
+**Fast path:** [QUICKSTART.md](../QUICKSTART.md) (Day 0–1, one tool only). Never used Chat-style tools? → [Foundations](../stages/foundations/README.md) (Ch F1–F3) first. This chapter is the fuller setup tour and course map. Stage guides live under [`stages/`](../stages/README.md).
 
 ## 🎯 What you will learn
 
-- You will be able to find your way around the course: stages, chapter labels and icons.
+- You will be able to find your way around the course: stages vs levels, chapter labels and icons.
 - You will be able to install the **minimum** stack (Git, .NET 10, and **one** agent tool) and know which installs are optional.
 - You will be able to copy the practice repo (TodoApi), put it under Git and run its tests.
 - You will be able to check your setup with a short list of version commands.
@@ -28,11 +28,14 @@ Every later chapter asks you to edit a real file and watch the agent react. If y
 
 This course is a set of Markdown chapters. Each one teaches a single customization feature, such as instruction files, skills, hooks or MCP servers, and shows it in both GitHub Copilot and Kiro. Claude Code appears wherever it shares the same format (skills, `CLAUDE.md`, the `.claude/` folder).
 
-The chapters are grouped into six parts (and four [stages](../stages/README.md)). Each part builds on the one before it. Prefer the stage guides for "what next"; the part map below is the full catalogue:
+The chapters are grouped into parts (and five [stages](../stages/README.md), including Foundations). Prefer the stage guides for "what next"; the map below is the full catalogue:
 
 ```mermaid
 flowchart LR
-    subgraph P1["Part 1: Foundations"]
+    subgraph PF["Foundations stage"]
+        CF1["F1 What AI means"] --> CF2["F2 Agent vs Chat"] --> CF3["F3 Prompting"]
+    end
+    subgraph P1["Part 1: Beginner setup"]
         C00["00 Welcome"] --> C01["01 How agents work"]
     end
     subgraph P2["Part 2: Teach the agent your project"]
@@ -47,20 +50,21 @@ flowchart LR
     subgraph P5["Part 5: Organise and share"]
         C11["11 Where files live"]
     end
-    subgraph P6["Part 6: Advanced"]
+    subgraph P6["Part 6: Master"]
         C12["12 Automations"] --> C13["13 Loops"] --> C14["14 Agent graphs"] --> C15["15 Goals"] --> C16["16 Design patterns"] --> C17["17 Capstone"]
     end
-    P1 --> P2 --> P3 --> P4 --> P5 --> P6
+    PF --> P1 --> P2 --> P3 --> P4 --> P5 --> P6
 ```
 
-| Part | Chapters | You'll be able to... |
+| Part / stage | Chapters | You'll be able to... |
 |---|---|---|
-| 1. Foundations | [00](00-welcome-and-setup.md), [01](01-how-ai-coding-agents-work.md) | set up your tools and explain how an agent thinks |
-| 2. Teach the agent your project | [02](02-instruction-files.md), [03](03-kiro-steering.md), [04](04-agent-skills.md), [05](05-instructions-vs-skills.md) | write always-on rules and on-demand skills |
+| Foundations stage | [F1](F1-what-ai-means-here.md), [F2](F2-how-an-agent-differs-from-chat.md), [F3](F3-good-prompting-and-evaluation.md) | explain LLMs, agents vs Chat, and verify answers |
+| 1. Beginner setup | [00](00-welcome-and-setup.md), [01](01-how-ai-coding-agents-work.md) | set up your tools and explain the customization stack |
+| 2. Teach the agent your project | [02](02-instruction-files.md), [03](03-kiro-steering.md), [04](04-agent-skills.md), [05](05-instructions-vs-skills.md) | write always-on rules and on-demand skills (**core complete** after Ch 05) |
 | 3. Shape agent behaviour | [06](06-custom-agents.md), [07](07-hooks.md), [08](08-mcp-servers.md), [09](09-agent-protocols.md) | build personas, guardrails and tool connections, and connect agents to editors and to each other |
 | 4. Structured delivery | [10](10-spec-driven-development.md) | plan features as specs before coding |
 | 5. Organise and share | [11](11-where-files-live-and-sharing.md) | put files in the right place and share them across repos |
-| 6. Advanced | [12](12-automations.md), [13](13-loops.md), [14](14-agent-graphs.md), [15](15-goals.md), [16](16-agentic-design-patterns.md), [17](17-capstone.md) | run agents on a schedule, in loops, graphs and towards goals; learn the design patterns behind them |
+| 6. Master | [12](12-automations.md), [13](13-loops.md), [14](14-agent-graphs.md), [15](15-goals.md), [16](16-agentic-design-patterns.md), [17](17-capstone.md) | run agents on a schedule, in loops, graphs and towards goals; learn the design patterns behind them |
 
 #### How every chapter is laid out
 
@@ -79,13 +83,16 @@ Every chapter uses the same sections in the same order, so you always know where
 
 #### Labels and callouts
 
-The metadata block at the top of each chapter tells you three things:
+The metadata block at the top of each chapter tells you **four** things:
 
 | Label | Meaning |
 |---|---|
-| 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced | how much background the chapter expects |
+| **Stage** | where you are on the path: ⚪ Foundations → 🟢 Beginner → 🟡 Practitioner → 🟠 Advanced → 🔴 Master ([stages/](../stages/README.md)) |
+| **Level** | 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced — how much background the chapter expects (difficulty, not the same as Stage) |
 | **Time** | a rough reading-plus-exercise estimate |
 | **Applies to** | which tools the chapter covers: GitHub Copilot, Kiro, Claude Code, or an open standard such as [Agent Skills](https://agentskills.io/specification) |
+
+**Stage vs Level:** Stage is *sequence* (what to do next). Level is *difficulty* of that chapter. A Master-stage chapter is always Level 🔴; a Beginner-stage chapter is Level 🟢. Practitioner-stage chapters may be Level 🟢 or 🟡.
 
 You'll also see two kinds of callout:
 
@@ -146,6 +153,7 @@ The practice repo is **TodoApi**: a small ASP.NET Core minimal API on .NET 10 wi
 macOS / Linux:
 
 ```bash
+mkdir -p ~/src
 cp -R examples/starter-repo ~/src/todo-api
 cd ~/src/todo-api
 git init
@@ -157,6 +165,7 @@ dotnet test
 Windows (PowerShell):
 
 ```powershell
+New-Item -ItemType Directory -Force -Path $HOME\src | Out-Null
 Copy-Item -Recurse examples\starter-repo $HOME\src\todo-api
 Set-Location $HOME\src\todo-api
 git init
@@ -278,10 +287,10 @@ Notice that the same skills appear three times, in `.github/skills`, `.kiro/skil
 ### When to use it (and when not to)
 
 - **Default: one tool.** Follow Copilot **or** Kiro through Day 0–1 and the Practitioner stage. Second-tool columns are callouts — come back later.
-- **Read in stage order** if you're new to customizing agents. Chapters 01–05 are the foundation (**core complete** after the Chapter 05 mini-capstone).
+- **Read in stage order** if you're new to customizing agents. Prefer [Foundations](../stages/foundations/README.md) if you are new to Chat; then Beginner → Practitioner. **Core complete** = Chapters **02–05** (mini-capstone in Chapter 05).
 - **Jump around** once you're comfortable. Every chapter lists its prerequisites at the top.
 - **Skip optional installs** (second tool, CLIs, Claude Code, glab) until a chapter needs them. Chapter 12 is the first to use glab.
-- **Defer Advanced / Master** chapters (09 protocols; 12–16 automations, loops, graphs, goals, patterns) until core is done. See [`stages/`](../stages/README.md).
+- **Defer Advanced / Master** chapters (09 protocols; Master **12–17** automations, loops, graphs, goals, patterns, capstone) until core is done. See [`stages/`](../stages/README.md).
 
 ### Common pitfalls
 
@@ -346,7 +355,7 @@ The **Applies to** label in the metadata block at the top of the chapter.
 
 ## ✅ What you've learned
 
-- You can find your way around the course: stages, a fixed section layout, level labels and callouts.
+- You can find your way around the course: stages vs levels, a fixed section layout, labels and callouts.
 - You installed the minimum stack (Git, .NET 10, one agent tool) and know what is optional.
 - You copied TodoApi, put it under Git and saw 6 tests pass.
 - You checked your setup with version commands.
@@ -371,4 +380,4 @@ The **Applies to** label in the metadata block at the top of the chapter.
 
 ---
 
-[🏠 Contents](../README.md) · [⚡ QUICKSTART](../QUICKSTART.md) · [🟢 Beginner stage](../stages/beginner/README.md) · [Next ➡️](01-how-ai-coding-agents-work.md)
+[⬅️ Foundations F3](F3-good-prompting-and-evaluation.md) · [🏠 Contents](../README.md) · [⚡ QUICKSTART](../QUICKSTART.md) · [🟢 Beginner stage](../stages/beginner/README.md) · [Next ➡️](01-how-ai-coding-agents-work.md)

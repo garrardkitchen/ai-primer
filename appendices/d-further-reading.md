@@ -6,6 +6,15 @@ These are the sources the course was built from, grouped by tool and topic. Offi
 
 ## Start here
 
+### Foundations (LLM basics)
+
+Course chapters (thin, no deep maths): [F1 — What "AI" means here](../chapters/F1-what-ai-means-here.md), [F2 — Agent vs Chat](../chapters/F2-how-an-agent-differs-from-chat.md), [F3 — Prompting and evaluation](../chapters/F3-good-prompting-and-evaluation.md).
+
+- [OpenAI — Text generation](https://platform.openai.com/docs/guides/text-generation): next-token / completion intuition
+- [GitHub Copilot responsible use](https://docs.github.com/en/copilot/responsible-use-of-github-copilot-features): verification and safety habits at work
+
+### Customization and agents
+
 - [Building effective agents (Anthropic)](https://www.anthropic.com/engineering/building-effective-agents): workflows vs agents, the augmented LLM and the six patterns (Dec 2024; the post itself notes the tooling has moved on)
 - [GitHub Copilot customization cheat sheet](https://docs.github.com/en/copilot/reference/customization-cheat-sheet): which customization works on which Copilot surface
 - [VS Code AI features cheat sheet](https://code.visualstudio.com/docs/agents/reference/ai-features-cheat-sheet): every chat and agent feature on one page

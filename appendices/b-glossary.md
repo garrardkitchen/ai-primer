@@ -112,6 +112,14 @@ A button defined in a VS Code `.agent.md` file (`handoffs:` with `label`, `agent
 
 Running an agent from a script with no interactive session, e.g. `kiro-cli chat --no-interactive …` or `copilot -p … --allow-all-tools`. Headless runs must never wait for input, so close stdin (`</dev/null`). See [Chapter 12](../chapters/12-automations.md).
 
+### Grounding
+
+Tying a model's claims to something observed: file contents, command output, a cited doc, or text you pasted. The opposite of an unverified fluent guess. See [Chapter F2](../chapters/F2-how-an-agent-differs-from-chat.md) and [Chapter F3](../chapters/F3-good-prompting-and-evaluation.md).
+
+### Hallucination
+
+Plausible-sounding text that is not backed by observations or trusted sources (invented APIs, fake citations, wrong paths). Agents reduce the risk when they use tools, but they can still skip a tool or misread output. See [Chapter F1](../chapters/F1-what-ai-means-here.md) and [Chapter F2](../chapters/F2-how-an-agent-differs-from-chat.md).
+
 ### Hook
 
 A command (or, in Kiro, an agent prompt) that runs automatically on an event, such as before a tool call or when the agent stops. The model doesn't decide whether a hook runs, which makes hooks the place for rules that must always hold. See [Chapter 07](../chapters/07-hooks.md).
@@ -138,7 +146,7 @@ An index of documents or code that an agent can search. Kiro agents declare one 
 
 ### LLM
 
-Large language model: the AI model that reads text (as [tokens](#token)) and predicts what comes next. On its own it only answers; wrapped in an agent loop with tools, it becomes an [agent](#agent). See [Chapter 01](../chapters/01-how-ai-coding-agents-work.md).
+Large language model: the AI model that reads text (as [tokens](#token)) and predicts what comes next. On its own it only answers; wrapped in an agent loop with tools, it becomes an [agent](#agent). See [Chapter F1](../chapters/F1-what-ai-means-here.md) and [Chapter 01](../chapters/01-how-ai-coding-agents-work.md).
 
 ### Loop
 
