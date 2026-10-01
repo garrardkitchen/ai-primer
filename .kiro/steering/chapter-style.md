@@ -5,7 +5,7 @@ fileMatchPattern: ["chapters/**/*.md", "appendices/**/*.md", "README.md"]
 
 # Course writing style
 
-This repo is a beginner course on AI coding-agent customization. It also dogfoods what it teaches: this steering file uses `fileMatch`, and `.kiro/hooks/validate-chapters.json` checks every chapter the agent saves.
+This repo is a beginner-friendly course on AI coding-agent customization for C# developers (not AI-from-zero). Progression guides live under `stages/`; Day 0–1 is `QUICKSTART.md`. It also dogfoods what it teaches: this steering file uses `fileMatch`, and `.kiro/hooks/validate-chapters.json` checks every chapter the agent saves.
 
 ## Structure
 

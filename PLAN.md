@@ -2,6 +2,19 @@
 
 Status: IMPLEMENTED (see README.md for the course). This file is kept as the design record.
 
+## 0a. Beginner-path revision (2026-10)
+
+Agreed curriculum simplifications (detail moved, not deleted):
+
+- Audience repositioned: AI coding-agent **customization** primer for **C# developers** (not absolute AI-from-zero).
+- Nested stage guides under `stages/` (beginner → practitioner → advanced → master) that **link** into canonical `chapters/`.
+- Root `QUICKSTART.md`: Day 0 / Day 1, **one tool** (Copilot or Kiro), minimum install.
+- Single-tool default path; second tool as callouts.
+- Ch 00 maturity ladder aligned with Ch 17 (Month 2 = 10,13,15; Month 3 = 12,14); practice-repo tour cites fixed (specs ch.10, lockfile ch.11).
+- Ch 09 and Ch 12–16 gated as Advanced/Master behind Practitioner **core complete**; mini-capstone after Ch 05.
+- Cost/accounts table in QUICKSTART + README; MIT `LICENSE` added.
+- Early chapters clarified; harness/path encyclopaedia density deferred to Ch 11 / Advanced with pointers.
+
 ## 0. Decisions (from review)
 
 - All extra ideas in section 7 are included, and the MCP chapter becomes chapter 08 (later chapters renumbered).
@@ -46,7 +59,7 @@ Chapter section order: 🎯 What you will learn → 💡 Why it's important → 
 
 ## 1. Goal
 
-A step-by-step, chapter-based markdown course that takes a developer who is new to AI coding agents to the point where they can confidently use and combine:
+A step-by-step, chapter-based markdown course that takes a C# developer starting to customise AI coding agents to the point where they can confidently use and combine:
 
 - GitHub Copilot instruction files
 - Agent Skills (SKILL.md), including skills with Python and .NET C# file-based app scripts
@@ -68,6 +81,10 @@ Cross-cutting topics covered in every relevant chapter and consolidated in a ded
 ```
 primer/
 ├── README.md                          # Course index, learning path, how to use the guide
+├── QUICKSTART.md                      # Day 0–1, one tool (added in beginner-path revision)
+├── stages/                            # Progression guides linking into chapters/ (added)
+│   ├── beginner|practitioner|advanced|master/README.md
+├── LICENSE                            # MIT (added unless a preferred licence already existed)
 ├── chapters/
 │   ├── 00-welcome-and-setup.md
 │   ├── 01-how-ai-coding-agents-work.md
@@ -350,7 +367,7 @@ Each phase ends with a verification step. Phases 3 to 6 can be parallelised acro
 7. [ ] **Security callouts.** Hooks and skill scripts execute code, so the guide covers trusting repos, secrets, and least-privilege automations.
 8. [ ] **Dogfooding.** Ship this guide's own `.kiro/steering/chapter-style.md` and a `PostFileSave` hook that runs a small C# file-based app to validate the chapter template. The guide then demonstrates the concepts it teaches.
 9. [ ] **Optional MCP chapter.** Not on your list, but MCP (connecting agents to external tools and data) is the other big building block. It could be a short chapter between 07 and 08.
-10. [ ] **Maturity ladder.** "Week 1: instructions/steering. Week 2: skills. Week 3: hooks + agents. Month 2: specs, goals, automations." This gives your friend a realistic adoption path.
+10. [x] **Maturity ladder.** Week 1: instructions/steering; Week 2: skills; Week 3: hooks + agents + MCP; Month 2: specs, goals, loops (Ch 10, 13, 15); Month 3: graphs, automations (Ch 12, 14). Mirrored in Ch 00 preview and Ch 17.
 11. [ ] **Printable cheat sheet** (appendix A) he can pin next to his monitor.
 
 ## 8. Open questions for you
