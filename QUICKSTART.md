@@ -4,7 +4,7 @@ Get one win with **one** AI coding agent before you customise anything else.
 
 > **Who this is for:** **C# and Python** developers who want to customise GitHub Copilot or Kiro. You bring coding basics in either language; this primer teaches the *customization stack* (and AI-from-zero via Foundations), not programming from scratch. Advanced/Master stay optional after Practitioner core.
 
-> **Routing:** never used Chat-style tools? → [Foundations](stages/foundations/README.md) (Ch F1–F3) first, then come back here. Otherwise start at **Day 0** below.
+> **Routing:** never used Chat-style tools? → [Foundations](stages/foundations/README.md) (Ch F1–F4) first, then come back here. Otherwise start at **Day 0** below.
 
 ## Cost and accounts
 
@@ -139,7 +139,7 @@ In the **same** tool as Day 0, ask:
 
 | If you want… | Go to |
 |---|---|
-| LLM / agent vocabulary first (or you skipped it) | [Foundations](stages/foundations/README.md) (Ch F1–F3) |
+| LLM / agent vocabulary first (or you skipped it) | [Foundations](stages/foundations/README.md) (Ch F1–F4) |
 | The full Day 0 setup table and practice-repo tour | [Chapter 00](chapters/00-welcome-and-setup.md) |
 | Stage-by-stage progression | [foundations](stages/foundations/README.md) → [beginner](stages/beginner/README.md) → [practitioner](stages/practitioner/README.md) → [advanced](stages/advanced/README.md) → [master](stages/master/README.md) |
 | Teach the agent your project conventions | [Chapter 02](chapters/02-instruction-files.md) (Copilot) or [Chapter 03](chapters/03-kiro-steering.md) (Kiro) |

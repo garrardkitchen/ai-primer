@@ -34,7 +34,7 @@ In this primer, **AI** means:
 | Chat interfaces that call an LLM | Training your own model from scratch |
 | [Coding agents](../appendices/b-glossary.md#agent) (Copilot, Kiro, Claude Code, …) | Deep maths, research papers, GPU tuning |
 
-You already write C#. You do not need a neural-network course to customise an agent — you need a mental model of what the model is doing when it answers.
+You already write C# or Python. You do not need a neural-network course to customise an agent — you need a mental model of what the model is doing when it answers.
 
 #### Tokens
 
@@ -65,7 +65,7 @@ flowchart LR
 |---|---|---|
 | When | Months of work by the model provider | Every chat / agent turn |
 | What happens | Adjust weights on huge datasets | Freeze weights; predict next tokens |
-| Your role | Almost never (unless you fine-tune) | Write prompts, files, and checks |
+| Your role | Almost never ([fine-tuning](../appendices/b-glossary.md#fine-tuning) / RLHF are provider work, not day-to-day here) | Write prompts, files, and checks |
 | Cost shape | Huge, centralised | Per request / per token |
 
 When Copilot or Kiro answers you, that is **inference**. Customizing agents (instructions, skills, hooks) changes what goes *into* the prompt and what tools run around it — not the training run.
@@ -86,11 +86,13 @@ There is nothing to install for this chapter. The "where" is conceptual: the mod
 
 ### Using it in a single repo
 
-Optional warm-up (any Chat-style tool you already have):
+Optional warm-up (any Chat-style tool you already have) — pick **one** language track:
 
-> In one sentence, what is a C# record? Then name one thing you might be wrong about.
+> **C#:** In one sentence, what is a C# `record`? Then name one thing you might be wrong about.
 
-Notice the tone. Even a good answer is still a completion — check it against [learn.microsoft.com](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record) if you are unsure.
+> **Python:** In one sentence, what is a `@dataclass`? Then name one thing you might be wrong about.
+
+Notice the tone. Even a good answer is still a completion — check it against official docs if you are unsure: [C# record](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record) or [dataclasses](https://docs.python.org/3/library/dataclasses.html).
 
 ### Using it in a VS Code workspace
 
@@ -130,9 +132,13 @@ Ask a plain chat (no tools): *"What NuGet package provides `Xunit.v3.Assert` in 
 ## 🛠️ Try it yourself
 
 1. Open any Chat-style LLM you already use (browser ChatGPT-style UI, Copilot Chat, or Kiro — **one** is enough).
-2. Ask: *"List three C# 13 features. Mark each as Certain / Unsure."*
-3. Pick one claim and verify it against [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/) or a local compiler — not against another chat.
-4. **Expected:** at least one claim needs a doc or compile check; you practise distrusting confidence alone.
+2. Ask **one** of:
+   - **C#:** *"List three C# 13 features. Mark each as Certain / Unsure."*
+   - **Python:** *"List three features added in Python 3.12 or 3.13. Mark each as Certain / Unsure."*
+3. Pick one claim and verify it against official docs or a local compiler/interpreter — not against another chat:
+   - C#: [Microsoft Learn — C#](https://learn.microsoft.com/en-us/dotnet/csharp/)
+   - Python: [docs.python.org What's New](https://docs.python.org/3/whatsnew/index.html)
+4. **Expected:** at least one claim needs a doc or compile/run check; you practise distrusting confidence alone.
 
 ## 🧠 Quiz
 

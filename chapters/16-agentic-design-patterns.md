@@ -20,7 +20,7 @@ You've met most of these patterns already, scattered across the course: a review
 
 Without shared names, every design conversation starts from scratch: "can we have one agent check the other one, but only three times, and then ask me?" With patterns, that's just "[evaluator-optimizer](../appendices/b-glossary.md#evaluator-optimizer) with a cap of 3 and a [human-in-the-loop](../appendices/b-glossary.md#human-in-the-loop) fallback". Everyone knows the shape, the risks and how to build it.
 
-Patterns also stop you over-building. Most problems need one well-prompted agent with good retrieval, not a swarm. Knowing the catalogue lets you pick the *smallest* pattern that solves the problem, and recognise when you actually need the bigger one.
+Patterns also stop you over-building. Most problems need one well-prompted agent with good retrieval, not an [agent swarm](../appendices/b-glossary.md#agent-swarm). Prefer a **deliberate graph** (pipeline or [DAG](../appendices/b-glossary.md#dag) with exits, [guardrails](../appendices/b-glossary.md#guardrail) and [HITL](../appendices/b-glossary.md#human-in-the-loop)) over loosely chatting agents. Knowing the catalogue lets you pick the *smallest* pattern that solves the problem, and recognise when you actually need the bigger one.
 
 ## 📖 Content
 
@@ -43,7 +43,8 @@ The same idea often has several names. Here's a translation table:
 | Parallelization (sectioning) | Fan-out / fan-in, concurrent orchestration, scatter-gather |
 | Parallelization (voting) | Ensemble, multi-agent debate (a form of group chat) |
 | Orchestrator-workers | Supervisor; magentic orchestration when the manager also keeps a plan and progress ledger |
-| Evaluator-optimizer | Maker-checker, generator-verifier, critic loop, reflection loop |
+| Evaluator-optimizer | Maker-checker, generator-verifier, critic loop, reflection loop, planner–critic (with planning) |
+| Tool use / agent loop | Function calling, ReAct (reason + act) |
 | Autonomous agent | Goal loop, autopilot |
 
 Microsoft's orchestration guide lists these aliases itself: for example, it says maker-checker loops "are also known as evaluator-optimizer, generator-verifier, critic loops, or reflection loops", and that handoff is also known as routing, triage, transfer, dispatch or delegation.
@@ -108,7 +109,7 @@ Every card uses the same layout: **the problem**, **how it works**, **use it whe
 #### 1. Augmented LLM and tool use
 
 **Problem:** a bare model only knows its training data and can't act.
-**How it works:** give the model [tools](../appendices/b-glossary.md#tool) (read, edit, run, search, MCP) and let it call them in the [agent loop](../appendices/b-glossary.md#agent-loop). Andrew Ng calls this **tool use**; Anthropic calls the result the **augmented LLM**.
+**How it works:** give the model [tools](../appendices/b-glossary.md#tool) (read, edit, run, search, MCP) and let it call them in the [agent loop](../appendices/b-glossary.md#agent-loop). Andrew Ng calls this **[tool use](../appendices/b-glossary.md#tool-use)**; APIs often say **[function calling](../appendices/b-glossary.md#function-calling)**; the interleaved reason-and-act style is **[ReAct](../appendices/b-glossary.md#react)**. Anthropic calls the result the **augmented LLM**.
 
 - **Use it when:** always. Every other pattern is built on it.
 - **Avoid:** hundreds of tools. Each tool description costs context, and VS Code caps a request at 128 tools.
@@ -119,7 +120,7 @@ Every card uses the same layout: **the problem**, **how it works**, **use it whe
 #### 2. RAG (retrieval-augmented generation)
 
 **Problem:** the model doesn't know *your* architecture decisions, *today's* .NET docs, or the code it hasn't opened, so it guesses.
-**How it works:** [RAG](../appendices/b-glossary.md#rag) means that before (or while) generating, you **retrieve** relevant content from a source you trust, **augment** the prompt with it, then **generate** an answer grounded in that content. The term comes from a [2020 research paper](https://arxiv.org/abs/2005.11401). Microsoft's [Azure AI Search overview](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) describes RAG as a pattern that grounds LLM responses in your own content.
+**How it works:** [RAG](../appendices/b-glossary.md#rag) means that before (or while) generating, you **retrieve** relevant content from a source you trust, **augment** the prompt with it, then **generate** an answer grounded in that content. The term comes from a [2020 research paper](https://arxiv.org/abs/2005.11401). Microsoft's [Azure AI Search overview](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) describes RAG as a pattern that grounds LLM responses in your own content. Under the hood, [semantic search](../appendices/b-glossary.md#semantic-search) often uses [embeddings](../appendices/b-glossary.md#embedding) (vectors of meaning); Copilot and Kiro build those indexes for you — you do not train them in this course.
 
 ```mermaid
 flowchart LR
@@ -180,7 +181,7 @@ flowchart LR
 #### 5. Planning (plan-then-execute)
 
 **Problem:** jumping straight into edits on a big task produces thrash and rework.
-**How it works:** first produce an explicit plan (steps, files, tests), get it approved, then execute it step by step. Andrew Ng lists **[planning](../appendices/b-glossary.md#planning)** as one of his four patterns. Microsoft's magentic orchestration adds a manager that keeps the plan and a progress ledger up to date as it goes.
+**How it works:** first produce an explicit plan (steps, files, tests), get it approved, then execute it step by step. Andrew Ng lists **[planning](../appendices/b-glossary.md#planning)** as one of his four patterns. Microsoft's magentic orchestration adds a manager that keeps the plan and a progress ledger up to date as it goes. When a separate reviewer critiques the plan or the result before you accept it, call the pairing **[planner–critic](../appendices/b-glossary.md#planner-critic)** (planning plus [evaluator-optimizer](../appendices/b-glossary.md#evaluator-optimizer)).
 
 - **Use it when:** the change touches several files, or you want a human to agree on the approach first.
 - **Avoid it when:** it's a one-line fix. A plan costs more than the change.

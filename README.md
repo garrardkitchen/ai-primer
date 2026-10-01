@@ -2,11 +2,11 @@
 
 A hands-on **AI coding-agent customization** primer for **C# and Python** developers — **from zero to practitioner** (Foundations → Beginner → Practitioner). You learn what each building block is, *when* to reach for it, and how to combine them so GitHub Copilot, Kiro (and optionally Claude Code) follow *your* project rules. Every chapter ships working examples. **C# and Python are first-class** throughout (dual skill scripts, protocol samples, and convention files).
 
-> **Who is this for?** Developers with **coding basics in C# or Python** who want to customise AI coding agents. This is not a programming-from-scratch course; it **is** an AI-from-zero path via [Foundations](stages/foundations/README.md) (Ch F1–F3). Already used Chat-style tools? Start with [QUICKSTART.md](QUICKSTART.md) (one tool only). Advanced/Master stay optional after core.
+> **Who is this for?** Developers with **coding basics in C# or Python** who want to customise AI coding agents. This is not a programming-from-scratch course; it **is** an AI-from-zero path via [Foundations](stages/foundations/README.md) (Ch F1–F4). Already used Chat-style tools? Start with [QUICKSTART.md](QUICKSTART.md) (one tool only). Advanced/Master stay optional after core.
 
 ## ⚡ Start here
 
-1. **Never used Chat-style tools?** → **[Foundations](stages/foundations/README.md)** (Ch F1–F3, ~2–3 h). Else → **[QUICKSTART.md](QUICKSTART.md)** — Day 0 (~45–60 min) and Day 1 (~60–90 min), **one tool** (Copilot **or** Kiro).
+1. **Never used Chat-style tools?** → **[Foundations](stages/foundations/README.md)** (Ch F1–F4, ~2.5–3.5 h). Else → **[QUICKSTART.md](QUICKSTART.md)** — Day 0 (~45–60 min) and Day 1 (~60–90 min), **one tool** (Copilot **or** Kiro).
 2. **[stages/](stages/README.md)** — progression ladder: Foundations → Beginner → Practitioner → Advanced → Master.
 3. Then dive into chapters as the stage guides link them.
 
@@ -25,7 +25,7 @@ Full table: [QUICKSTART — Cost and accounts](QUICKSTART.md#cost-and-accounts).
 
 ```mermaid
 flowchart LR
-    F["⚪ Foundations<br/>Ch F1–F3"] --> Q["QUICKSTART<br/>Day 0–1"]
+    F["⚪ Foundations<br/>Ch F1–F4"] --> Q["QUICKSTART<br/>Day 0–1"]
     Q --> B["🟢 Beginner<br/>Ch 00–01"]
     B --> P["🟡 Practitioner<br/>Ch 02–05<br/>+ one hook / MCP"]
     P --> A["🟠 Advanced<br/>Ch 06–11<br/>incl. Ch 09 optional"]
@@ -36,7 +36,7 @@ Canonical chapter files stay in [`chapters/`](chapters/). Stage READMEs **sequen
 
 | Stage | Focus | Chapters |
 |---|---|---|
-| [⚪ Foundations](stages/foundations/README.md) | LLM + agent vocabulary (no deep maths) | F1–F3 |
+| [⚪ Foundations](stages/foundations/README.md) | LLM + agent vocabulary, thin evals/safety (no deep maths) | F1–F4 |
 | [🟢 Beginner](stages/beginner/README.md) | First wins with one agent | 00–01 |
 | [🟡 Practitioner](stages/practitioner/README.md) | Instructions, skills, mini-capstone; one hook + one MCP | 02–05 (+ taste of 07–08) |
 | [🟠 Advanced](stages/advanced/README.md) | Personas, fuller tools, protocols, specs, sharing | 06–11 ([09](chapters/09-agent-protocols.md) optional) |

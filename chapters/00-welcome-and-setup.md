@@ -8,7 +8,7 @@
 
 Welcome. This primer helps **C# and Python** developers customise AI coding agents — GitHub Copilot, Kiro, and optionally Claude Code — so they follow *your* project rules. It takes you **from zero to practitioner** (Foundations → Beginner → Practitioner); Advanced and Master stay optional after core. Dual C#/Python examples are first-class. You bring coding basics; Foundations covers AI vocabulary if you are new to Chat-style tools.
 
-**Fast path:** [QUICKSTART.md](../QUICKSTART.md) (Day 0–1, one tool only). Never used Chat-style tools? → [Foundations](../stages/foundations/README.md) (Ch F1–F3) first. This chapter is the fuller setup tour and course map. Stage guides live under [`stages/`](../stages/README.md).
+**Fast path:** [QUICKSTART.md](../QUICKSTART.md) (Day 0–1, one tool only). Never used Chat-style tools? → [Foundations](../stages/foundations/README.md) (Ch F1–F4) first. This chapter is the fuller setup tour and course map. Stage guides live under [`stages/`](../stages/README.md).
 
 ## 🎯 What you will learn
 
@@ -33,7 +33,7 @@ The chapters are grouped into parts (and five [stages](../stages/README.md), inc
 ```mermaid
 flowchart LR
     subgraph PF["Foundations stage"]
-        CF1["F1 What AI means"] --> CF2["F2 Agent vs Chat"] --> CF3["F3 Prompting"]
+        CF1["F1 What AI means"] --> CF2["F2 Agent vs Chat"] --> CF3["F3 Prompting"] --> CF4["F4 Evals & safety"]
     end
     subgraph P1["Part 1: Beginner setup"]
         C00["00 Welcome"] --> C01["01 How agents work"]
@@ -58,7 +58,7 @@ flowchart LR
 
 | Part / stage | Chapters | You'll be able to... |
 |---|---|---|
-| Foundations stage | [F1](F1-what-ai-means-here.md), [F2](F2-how-an-agent-differs-from-chat.md), [F3](F3-good-prompting-and-evaluation.md) | explain LLMs, agents vs Chat, and verify answers |
+| Foundations stage | [F1](F1-what-ai-means-here.md), [F2](F2-how-an-agent-differs-from-chat.md), [F3](F3-good-prompting-and-evaluation.md), [F4](F4-evals-safety-and-trust.md) | explain LLMs, agents vs Chat, verify answers, and name evals/safety vocabulary |
 | 1. Beginner setup | [00](00-welcome-and-setup.md), [01](01-how-ai-coding-agents-work.md) | set up your tools and explain the customization stack |
 | 2. Teach the agent your project | [02](02-instruction-files.md), [03](03-kiro-steering.md), [04](04-agent-skills.md), [05](05-instructions-vs-skills.md) | write always-on rules and on-demand skills (**core complete** after Ch 05) |
 | 3. Shape agent behaviour | [06](06-custom-agents.md), [07](07-hooks.md), [08](08-mcp-servers.md), [09](09-agent-protocols.md) | build personas, guardrails and tool connections, and connect agents to editors and to each other |
@@ -380,4 +380,4 @@ The **Applies to** label in the metadata block at the top of the chapter.
 
 ---
 
-[⬅️ Foundations F3](F3-good-prompting-and-evaluation.md) · [🏠 Contents](../README.md) · [⚡ QUICKSTART](../QUICKSTART.md) · [🟢 Beginner stage](../stages/beginner/README.md) · [Next ➡️](01-how-ai-coding-agents-work.md)
+[⬅️ Foundations F4](F4-evals-safety-and-trust.md) · [🏠 Contents](../README.md) · [⚡ QUICKSTART](../QUICKSTART.md) · [🟢 Beginner stage](../stages/beginner/README.md) · [Next ➡️](01-how-ai-coding-agents-work.md)

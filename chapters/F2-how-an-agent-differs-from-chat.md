@@ -11,10 +11,10 @@ Chat gives you one completion. A **coding agent** can read your repo, run comman
 ## 🎯 What you will learn
 
 - You will be able to contrast a Chat completion with a coding agent.
-- You will be able to name tools and sketch the think → act → observe loop.
-- You will be able to explain what a context window holds, at a high level.
+- You will be able to name tools / tool use (function calling) and sketch the think → act → observe ([ReAct](../appendices/b-glossary.md#react)) loop.
+- You will be able to explain what a context window holds and what [context engineering](../appendices/b-glossary.md#context-engineering) means at a high level.
 - You will be able to contrast grounding with hallucination.
-- You will be able to say what Chapter 01 will add next (customization stack, without dense path tables on first read).
+- You will be able to recognise memory, permissions and computer-use (out of scope) vocabulary for later chapters.
 
 ## 💡 Why it's important
 
@@ -46,6 +46,20 @@ A tool is a capability the harness exposes to the model, for example:
 - call an MCP server (later — [Chapter 08](08-mcp-servers.md))
 
 The model does not magically see disk. It **requests** a tool; the harness runs it; the result is pasted back into the prompt as text.
+
+
+#### Agentic vocabulary
+
+Names you will hear constantly — keep them thin for now; the glossary holds the longer definitions.
+
+| Term | In one line | More |
+|---|---|---|
+| **[Tool use](../appendices/b-glossary.md#tool-use)** / **[function calling](../appendices/b-glossary.md#function-calling)** | Model requests an action; harness runs it; result returns as text | This chapter; [Ch 16](16-agentic-design-patterns.md#1-augmented-llm-and-tool-use) |
+| **[ReAct](../appendices/b-glossary.md#react)** | Reason + Act: the classic name for think → act → observe | Same loop as above |
+| **[Context engineering](../appendices/b-glossary.md#context-engineering)** | Deliberately choosing what enters the context window (and what stays out) | [Ch 01](01-how-ai-coding-agents-work.md) |
+| **[Memory](../appendices/b-glossary.md#memory)** | Session = this chat; repo = files you commit; long-term = retrieved later | [Ch 16](16-agentic-design-patterns.md#14-memory) |
+| **[Permissions](../appendices/b-glossary.md#permissions)** / allowlists | Allow, deny or ask before a tool runs | [F4](F4-evals-safety-and-trust.md), [Ch 07](07-hooks.md) |
+| **[Computer use](../appendices/b-glossary.md#computer-use)** | Driving a GUI/browser like a person — **out of scope** here | [F4](F4-evals-safety-and-trust.md) |
 
 #### The loop: think → act → observe
 
@@ -188,11 +202,11 @@ Tying claims to something observed — file contents, command output, or a trust
 
 ## ✅ What you've learned
 
-- Chat completes text; an agent uses tools in a loop.
+- Chat completes text; an agent uses tools in a loop (tool use / function calling; ReAct).
 - The simplified loop is think → act → observe.
-- The context window holds prompts, history and tool results.
+- The context window holds prompts, history and tool results — context engineering keeps it lean.
 - Grounding beats hallucination; still verify.
-- Chapter 01 deepens this without requiring path encyclopaedias on first read.
+- Memory, permissions and computer-use (out of scope) are named for later; Chapter 01 deepens the stack without path encyclopaedias on first read.
 
 ## 🔗 References
 

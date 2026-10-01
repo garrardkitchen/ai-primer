@@ -8,10 +8,11 @@ These are the sources the course was built from, grouped by tool and topic. Offi
 
 ### Foundations (LLM basics)
 
-Course chapters (thin, no deep maths): [F1 — What "AI" means here](../chapters/F1-what-ai-means-here.md), [F2 — Agent vs Chat](../chapters/F2-how-an-agent-differs-from-chat.md), [F3 — Prompting and evaluation](../chapters/F3-good-prompting-and-evaluation.md).
+Course chapters (thin, no deep maths): [F1 — What "AI" means here](../chapters/F1-what-ai-means-here.md), [F2 — Agent vs Chat](../chapters/F2-how-an-agent-differs-from-chat.md), [F3 — Prompting and evaluation](../chapters/F3-good-prompting-and-evaluation.md), [F4 — Evals, safety and trust](../chapters/F4-evals-safety-and-trust.md).
 
 - [OpenAI — Text generation](https://platform.openai.com/docs/guides/text-generation): next-token / completion intuition
 - [GitHub Copilot responsible use](https://docs.github.com/en/copilot/responsible-use-of-github-copilot-features): verification and safety habits at work
+- [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/): prompt injection and related risks
 
 ### Customization and agents
 

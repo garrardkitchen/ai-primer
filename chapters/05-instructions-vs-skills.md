@@ -280,7 +280,7 @@ Before you open custom agents, full hook suites or MCP farms, prove the foundati
 3. **One skill:** trigger `release-notes` or `dependency-age-check` (or a tiny skill you wrote) and get a useful result.
 4. **Check:** ask the agent *"What rules do you always follow in this repo, and when would you load a skill?"* The answer should match what you put on disk.
 
-You have now finished the [Practitioner](../stages/practitioner/README.md) core. Optional next tastes: one [hook](07-hooks.md) run, one [MCP](08-mcp-servers.md) server. Defer [Chapter 09 protocols](09-agent-protocols.md) and [Master](../stages/master/README.md) chapters (12–16) until you need them.
+You have now finished the [Practitioner](../stages/practitioner/README.md) core. Optional next tastes: one [hook](07-hooks.md) run, one [MCP](08-mcp-servers.md) server. Defer [Chapter 09 protocols](09-agent-protocols.md) and [Master](../stages/master/README.md) chapters (12–17) until you need them.
 
 ## ✅ What you've learned
 

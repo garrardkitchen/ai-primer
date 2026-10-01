@@ -11,9 +11,10 @@ Agreed curriculum simplifications (detail moved, not deleted):
 - Root `QUICKSTART.md`: Day 0 / Day 1, **one tool** (Copilot or Kiro), minimum install.
 - Single-tool default path; second tool as callouts.
 - Ch 00 maturity ladder aligned with Ch 17 (Month 2 = 10,13,15; Month 3 = 12,14); practice-repo tour cites fixed (specs ch.10, lockfile ch.11).
-- Ch 09 and Ch 12–16 gated as Advanced/Master behind Practitioner **core complete**; mini-capstone after Ch 05.
+- Ch 09 and Ch 12–17 gated as Advanced/Master behind Practitioner **core complete**; mini-capstone after Ch 05.
 - Cost/accounts table in QUICKSTART + README; MIT `LICENSE` added.
 - Early chapters clarified; harness/path encyclopaedia density deferred to Ch 11 / Advanced with pointers.
+- Foundations vocabulary (2026-10 follow-up): glossary + F2/F3 agentic vocabulary boxes + thin **F4** (evals/safety); Ch 16 names ReAct, planner–critic, embeddings, swarm vs deliberate graphs.
 
 ## 0. Decisions (from review)
 

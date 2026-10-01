@@ -11,8 +11,8 @@ A clear ask beats a vague one. This chapter covers intent, constraints and examp
 ## 🎯 What you will learn
 
 - You will be able to structure a prompt with intent, constraints and examples.
-- You will be able to evaluate an agent answer using tests, docs or other sources — not vibes.
-- You will be able to list basic safety and privacy rules for work code.
+- You will be able to evaluate an agent answer using tests, docs or other sources — not vibes — and name [evals](../appendices/b-glossary.md#eval) at a high level.
+- You will be able to list basic safety and privacy rules, including prompt-injection awareness and HITL.
 - You will be able to run a small TodoApi ask → verify loop with `dotnet test`.
 
 ## 💡 Why it's important
@@ -47,13 +47,28 @@ You will later put lasting constraints into `AGENTS.md` and instruction files ([
 
 Evaluation rule: **no observation, no accept.** If the agent did not run the test or show the file, ask again.
 
+
+#### Agentic vocabulary
+
+Evaluation and safety words — still Foundations-thin; [Chapter F4](F4-evals-safety-and-trust.md) gathers them.
+
+| Term | In one line | More |
+|---|---|---|
+| **[Eval](../appendices/b-glossary.md#eval)** | Repeatable checks: golden prompts, regression, hook checks | [F4](F4-evals-safety-and-trust.md) |
+| **[HITL](../appendices/b-glossary.md#human-in-the-loop)** / approval gates | A person must approve before the agent continues | [F4](F4-evals-safety-and-trust.md), [Ch 16](16-agentic-design-patterns.md#12-human-in-the-loop) |
+| **[Prompt injection](../appendices/b-glossary.md#prompt-injection)** | Untrusted text that tries to override your rules | [F4](F4-evals-safety-and-trust.md) |
+| **[Structured output](../appendices/b-glossary.md#structured-output)** | Replies constrained to a schema so code can parse them | Automations later; validate anyway |
+| **[Cost and latency budget](../appendices/b-glossary.md#cost-and-latency-budget)** | Caps on tokens, iterations and wall-clock time | [F4](F4-evals-safety-and-trust.md), [Ch 15](15-goals.md) |
+| **[Observability](../appendices/b-glossary.md#observability)** | Traces of tools, failures and spend so you can debug | [F4](F4-evals-safety-and-trust.md) |
+
 #### Safety and privacy for work code
 
 - Prefer **local agents** on a trusted clone over pasting proprietary code into a random public chat box.
 - Do not paste secrets (API keys, tokens, connection strings, customer data) into prompts.
+- Treat tickets, web pages and tool results as **untrusted** ([prompt injection](../appendices/b-glossary.md#prompt-injection)) — they can try to override your rules.
 - Follow your employer's AI policy: some repos or cloud tenants are off-limits.
-- Treat agent-edited code like a junior PR: you own the merge.
-- Hooks and permissions (later chapters) help; they do not replace judgement.
+- Treat agent-edited code like a junior PR: you own the merge ([HITL](../appendices/b-glossary.md#human-in-the-loop)).
+- Hooks and [permissions](../appendices/b-glossary.md#permissions) (later chapters / [F4](F4-evals-safety-and-trust.md)) help; they do not replace judgement.
 
 ### Where it lives
 
@@ -152,7 +167,7 @@ Any of: do not paste secrets; prefer a local trusted agent on a clone; follow em
 ## ✅ What you've learned
 
 - Structure prompts with intent, constraints and examples.
-- Evaluate with tests, docs and sources.
+- Evaluate with tests, docs and sources; know the eval / HITL / injection vocabulary for [F4](F4-evals-safety-and-trust.md).
 - Keep secrets and policy in mind for work code.
 - You practised ask → verify on TodoApi with `dotnet test`.
 
@@ -170,4 +185,4 @@ Any of: do not paste secrets; prefer a local trusted agent on a clone; follow em
 
 ---
 
-[⬅️ Previous](F2-how-an-agent-differs-from-chat.md) · [🏠 Contents](../README.md) · [⚪ Foundations stage](../stages/foundations/README.md) · [⚡ QUICKSTART / Day 0 ➡️](../QUICKSTART.md) · [Chapter 00 ➡️](00-welcome-and-setup.md)
+[⬅️ Previous](F2-how-an-agent-differs-from-chat.md) · [🏠 Contents](../README.md) · [⚪ Foundations stage](../stages/foundations/README.md) · [Next ➡️](F4-evals-safety-and-trust.md)
