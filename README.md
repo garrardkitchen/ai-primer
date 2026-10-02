@@ -21,6 +21,10 @@ A hands-on **AI coding-agent customization** primer for **C# and Python** develo
 
 Full table: [QUICKSTART — Cost and accounts](QUICKSTART.md#cost-and-accounts).
 
+## 🗺️ How the concepts connect
+
+![AI Primer learning journey: Foundations → Beginner → Practitioner → Advanced → Master](docs/images/learning-journey.png)
+
 ## 🗺️ The learning path
 
 ```mermaid
